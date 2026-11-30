@@ -1,7 +1,7 @@
 ---
 name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
-license: See LICENSE in the repository
+license: CC-BY-4.0
 metadata:
   version: "5.0.0"
   source: "mentor-verse 4.5, simplified"

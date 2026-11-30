@@ -94,6 +94,10 @@ scripts/build.sh           產生 dist/ 的兩個 zip
 
 假設驅動方法取自管理顧問：Conn & McLean, *Bulletproof Problem Solving* (2019)；Chevallier, *Strategic Thinking in Complex Problem Solving* (2016)。假設樹的信心標籤與每葉 kill criterion 參考 Sruthi Reddy (MIT) 的 hypothesis-tree skill。論證與重要性主張的區分取自 Belcher, *Writing Your Journal Article in Twelve Weeks*。
 
+## 授權
+
+[CC BY 4.0](LICENSE)：可自由使用、修改、再散布，請註明出處（mentor, jwtsai）。
+
 ## 狀態
 
 v5.0 由 mentor-verse 4.5 簡化而來，依據一次新手試用與一份專家審查。完整歷史見 `CHANGELOG.md`。
