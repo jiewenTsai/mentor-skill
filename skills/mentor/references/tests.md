@@ -1,0 +1,206 @@
+# Tests
+
+Every test is right or wrong from a file. Only blocking tests stop the
+work. Advisory questions are asked once, the reply is logged as a NOTE, and
+the author decides.
+
+Status of a test: not run, pass, fail, or not applicable with a one-line
+reason (for example M1 in a paper that compares existing estimators).
+
+## Gate map
+
+| Gate | When | Blocking | Advisory, asked once |
+|------|------|----------|----------------------|
+| 1 Plan | Station 1 fields written | K1, S0, S1, S2, S5, S22, F1, T2, T3, T6 on the OLD and HARM rows | L3 |
+| 2 Report | Report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
+| 3 Pyramid | Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Cold read of the pyramid |
+| 4 Draft | Each part, then the whole | D1, D2, D3, D11, D14, D18, D22, C3, C5, T1–T6 on new text | D4, L1 |
+| 5 Release | 「可以投了嗎」 | The four submit items, every row of tests.md passing | — |
+
+How-to (software or tutorial) paper: run only S0, S1, M2, D1–D3 and one
+outside user run.
+
+## tests.md
+
+Copied from `templates/tests-template.md` as v0. Becomes v1 when Gate 1
+first runs, with this paper's own objects filled in (which parent table,
+which report files). Becomes v2 when the rows of Gates 2 to 5 are added
+after Gate 1 passes. Otherwise a new version only when the diff or the
+parent changes. Lists blocking tests only.
+
+```
+tests.md  v1  [date]  paper: [name]  parent: [Author, Year]
+Gate | ID | Test | Object tested | Status | Evidence file
+```
+
+## Gate 1: plan
+
+- **K1 Kill condition.** plan.md names the kill leaf, its threshold, and
+  what the paper becomes if it fails.
+- **S0 Day One Answer.** One sentence, written by the author, stating both
+  the claim and the question it answers. A reader could say "I disagree".
+- **S1 Parent.** Exactly one parent. Other core papers (five at most) each
+  have a role: dependency, issue or template.
+- **S2 Diff.** The diff sentence is in one of the two allowed forms, with
+  every slot filled. HARM is a wrong decision or inference, not a gap,
+  "not yet studied" or "slow". If HARM is a difference between OLD and
+  NEW, both target the same quantity.
+- **S5 What the parent covers.** plan.md names the parent's design table
+  and one result table, and lists what NEW adds. If the parent already
+  covers it, fail: no diff.
+- **S22 Hypothesis tree.** The top is the Day One Answer. Two to four
+  sub-claims, each a statement with a confidence. Every qualifier and
+  comparison in the top is varied by a named leaf. Every leaf has a test,
+  one object, a ghost row, and a threshold naming the quantity, units and
+  cases, and a negligible range is named. Every quantity a threshold uses
+  is defined in the Quantities line of plan.md. The design
+  block is filled. Fail on: a branch written as a question, an undefined
+  quantity, a threshold whose outcome is set by the author's choice of a
+  condition level.
+- **F1 Fit.** The target journal has published this paper type recently,
+  and the template paper is named.
+- **T2, T3, T6** on the OLD and HARM rows (see Target tests). T2 and T3
+  apply to the HARM row only when HARM cites a published instance. At
+  Gate 1, T6 passes when HARM is "shown by us" and names its leaf.
+
+Advisory:
+- **L3 Reviewer.** The three strongest objections a reviewer from the
+  parent's community would raise against the tree and the design, before
+  any data. The author decides which change the design. The rest go to
+  reviewer-notes.md.
+
+If OLD or HARM fails, say so first: the diff is rewritten before any other
+test matters.
+
+## Gate 2: report
+
+- **K2 Kill leaf first.** The frozen report has the kill leaf's result
+  beside its threshold, and log.md shows it ran first.
+- **K3 Real data.** One real dataset run with OLD and NEW, showing which
+  decision differs. Which one is right is shown where the truth is known
+  (simulation). Advisory for a short note.
+- **C1** Every claims-table row has a source and a status.
+- **C2** Every verified claim has a check file that exists.
+
+Method property paper:
+- **M1 Identification.** Constraints stated, and a check: rank, profile
+  likelihood, or recovery from two sets of starting values.
+- **M2 Estimation.** Convergence criteria stated and met: gradient and
+  positive definite Hessian, or R-hat and ESS for MCMC.
+- **M3 Recovery.** Simulation with known truth; bias and RMSE per
+  parameter, coverage when intervals are claimed, failed runs counted.
+- **M5 Replication.** The first result table reproduces the parent within a
+  stated tolerance.
+- **M6 Side by side.** OLD and NEW on the same data or conditions, one
+  table.
+- **M7 Where NEW loses.** At least one condition where NEW is no better.
+
+Description or effect paper:
+- **P2 Measurement.** Reliability for every score; invariance where groups
+  or waves are compared.
+- **P4 Size.** Every main result has an effect size and an interval.
+
+Advisory, **purpose interrogation**, once, before the discussion is
+drafted. For each purpose: met, met under conditions, or not met (one word,
+then one sentence)? Which file and field shows it? Is it what you expected
+at station 1? Can the named reader act on it today? Accept no answer that
+starts with details or caveats. Do not help reword a not-met purpose.
+
+## Gate 3: pyramid
+
+- **S19 Template profile.** plan.md has the profile of a named same-type
+  paper (or the logged fallback): section order, heading style, paragraphs
+  and words per section, figure and table count, abstract form, reference
+  count. No profile, no pyramid.
+- **D20 Tree and objects.** Every leaf has a report file and one object.
+  Every figure or table is a leaf's object, a use object of the rule, the
+  design table, or the replication table. Anything else goes to the
+  appendix.
+- **D21 Labels and verdicts.** Every heading and object has a label and a
+  verdict. Each verdict matches the frozen report. A verdict that differs
+  from its ghost row has a log entry.
+
+## Gate 4: draft
+
+- **D1 Numbers.** Every number in the text matches a file and field of the
+  frozen report.
+- **D2 Consistency.** A number matches across abstract, tables and text.
+- **D3 One name per object**, matching the terms table.
+- **D11 Length.** Each section within 20 percent of the template budget.
+- **D14 Evidence distance.** Each core claim and its evidence sit in the
+  same or the next paragraph. Core evidence only in an appendix fails.
+- **D18 No text-location references.** No 「如前所述」「上述」「第 X 節」,
+  "as noted above", "see Section X". References to tables, figures,
+  equations and appendix code pass. The roadmap paragraph is exempt.
+- **D22 Zones.** Theory states no result. Results interpret no further
+  than their verdicts. Discussion promises nothing beyond the purpose
+  verdicts.
+- **C3** No unverified claim in the manuscript.
+- **C5** Every reference matches its Crossref record.
+
+Advisory:
+- **D4 Dots.** Each paragraph's first sentence is its dot; the dots under
+  one heading, read alone, tell that section.
+- **L1 Cold read.** A reader from outside the specialty reads the abstract
+  and introduction and writes the questions the discussion should answer.
+  If they differ from the purposes, name the sentence that set the wrong
+  expectation.
+
+## Target tests (稻草人檢查)
+
+Is everything this paper argues against really in the literature? Rows are
+in the targets table of plan.md.
+
+- **T1 Every target has a row.** Cue words: assume, ignore, overlook, fail
+  to, traditional, conventional, common practice, researchers often.
+- **T2 Primary source, read at the passage.** Never pass from memory, an
+  abstract or a snippet. A row that cannot be opened is unverified, and
+  unverified fails.
+- **T3 Faithful wording.** Ours matches theirs in scope, strength and
+  conditions.
+- **T4 Our labels declared.** A grouping we made has verified members and
+  the text says the grouping is ours.
+- **T5 Prevalence backed.** "Commonly", "most", "standard" need a bounded
+  count, a software default or a guideline.
+- **T6 HARM documented.** One published instance, or "shown by us" with a
+  leaf that has passed by Gate 4.
+
+## Gate 5: submit check
+
+Default answer: **投** (submit). Answer each item yes or no. No quality
+critique.
+1. **Reproducible.** Every number comes from the frozen report; the
+   reproduction package exists.
+2. **Format.** Word count, keywords, references and anonymisation follow
+   the journal.
+3. **Cover letter.** Drafted; its first three sentences state the finding.
+4. **Statements.** Conflict of interest, funding, data availability, AI-use
+   disclosure.
+
+```
+Gate 5: SUBMIT / FIX THEN SUBMIT
+tests.md: [all pass / failing IDs]
+Failing items: [or none]
+Journal ladder: [1st / 2nd / 3rd]
+```
+
+If asked 「還有哪裡可以更好」, answer that the reviewers will say.
+
+## Output format of any gate
+
+```
+Gate [n]: CLEAR / NOT CLEAR          tests.md v[N]
+Passed : [IDs]
+Failed : [ID] [reason]  -> change: [field], one question to answer
+Advisory: [ID] [author's one-line reply]
+Next   : [one action]
+```
+
+Log one TEST line per blocking result in log.md, with who = test.
+
+## Review mapping
+
+When a decision letter arrives, map each point to a test ID. Sort the
+points: factual correction, framing clarification, new analysis,
+disagreement to defend. A point that maps to nothing is answered in the
+response letter and changes no text unless the editor asks.

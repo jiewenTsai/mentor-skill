@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Build the downloadable packages into dist/.
+#   dist/mentor-skill.zip      Claude.ai: Settings > Capabilities > Skills > Upload
+#   dist/mentor-knowledge.zip  ChatGPT GPT / Gemini Gem / Claude Project: instructions + knowledge files
+set -euo pipefail
+cd "$(dirname "$0")/.."
+SKILL=skills/mentor
+VERSION=$(sed -n 's/^  version: "\(.*\)"/\1/p' "$SKILL/SKILL.md")
+rm -rf dist && mkdir -p dist/mentor-knowledge
+
+# 1. Claude skill zip: the folder "mentor/" at the zip root
+(cd skills && zip -qr -X ../dist/mentor-skill.zip mentor -x '*.DS_Store')
+
+# 2. Flat knowledge files for chat apps
+K=dist/mentor-knowledge
+cp prompts/instructions.md            "$K/instructions.md"
+cp "$SKILL/SKILL.md"                  "$K/SKILL.md"
+cp "$SKILL"/references/*.md           "$K/"
+cp "$SKILL/templates/plan.md"         "$K/plan.md"
+cp "$SKILL/templates/log.md"          "$K/log.md"
+cp "$SKILL/templates/tests-template.md" "$K/tests-template.md"
+cp "$SKILL/templates/reviewer-notes.md" "$K/reviewer-notes.md"
+(cd dist && zip -qr -X mentor-knowledge.zip mentor-knowledge)
+
+# Checks
+chars=$(python3 -c "import sys;print(len(open('prompts/instructions.md',encoding='utf-8').read()))")
+[ "$chars" -le 8000 ] || { echo "instructions.md is $chars chars (> 8000, the GPT limit)"; exit 1; }
+n=$(ls "$K" | grep -vc instructions.md)
+[ "$n" -le 10 ] || { echo "$n knowledge files (> 10, the Gem limit)"; exit 1; }
+head -2 "$SKILL/SKILL.md" | grep -q '^name: mentor$' || { echo "SKILL.md name must be 'mentor'"; exit 1; }
+
+echo "mentor $VERSION"
+echo "  dist/mentor-skill.zip      $(wc -c < dist/mentor-skill.zip) bytes"
+echo "  dist/mentor-knowledge.zip  $(wc -c < dist/mentor-knowledge.zip) bytes ($n knowledge files, instructions $chars chars)"

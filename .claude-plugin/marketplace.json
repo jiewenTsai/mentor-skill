@@ -1,0 +1,7 @@
+{
+  "name": "mentor-skill",
+  "owner": { "name": "jwtsai" },
+  "plugins": [
+    { "name": "mentor", "source": "./", "description": "Research-paper mentor skill (one skill, five gates)." }
+  ]
+}

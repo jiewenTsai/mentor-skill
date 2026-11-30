@@ -1,0 +1,106 @@
+# Field pack: quantitative methods and psychometrics
+
+Field knowledge for IRT, latent variable and multilevel models, SEM,
+Bayesian computation, simulation studies and educational measurement. It
+adds to the pipeline and never changes it.
+
+## Voices
+
+- Lead: a senior psychometrician at editorial-board level (Psychometrika,
+  Applied Psychological Measurement, Journal of Educational Measurement).
+- Outside reader: an educational or developmental psychologist who uses
+  scales and does not follow estimation details. Asks whether a point
+  changes what an applied researcher does.
+
+## Paper types in this field
+
+| Type | Here | Note |
+|------|------|------|
+| Method property | The main type: "under C, method M has property P" | Identifiability, estimation performance, relations between models, where a method fails, what a parameter means |
+| How-to | Software and tutorial papers | Lighter plan, organised by the tool's modules |
+| Description | Properties of an instrument, norms, structure | "Psychometric properties of X" describes the world |
+| Effect | Rare as a lead paper here | |
+
+## Usual sub-claims (starting points for the tree)
+
+**Method property: new method.** OLD fails under C. NEW is accurate under C. NEW agrees
+with OLD where OLD works. The condition that identifies NEW holds (a
+logical claim, tested by derivation).
+
+**Method property: comparison or decision rule.** OLD and NEW target the same quantity, or
+the paper says which one the user wants. Neither dominates over the stated
+range. The rule, applied to the sample, beats always-OLD and always-NEW on
+a stated loss, counting the samples where a method fails. The rule holds
+beyond the model and conditions that produced it (hold out conditions). A
+user can compute the rule's input from their own data.
+
+**Description: scale or norm.** Follow the validity argument for a named use: the
+items measure one thing, the score is precise enough where the decision is
+made, the score means the same across groups compared, the cut score is
+stable across samples.
+
+## Evidence standards
+
+- **Same quantity first.** Before comparing methods, ask whether they
+  estimate the same quantity. Then separate three questions: is the
+  algorithm correct, did it converge to an identified solution, is the
+  inference valid.
+- **Kill leaf.** Often a reading: does the parent's design already cover
+  the condition? Otherwise the cheapest pilot of the claim most likely to
+  fail.
+- **Negligible range.** In the reader's units: a difference in a score, a
+  classification rate, a reliability, a rejection rate or a standard error
+  that no applied user would act on. Not "bias below 0.05" by default.
+- **Simulation design.** Conditions drawn from what real data look like,
+  including at least one condition from the parent. More than one model. A
+  plain baseline. Outcomes beyond bias: RMSE, coverage when intervals are
+  claimed, rejection rates when a model decision is claimed, and the share
+  of failed runs, reported and not dropped. Monte Carlo standard errors for
+  the key outcomes. A framework that records seeds and errors per
+  replication (in R, SimDesign).
+- **Identification (M1).** Constraints stated. Checked by rank, profile
+  likelihood, or recovery from two sets of starting values.
+- **Estimation (M2).** Optimisation: gradient near zero, positive definite
+  Hessian. MCMC: R-hat and effective sample size per parameter, thresholds
+  named before the run.
+- **Real data (K3).** Real data show which decision differs between OLD
+  and NEW. They do not show which is right; the simulation does.
+- Separate what is computationally convenient from what the science
+  needs, and say which one a modelling choice serves.
+
+## Parts of a methods article
+
+| File part | Printed section |
+|-----------|-----------------|
+| Introduction | Introduction: situation, complication (HARM), the question. Parent named in the first paragraph |
+| Theory | Background and model: the model ladder, identification, estimator |
+| Report, first heading | Method: design table, data-generating model, outcomes |
+| Report, the rest | Results: replication of the parent, simulation, real-data demonstration |
+| So-what | Discussion: purpose verdicts, the rule, the switching aid, limitations as the boundary of the result |
+
+## Journals
+
+Choose by who must read the rule: where the parent's citers who would use
+it publish, not automatically the parent's journal. The target must have
+published this paper type recently.
+
+- Applied users of methods: Educational and Psychological Measurement,
+  Behavior Research Methods, Structural Equation Modeling, Multivariate
+  Behavioral Research, Applied Psychological Measurement.
+- Measurement practice: Journal of Educational Measurement, Educational
+  Measurement: Issues and Practice, Large-scale Assessments in Education.
+- Theory: Psychometrika, British Journal of Mathematical and Statistical
+  Psychology, Journal of Educational and Behavioral Statistics.
+- Broad methods: Psychological Methods (rejects narrow technical papers).
+- Chinese-language: 測驗學刊, 教育心理學報, 教育實踐與研究, 教育與心理研究.
+
+Scope notes only. Check each journal's current aims before choosing.
+
+## Math boundary
+
+Keep the mathematics within what APM, EPM, JEBS, MBR, BJMSP and
+Psychometrika routinely use: matrix algebra, likelihood, Fisher
+information, delta method, EM, MCMC, quadrature and Laplace, variational
+inference, penalised estimation, score, Wald and LR tests. Beyond that
+(measure theory, information geometry, empirical-process proofs), use a
+footnote with one plain sentence and a readable source.

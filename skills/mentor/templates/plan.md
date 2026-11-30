@@ -1,0 +1,101 @@
+# plan: [short name]
+Author: [name, field, career stage]      Target readers: [who]
+Working title:
+Target journal:
+Status: active / paused / submitted / revising / accepted / closed
+Answer: [copied from TOP; after Gate 2, with its verdict]
+Station: 1   since [date]   timebox [days]
+Plan version: v1 on [date]
+Frozen: tree - / report - / pyramid -
+
+| Gate      | State   | Date |
+|-----------|---------|------|
+| 1 Plan    | not run |      |
+| 2 Report  | not run |      |
+| 3 Pyramid | not run |      |
+| 4 Draft   | not run |      |
+| 5 Release | not run |      |
+
+Blocking tests: 0 pass / 0 fail / 0 not run   tests.md v0
+
+## Station 1
+
+### 1. Parent and diff
+Parent: [Author, year, journal]
+Template paper: [same type, target journal]
+Core papers (five at most): [paper, role: dependency / issue]
+Paper type: method property / description / effect / how-to
+
+Diff: [Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM.
+Or (parent recommends a rule): [Author] recommend OLD-RULE for TASK. Under C, OLD-RULE leads to HARM. NEW-RULE avoids it.
+- C (rule form only):
+- TASK:
+- OLD:
+- NEW:
+- HARM: [the wrong decision, in its units]
+
+### 2. What the parent covers (read the parent first)
+Parent's design table: [where]       Result table to redo: [which]
+What NEW adds to it:
+OLD in the parent's words: "[quote]" ([page or section])   status: verified / unverified
+HARM: [documented instance with source] or [shown by us, leaf TBD]
+
+### 3. Hypothesis tree
+TOP (question -> Day One Answer):
+Logic check:
+
+1 [sub-claim]                                  confidence:
+  1a test:
+     kill if:
+     object:                                   KILL LEAF
+2 [sub-claim]                                  confidence:
+  2a test:
+     kill if:
+     object:
+
+Quantities (name, definition, units):
+Negligible range per threshold: [in the reader's units]
+Order: [kill leaf first, then lowest confidence first]
+
+Design: factors and levels (real-data source) / methods incl. baseline / outcomes / replications or sample / failed runs
+
+### 4. Ghost deck
+| Leaf | Caption, numbers blank | Kill threshold | If it fails, the paper becomes |
+|------|------------------------|----------------|--------------------------------|
+
+### 5. The rule
+Rule: if [C], [reader] should [NEW] instead of [OLD].
+Supporting purposes (0-2): [purpose, deciding leaves]
+
+### 6. Fit and targets
+Fit: target journal published this type: [paper, year]
+
+| Target | Holder and source | Place | Their words | Our wording | Status |
+|--------|-------------------|-------|-------------|-------------|--------|
+| OLD    |                   |       |             |             | unverified |
+| HARM   |                   |       |             |             | unverified |
+
+Hidden reason (never enters the text):
+Boundary, not claimed:
+
+## Station 3
+
+Answer (top with its verdict):
+Citable rule (final wording):
+Template profile: [section order, heading style, paragraphs and words per section, figures and tables, abstract form, references]
+
+### Pyramid
+| Section | Level | Label (printed) | Verdict (first sentence) | Object | Leaf or purpose |
+|---------|-------|-----------------|--------------------------|--------|-----------------|
+
+### Terms
+| Object | Name | Symbol |
+|--------|------|--------|
+
+### Claims
+| Claim | Source | Status | Check file |
+|-------|--------|--------|------------|
+
+## Lists
+Dots:
+Next fork:

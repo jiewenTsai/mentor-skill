@@ -1,0 +1,6 @@
+dist/
+.DS_Store
+# Never publish a private profile or personal copies of copyrighted material
+mentor-private/
+**/phrasebank*
+**/*-full.md

@@ -1,0 +1,96 @@
+# Glossary
+
+One vocabulary. When another file disagrees, this file wins. Words in the
+last column come from older versions (mentor-verse 4.x) and may appear in
+old plan.md files. Read them as the term on their row.
+
+## The paper
+
+| Term | Meaning | Older word |
+|------|---------|-----------|
+| Verification report | What a paper is: a claim, criteria fixed in advance, evidence, a verdict | |
+| Parent | The one published paper this paper forks | 母論文, fork |
+| Core papers | At most five other papers, each a dependency, an issue or the template | |
+| Template paper | A recent paper of the same type in the target journal, used to measure the budget | |
+| Diff | "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM." | |
+| TASK / OLD / NEW / HARM | What both papers do / the parent's way or rule / our way / the wrong decision or inference OLD causes | X / Y / Z / W |
+| Day One Answer | One arguable sentence written by the author before any run. The top of the tree | Paper sentence |
+| Answer | The Day One Answer rewritten as a verdict after the report is frozen | 本文一句話 |
+| Paper type | Effect, description, method property (under C, does M have P), how-to | |
+| The rule | Who does what differently, as "if C, use NEW". The selling point; its final wording is the citable rule | Selling point, so-what, decision rule |
+| Citable rule | The rule's final wording, repeated in title, abstract, discussion and conclusion | |
+| Purpose | What the paper delivers that the parent did not. The rule is the main one; at most two supporting | Aim |
+| Hidden reason | Why the author wants this paper. Never enters the text | |
+| Boundary | What the paper does not claim | Not claimed |
+| Hidden precondition | Replicating the parent. Checked and reported first, never a purpose | |
+
+## The tree
+
+| Term | Meaning | Older word |
+|------|---------|-----------|
+| Hypothesis tree | Top (the Day One Answer), two to four sub-claims, a test per leaf | |
+| Issue tree | A chat-only sketch of open questions, used when the author cannot yet write the top. Never in plan.md | |
+| Sub-claim | A statement that must be true for the top to hold | Branch |
+| Leaf | One test built to overturn its sub-claim, with one object and one kill threshold | |
+| Confidence | The author's guess that a sub-claim holds: low, medium, high | |
+| Kill threshold | Fixed before the run: the quantity, in the reader's units, over which cases, that fails the leaf | Kill criterion |
+| Negligible range | An interval in the reader's units no user would act on. A result inside it is evidence of no difference | |
+| Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a reading or a pilot | |
+| Kill condition | The kill leaf, its threshold, and what the paper becomes if it fails | 認賠條件 |
+| Design block | Factors and levels with real-data source, methods incl. a baseline, outcomes, replications, failed runs | |
+| Ghost deck | One row per leaf: caption with numbers blank, threshold, what the paper becomes if it fails | |
+| Ghost row | One row of the ghost deck | |
+| Verification object | The one figure, table or equation that shows a leaf's verdict | |
+| Use object | A figure, table or code that helps the reader apply the rule (decision table, function) | Switching aid |
+
+## The report and the writing
+
+| Term | Meaning |
+|------|---------|
+| Report | The folder of frozen results: VERSION, estimates, tables, one data file per figure, derived values, CHECKS |
+| Freeze | The report version the paper reads from. A changed analysis is a new version |
+| Reproduction package | Data, one script that reproduces every number, figure scripts |
+| Template profile | Measured from the template paper: section order, heading style, paragraphs and words per section, figures and tables, abstract form, reference count |
+| Pyramid | The Answer, the headings, and the objects under them, each with a label and a verdict |
+| Label | What is printed: "Table 2. Posterior summaries" |
+| Verdict | The answer sentence, printed first in its section or where the object is first cited |
+| Dot | The opening sentence of a paragraph |
+| Dash | The evidence under a dot: a report file and field, or a reference |
+| Hinge sentences | The author's own: the diff, the complication, each verdict, the limitations |
+| Zones | Theory states no result; Results interpret no further than their verdicts; Discussion promises nothing beyond the purposes |
+| Targets table | Every position the paper argues against, with holder, source, place, their words, our wording, status |
+| Claims table | Every claim the paper rests on, with source, status (verified or unverified) and check file |
+
+## Process
+
+| Term | Meaning |
+|------|---------|
+| Station | A stretch of work with a timebox: 1 Plan, 2 Report, 3 Write, 4 Release |
+| Gate | A set of blocking tests at the end of a station |
+| Blocking test | Right or wrong from a file. Can stop the work |
+| Advisory question | A judgment. Asked once, reply logged, never blocks |
+| REOPEN | Changing a frozen object, after a failed blocking test or the author's explicit decision |
+| Next-fork list | Good questions that do not move this paper toward its next gate. Seeds of the next paper |
+| Timebox | The days a station may take. Only the author extends it |
+
+## Citer clusters (optional, station 1)
+
+To find which decision a paper could change, about twenty minutes:
+1. Pull the papers that cite the parent (Semantic Scholar, Google
+   Scholar). Titles are enough for a first pass.
+2. Group them by what they do with the parent: extend, patch a weakness,
+   compete, apply to data, review. Count each group.
+3. Read the signals: several groups patching one weakness means real
+   demand but crowding; a new small direction means open ground; a missing
+   group (often applied users who do not know when the method is safe) is
+   an unserved audience.
+4. Write two or three candidate rules, each naming readers and the
+   decision changed. Score each on how many readers make the decision
+   routinely, how visible the old error is, how cheap switching is.
+5. Test only the top one. Ask one or two real users whether it would
+   change what they do.
+
+Impact means later authors cite the paper to defend a choice ("following
+X, we used M"). It grows with the number of readers who make the decision,
+the visibility of the old error, and the ease of switching, not with
+technical difficulty.
