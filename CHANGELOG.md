@@ -1,5 +1,25 @@
 # Changelog
 
+## 5.4.0 (2026-12-02)
+From recovery batch 3 (ten 2026 papers from Zotero; Tree Recovery 48.6 at
+T0, 49.4 after citers, 67.0 after the author's answers; batch 2 gained 3.6.
+Grader noise about ±10 points, same sign on every step).
+- Card 19, "a tree that holds is bold only in its kill leaf" (6 papers):
+  a blind judge preferred the mentor's plan to write but the paper's plan
+  to hold. Sub-claim 1 holds by construction; numbers in leaves, not the
+  top; keep the author's hedges; no unnamed arm. Also a rule in step 3.
+- Kill leaf defaults per shape rewritten (8 papers): derived methods are
+  checked against the truth in the hardest cell; tutorials on the contrast
+  in their running example; arguments on their one concrete case.
+- Update procedure: merging worked (10/10 merged, +18 TR); added a rule for
+  leaves the merged trees disagree on; the mentor's objection may not
+  reverse the author's direction; citers set rule, HARM and venue but
+  never add a sub-claim; never make the author pick between outcomes they
+  named together.
+- Ten card rewrites and five new cards (14 tutorial contrast, 15 derived
+  NEW vs truth, 16 an argument's one case, 17 the aside carries the
+  direction, 18 history and criterion), plus card 19.
+
 ## 5.3.0 (2026-12-02)
 From recovery batch 2 (ten papers; Tree Recovery 45 at T0, 49 at T1; the
 real top was among the candidates in 8 of 10; the solver's plan won the

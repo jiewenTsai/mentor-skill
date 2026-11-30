@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
 license: CC-BY-4.0
 metadata:
-  version: "5.3.0"
+  version: "5.4.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 5.3. One skill, four stations, five gates. Every term is defined
+Version 5.4. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
 `references/tests.md`. Writing rules are in `references/writing.md`. The
 field pack for quantitative methods is `references/psychometrics.md`.
@@ -48,6 +48,8 @@ who would use the result, what readers should do differently, what they
 have read. Anything that needs planning (the top, the design, thresholds,
 sub-claims, the kill leaf) the mentor proposes as two or three options,
 says which it would pick and why, and lets the author choose or rewrite.
+Never ask the author to pick between outcomes they named together; ask
+which leads, and keep any hedge they add to a pick.
 At most three questions or option sets per turn.
 
 **The author's words come first.** Before proposing, map each noun in the
@@ -61,7 +63,10 @@ the first question, write two or three candidate trees with probabilities
 in plan.md (Candidates), using the cards in `references/intuition.md` as
 the prior. Ask the questions that best separate them. After each piece of
 evidence (the parent, the diff, citers, the impact estimate, each answer)
-update the probabilities and log what moved them. Merge trees rather than
+update the probabilities and log what moved them. Citers and the impact
+estimate set the rule, HARM and venue; they move probabilities only
+through a crowded or empty cluster on a candidate's top and never add a
+sub-claim. Merge trees rather than
 swap them; a non-answer moves nothing; your own objection is a qualifier,
 not evidence. The plan is built on the top tree.
 
@@ -177,16 +182,24 @@ or sample, failed runs (counted, not dropped)
   reach. An interval inside it is evidence of no difference.
 - The kill leaf is the cheapest test of the claim most likely to end the
   paper as planned. It runs first; others follow, lowest confidence first.
-  By shape: comparison or new method, NEW against the expert OLD in the
-  practical cell where the head-to-head is decided (the hardest cell is a
-  boundary leaf, and a method that fails there is often a finding);
-  scalable method, NEW at full size; case study, secondary data or a
-  how-to on one dataset, the main model on that dataset, after the
-  measurement model of any new outcome; reference table, one cell; pooled
-  data, the parent's headline quantity on a few datasets; tool or
-  resource, the hardest claimed case end to end. A precondition that will
-  almost surely pass is not a kill leaf. When candidate trees are close,
+  By shape: comparison, NEW against the expert OLD in the practical cell
+  where the head-to-head is decided (the hardest cell is a boundary leaf);
+  new method or derivation without a rival, NEW against the truth in the
+  hardest or misspecified cell; property plus fix, the fix in the cell
+  that breaks; scalable method, NEW at full size; case study, secondary
+  data or how-to on one dataset, the main model on that dataset, after the
+  measurement model of any new outcome; tutorial or tool, the motivating
+  contrast or agreement with the incumbent on the running example;
+  argument or rebuttal, its one concrete case; reference table, one cell;
+  pooled data, the parent's headline quantity on a few datasets; resource,
+  the hardest claimed case. A precondition that will almost surely pass
+  (correctness, a lineage reading, algebra under the model) is not a kill
+  leaf. When candidate trees are close,
   prefer the test whose outcome changes which tree is on top.
+- Keep the tree as modest as the author's idea. Sub-claim 1 holds by
+  construction; numbers live in leaves, not the top; keep the author's
+  hedges; add no arm the author did not name; the risk sits in the kill
+  leaf only (intuition card 19).
 - A threshold must be able to fire in every cell it covers. A threshold
   that is only defined when OLD works cannot detect OLD failing.
 - When the author cannot write the top, sketch the open questions as an

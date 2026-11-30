@@ -20,14 +20,27 @@ author choose. Each card says when it does not apply.
    - Strong evidence: the author's answers on shape, venue, data and
      comparators; a directional hunch or a specific complaint.
    - Neutral: a non-answer (card 9). Do not move.
-   - Not evidence: your own technical objection. It becomes a qualifier
-     on the tree, never a reason to drop the author's noun.
+   - Not evidence: your own objection to the author's noun or verdict.
+     It becomes a qualifier or a question, never a reason to drop or
+     reverse the noun or its direction. A derivation of the author's own
+     quantity is evidence for that sub-claim's form.
+   - Citers set the readers, the rule, HARM and venue. They move tree
+     probabilities only through a crowded or empty cluster on a
+     candidate's top, and never add a sub-claim. Fewer than about five
+     real citers is a non-answer.
 3. **T1, merge, do not swap.** Keep every sub-claim shared by trees that
-   together hold at least half the probability. Swapping to a new tree lost
-   the real tree more often than merging.
+   together hold at least half the probability. Where the merged trees
+   disagree on a leaf, keep the heavier tree's claim (or the one nearer the
+   author's aside, card 17) and state the other as its failure branch;
+   never write a middle claim. Import a lighter tree's sub-claim only with
+   an author noun. (With merging, the author's answers raised Tree Recovery
+   by 18 points in batch 3, against 4 in batch 2.)
 4. **Kill leaf.** Start from the shape default (SKILL.md, step 3). When two
    trees are close, prefer the cheapest test whose outcome changes which
    tree is on top.
+5. **Make it hold (card 19).** Before showing the tree, check it against
+   card 19. A plan that impresses but will not survive the data is the
+   commonest failure.
 
 Generating the right tree was rarely the problem (the real top was among
 the candidates in 8 of 10 papers). Ranking and updating lost the points.
@@ -49,7 +62,8 @@ the precedents named, the hunch.
 - "Does it work the same for A and B" is measurement invariance, not a
   mean-gap shift.
 - A hunch that questions a default ("why always A to B?") is the bet. A
-  mechanism hunch goes to the Discussion.
+  mechanism hunch goes to the Discussion, unless NEW is built on it; then
+  it is a sub-claim, shown by derivation or an oracle arm.
 
 **Propose:** map each noun to a slot and show the mapping. When your
 technical reasoning argues against a noun, offer it as a qualifier, not a
@@ -76,7 +90,9 @@ methods paper").
 
 **Propose:** the lean shape as option (a) only for proceedings, fast open
 access and software papers. A methods journal or a substantive domestic
-journal carries its usual battery. "Conceptual" means no numeric demo.
+journal carries its usual battery. "Conceptual" means no numeric demo,
+but still re-shows evidence the author names. Not for a tutorial: one
+worked example; a check of the method is an appendix on it.
 
 ## 3. Bet on the boring answer, at the right level [7 papers]
 
@@ -86,21 +102,25 @@ reviewed together.
 
 **Bet:** NEW matches the reference apart from a small price (card 8), and
 only NEW computes at scale; or the net or focal effect is small or null.
+For a tool or tutorial: equivalent where the incumbent applies; the win is
+coverage outside it.
 
 **Not when:**
-- the author names a mechanism by which OLD is biased (card 7);
+- the author names a mechanism by which OLD is *biased* (card 7, and only
+  for that quantity);
 - the alternatives are substantive orderings or mediators (both are
   non-zero and one is larger);
-- the foil is "they correlate highly" (card 11);
-- the paper is a tool or resource paper (card 10).
+- the foil is "they correlate highly" (card 11).
 
 **Propose:** the boring option next to a "one wins" option.
 
 ## 4. When the author names a cost, feasibility is a claim [7 papers]
 
 **Notice:** the author's own words: "slow", "runs out of memory", "no big
-inverse", "C++ barrier", "can't measure past age 3 at survey cost". A cost
-you infer yourself gets no sub-claim and is never the kill leaf.
+inverse", "C++ barrier", "can't measure past age 3 at survey cost"; or an
+exact quantity that "explodes" (all patterns, K^m, a big inverse), where
+NEW's route to compute it is a sub-claim. A cost you infer yourself gets
+no sub-claim and is never the kill leaf.
 
 **Bet:** run time, memory or feasibility at full size is its own sub-claim
 with its own table, often a clause in the top ("at a fraction of the run
@@ -114,8 +134,10 @@ time and memory limit).
 
 **Notice:** the author knows the parent, of any type.
 
-**Bet:** the parent's design, analysis steps and headline metric carry
-over.
+**Bet:** the parent's *design* carries over (cells, generator, levels,
+nested blocks, model forms, analysis steps, headline metric), not its
+results. The parent's system is often one cell of a factorial on its own
+features. Do not replicate the parent's table unless the author asks.
 - Simulation cells become Study 1; the new condition is Study 2.
 - A two-stage check becomes nested models (background first, then the
   focal variables).
@@ -135,7 +157,8 @@ can reach. At N in the thousands everything is detectable, and the paper
 calls a difference small or large in the reader's unit.
 
 **Propose:** set the range in the reader's practical unit before the data
-are seen. No range for resource, software or conceptual papers.
+are seen. No range for resource, software, tutorial or argument papers,
+or when the paper decides by a test at N in the thousands.
 
 ## 7. The complaint names where NEW wins [3 papers]
 
@@ -146,6 +169,10 @@ arrow always go from emotion to social".
 **Bet:** NEW, or the non-default ordering, wins on exactly that quantity.
 The parameter named in the complaint is the main design factor, varied
 widely, and the expert fix of OLD is sensitive to it.
+
+**Not when:** OLD is the author's own (a self-fork): the kept goal is the
+top, and the complaint is the kill contrast in a tool or tutorial
+(card 14).
 
 **Propose:** this top first. Do not demote it on your own reasoning.
 
@@ -159,13 +186,13 @@ more underestimated than the reference but less than the baseline;
 undercoverage caused by point-estimate bias.
 
 **Propose:** put the price in the qualifier with its own leaf. Make the
-kill bound one-sided (NEW lies between the reference and the baseline),
-not a ± band.
+bound one-sided against a reference you have: the author's baseline, else
+the Monte Carlo truth. Never add an arm or a price to define it.
 
 ## 9. A non-answer is not a null [4 papers]
 
 **Notice:** "no bet", "whatever it shows", "haven't run it", "don't know
-yet".
+yet"; also a citer list with fewer than about five real citers.
 
 **Bet:** the paper still states a verdict, usually the one card 7 or card 3
 points to.
@@ -182,7 +209,8 @@ format, tools to find and pull", "accuracy is in the methods paper".
 workflow, and demos spanning the classes the author names. No accuracy
 study, no head-to-head, no findings clause.
 
-**Propose:** kill leaf = the hardest claimed case, end to end.
+**Propose:** kill leaf = the contrast on the running example (card 14).
+The hardest case is a demo when the authors wrote the software.
 
 ## 11. A reassuring aggregate hides local movement [2 papers]
 
@@ -213,6 +241,80 @@ the rest.
 **Propose:** a novelty reading as a pre-gate before Gate 1. Keep building
 the plan the author described; the kill leaf still follows the shape.
 
+## 14. A tutorial's kill leaf is its contrast on the running example [3 papers]
+
+**Notice:** a tutorial or tool for an existing method, one running example,
+and a claim that users' default is wrong or the incumbent cannot fit it.
+
+**Bet:** the paper ends if the contrast is invisible on that example (the
+conditional SEM is flat at the SEM, the slope SD is negligible next to the
+mean, NEW disagrees with the incumbent where both fit). Correctness is a
+precondition.
+
+**Propose:** kill leaf = default vs NEW, or incumbent vs NEW on the overlap,
+on the running example, with a size or decision-change threshold.
+
+## 15. A derived NEW is checked against the truth, not a rival [3 papers]
+
+**Notice:** NEW is a derivation (an SE, a bound, a scale) with no estimand
+shared with OLD, or OLD "does not cover" the quantity users report.
+
+**Bet:** sub-claim 1 is the result that holds by construction. The check is
+NEW against the Monte Carlo or population truth, not against an OLD arm.
+The kill cell is where the model is violated or the approximation least
+stable; a grid under the model is a correctness check.
+
+**Propose:** no OLD in the top. Kill leaf in the hardest or misspecified
+cell. An n floor or misspecification limit qualifies NEW.
+
+## 16. An argument's kill leaf is its one concrete case [2 papers]
+
+**Notice:** an essay or rebuttal saying something is feasible or critics
+were wrong; data "the critics used" or a past fit is mentioned.
+
+**Bet:** the paper shows one case: a small-sample fit that works, or the
+critics' data refit with the defended model. A lineage reading almost
+surely passes and is a precondition.
+
+**Propose:** kill leaf = that case. Ask: "Have you seen one case where it
+worked? On whose data?"
+
+## 17. The aside carries the direction [2 papers]
+
+**Notice:** a neutral pick plus a hedge: "which I think is wrong", "but
+moves hit non-contact more".
+
+**Bet:** the aside is the finding. The paper leans that way, and the weaker
+side is a "no change" leaf.
+
+**Propose:** keep the leaning tree on top and give the weaker side a
+negligible-range leaf. Never average it away.
+
+## 18. A definitional or agenda essay has a history and a criterion [2 papers]
+
+**Notice:** "where does this rule come from", "what counts as X", a default
+traced to an old result.
+
+**Bet:** one sub-claim traces the origin (experience, an old theorem, what
+later methods did to it); another adds a criterion (curves, not
+parameters).
+
+**Propose:** both sub-claims. Ask the author to name the old result.
+
+## 19. A tree that holds is bold only in its kill leaf [6 papers]
+
+**Notice:** your tree reads more impressive than the author's idea:
+numbers or "largely" in the top, an arm nobody named, a two-sided band on
+a price, an empirical kill where the core is a theorem.
+
+**Bet:** the published tree is more modest and survives the data. In 6 of
+10 papers a blind judge preferred the mentor's plan to write but the
+paper's plan to hold.
+
+**Propose:** sub-claim 1 holds by construction; numbers live in leaves,
+not the top; keep the author's hedges ("partly"); no unnamed arm; the risk
+sits in the kill leaf only.
+
 ## Waiting for a second case
 
 - A reference-table sequel: compute one cell before framing; the headline
@@ -224,11 +326,20 @@ the plan the author described; the kill leaf still follows the shape.
   invariance, and hit the ceiling at older ages (2 minor hits).
 - An ad hoc SE in a real-data paper gets a small coverage simulation.
 - A revived estimator needs an identification sub-claim.
-- "No big inverse" means SE timing is a scaling claim.
 - Approximate-inference software sells its diagnostics.
 - For a log-data outcome, the measurement model is the kill leaf.
 - Get the block-by-session map before defining position.
 - Survey venue: strata and the sampling frame come first.
 - A domestic ed-psych mediation paper carries CMV, controls, CR/AVE and VAF.
-- A definitional fork adds a criterion, has a history sub-claim and comes
-  before the rival framework.
+- A fix buys convergence, not truth; an oracle arm tests a mechanism.
+- Advocacy for an existing method gets a practice-gap leaf.
+- No implied moments means no global fit index.
+- A self-fork sells a population-free score by anchor linking; two named
+  datasets, two leaves.
+- A sparse-cell rule; a choice rule tied to the construction.
+- Deletion is weight zero; a straw rule is beaten widely, an expert rule
+  narrowly.
+- A start-general rule; wrong claims are wrong all the way down.
+- An asymptotic SE: an n floor qualifies NEW (near promotion).
+- Panel group gap: partial, nested blocks, a within-group model;
+  forward-looking event items.
