@@ -1,5 +1,28 @@
 # Changelog
 
+## 5.2.0 (2026-12-01)
+From recovery batch 1 (ten papers, mean 36.7/50 raw, 40.8/50 with
+different-but-valid credit). Only patterns seen in two or more papers.
+- New `references/intuition.md`: six intuition cards (the author's words
+  are the plan; venue and means predict the shape; bet on the boring
+  answer; feasibility is a claim when cost is the motive; the parent's
+  design becomes Study 1; precision decides the negligible range).
+- The author's words come first: map each noun in the author's
+  description to a plan slot before proposing options.
+- HARM by paper type (6 papers): how-to and instrument papers may claim a
+  cost that stops the work; description and review papers a question
+  readers cannot answer. Replaces the 5.1 "slowness only if wrong" rule,
+  which made solvers invent harms.
+- Kill leaf by paper shape (5 papers): the 5.1 comparison default is now
+  one case among several.
+- Paper shapes table in the field pack (5 papers): not every paper needs
+  a simulation; proceedings take the leanest shape.
+- Parent not at hand: ask the author to recall its design (2 papers).
+- Baseline includes what users fall back to today (2 papers).
+- Negligible range no narrower than the sample can reach (2 papers).
+- Description sub-claims now include the conventional reliability and
+  validity battery and invariance for group comparisons.
+
 ## 5.1.0 (2026-12-01)
 From recovery-experiment pilot 1 (one paper, two runs; single-paper evidence
 where noted in experiments/).

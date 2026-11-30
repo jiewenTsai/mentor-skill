@@ -21,11 +21,30 @@ adds to the pipeline and never changes it.
 | Description | Properties of an instrument, norms, structure | "Psychometric properties of X" describes the world |
 | Effect | Rare as a lead paper here | |
 
+## Paper shapes and the evidence they need
+
+| Shape | Evidence | Simulation? |
+|-------|----------|-------------|
+| Comparison | Methods on the same conditions, the parent's design as Study 1 | Yes |
+| New method | Derivation, recovery, NEW fitted at realistic size | Usually |
+| Derivation and demo | Proof or construction, a worked numeric check, code, one real-data illustration | No |
+| Review | Taxonomy of proposals with their formal relations, a small comparison of the runnable ones | Small |
+| Reference table | An analytic grid, checked against a few simulated cells | Check only |
+| Tutorial or procedure | Cheat sheet or explicit procedure, a benchmark, one worked example per task | No |
+| Case study | A model extension fitted to one real dataset by a nested model ladder | Optional |
+| Pooled data | The same model on many datasets, pooled by meta-analysis, heterogeneity | No |
+| Instrument | Pilot to formal study: reliability, retest, CFA of planned dimensions, criterion and known-groups validity, IRT linking | No |
+| Secondary-data effect | Invariance, one main model, the directional test; robustness as upgrades | No |
+
+Proceedings chapters and fast open-access venues take the leanest shape
+that answers the question. Offer the heavier shape as an upgrade.
+
 ## Usual sub-claims (starting points for the tree)
 
 **Method property: new method.** OLD fails under C. NEW is accurate under C. NEW agrees
 with OLD where OLD works. The condition that identifies NEW holds (a
-logical claim, tested by derivation).
+logical claim, tested by derivation). NEW can be computed at realistic
+size, and how fast, when cost is the motive.
 
 **Method property: comparison or decision rule.** OLD and NEW target the same quantity, or
 the paper says which one the user wants. Each method returns a usable result in
@@ -37,9 +56,18 @@ beyond the model and conditions that produced it (hold out conditions). A
 user can compute the rule's input from their own data.
 
 **Description: scale or norm.** Follow the validity argument for a named use: the
-items measure one thing, the score is precise enough where the decision is
-made, the score means the same across groups compared, the cut score is
-stable across samples.
+score is reliable (internal consistency, retest), the planned dimensions
+hold (CFA, or a multidimensional IRT model when facets are reported), the
+score relates to a criterion and separates known groups, the score is
+precise enough where the decision is made, and it means the same across
+the groups compared (configural, metric, scalar invariance).
+
+**Any type with a group comparison.** "Works the same for A and B" is a
+measurement-invariance sub-claim before any group difference is read.
+
+**Review.** The proposals fall into a few classes; classes coincide under
+named conditions; the runnable ones perform alike or differ on a stated
+outcome.
 
 ## Evidence standards
 
@@ -48,14 +76,14 @@ stable across samples.
   algorithm correct, did it converge to an identified solution, is the
   inference valid.
 - **Kill leaf.** Often a reading: does the parent's design already cover
-  the condition? Otherwise the cheapest pilot of the claim most likely to
-  fail.
+  the condition? Otherwise the cheapest test of the claim most likely to
+  fail, chosen by shape (SKILL.md, step 3).
 - **Negligible range.** In the reader's units: a difference in a score, a
   classification rate, a reliability, a rejection rate or a standard error
   that no applied user would act on. Not "bias below 0.05" by default.
-- **Simulation design.** Conditions drawn from what real data look like,
-  including at least one condition from the parent. More than one model. A
-  plain baseline. Outcomes beyond bias: RMSE, coverage when intervals are
+- **Simulation design** (when the shape needs one). Conditions drawn from
+  what real data look like, starting from the parent's own design. More
+  than one model. A plain baseline and the method users fall back to. Outcomes beyond bias: RMSE, coverage when intervals are
   claimed, rejection rates when a model decision is claimed, and the share
   of failed runs, reported and not dropped. Monte Carlo standard errors for
   the key outcomes. A framework that records seeds and errors per

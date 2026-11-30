@@ -3,20 +3,21 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
 license: CC-BY-4.0
 metadata:
-  version: "5.1.0"
+  version: "5.2.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 5.1. One skill, four stations, five gates. Every term is defined
+Version 5.2. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
 `references/tests.md`. Writing rules are in `references/writing.md`. The
 field pack for quantitative methods is `references/psychometrics.md`.
 Blank project files are in `templates/`.
 
 Read only what the current step needs. Station 1 needs this file,
-`templates/plan.md` and `references/psychometrics.md`. Gate 1 loads
+`templates/plan.md`, `references/intuition.md` and
+`references/psychometrics.md`. Gate 1 loads
 `references/tests.md`. Open other files when a step names them.
 
 ## Principles
@@ -48,6 +49,13 @@ have read. Anything that needs planning (the top, the design, thresholds,
 sub-claims, the kill leaf) the mentor proposes as two or three options,
 says which it would pick and why, and lets the author choose or rewrite.
 At most three questions or option sets per turn.
+
+**The author's words come first.** Before proposing, map each noun in the
+author's description (the decision, the outcome, the fallback users take,
+the tasks, the groups, the hunch) to a slot of the plan, and show the
+mapping. Do not replace the author's outcome or HARM with one you find
+more convincing; offer yours as an add-on. Then use the bets in
+`references/intuition.md` to shape the options, leaner shape first.
 
 Once per station, take the view of a reader of the target journal from
 outside the specialty and ask: "who decides what differently?" That reader
@@ -83,12 +91,15 @@ Work in this order. Do not skip ahead.
 - TASK is what both papers do. OLD is the parent's method, or the rule it
   recommends. NEW is ours. HARM is the wrong decision or inference OLD
   causes, in the units of that decision.
-- A gap or "not yet studied" is not a HARM. Slowness or effort is a HARM
-  only when it produces wrong answers: a manual pipeline that fails
-  silently, cannot be computed in some cases, or is done wrong in
-  practice. "They give different
-  numbers" is not a HARM until one is shown to be wrong, and only if OLD
-  and NEW target the same quantity.
+- What counts as HARM depends on the paper type. Method property or
+  effect: a wrong decision or inference; "they give different numbers"
+  counts only if both target the same quantity and one is shown wrong.
+  How-to or instrument: a cost that stops the work (cannot be run, cannot
+  be measured at the needed scale, error-prone by hand). Description or
+  review: a question readers cannot answer now, with the decision it
+  blocks. "Not yet studied" alone is never a HARM.
+- Whatever the HARM, cost and speed can still be claims: when the motive
+  is cost or scale, run time or feasibility gets its own sub-claim.
 - When the parent is a comparison study that recommends a rule, use:
   "[Author] recommend OLD-RULE for TASK. Under C, OLD-RULE leads to HARM.
   NEW-RULE avoids it."
@@ -96,8 +107,11 @@ Work in this order. Do not skip ahead.
   what decision it would change. If there is no parent yet, propose two or
   three candidate parents (papers that state OLD or recommend the rule)
   and ask the author to pick one. Do not go on without a parent.
-- Choose the paper type (method property, description, effect, how-to;
-  see the glossary).
+- Choose the paper type (method property, description, effect, how-to)
+  and its shape (comparison, new method, derivation and demo, review,
+  reference table, tutorial, case study, instrument, secondary-data
+  effect); see `references/psychometrics.md`. The shape sets what evidence
+  the paper needs: not every paper needs a simulation.
 - Name the template paper now: a recent paper of the same type in the
   target journal. A journal with no such paper is the wrong target. For a
   proceedings venue, or when it cannot be checked now, write the venue
@@ -112,8 +126,9 @@ Work in this order. Do not skip ahead.
 - OLD in the parent's own words, with page or section;
 - HARM: one documented instance, or "shown by us, leaf TBD" (fill the
   leaf at step 3).
-If the PDF is not at hand, ask for it once and mark these rows
-unverified. Meanwhile a draft tree may be built, headed "draft: OLD
+If the PDF is not at hand, ask for it once, and ask the author what they
+remember of its design (model, factors, levels) and which parts they keep.
+Mark these rows unverified. Meanwhile a draft tree may be built, headed "draft: OLD
 unverified". It cannot pass Gate 1. When the parent is read, recheck the
 tree; if the parent already covers NEW, discard it.
 
@@ -130,9 +145,10 @@ Logic check: all sub-claims true => top true; one false => top falls
 2 [sub-claim]                                 confidence: medium
   2a test: ...   kill if: ...   object: ...
 
-Design: factors and levels with their real-data source, methods compared
-incl. a plain baseline, outcomes, replications or sample, failed runs
-(counted, not dropped)
+Design (fit to the shape): factors and levels with their real-data
+source (the parent's design first), methods compared incl. a plain
+baseline and the method users fall back to today, outcomes, replications
+or sample, failed runs (counted, not dropped)
 ```
 
 - The top is an argument: a reader could reply "I disagree". The author
@@ -144,13 +160,15 @@ incl. a plain baseline, outcomes, replications or sample, failed runs
   single level is enough for a secondary qualifier.
 - A kill threshold names what is measured, in the reader's units, and over
   which cases (every cell, or a named subset). Name a negligible range: an
-  interval inside it is evidence of no difference.
-- The kill leaf is the cheapest test most likely to end the paper as
-  planned. It may be a reading of the parent or a two-day pilot. For a
-  comparison, the default is a pilot that runs every method in the
-  hardest cell of the design: a method that fails or cannot be computed
-  there is often the finding. It runs first. Others follow, lowest
-  confidence first.
+  interval inside it is evidence of no difference. Set it no narrower than
+  the interval the available sample can reach.
+- The kill leaf is the cheapest test of the claim most likely to end the
+  paper as planned. It runs first; others follow, lowest confidence first.
+  By shape: comparison, every method in the hardest cell (a method that
+  fails there is often the finding); new method, NEW fitted at full size;
+  case study or secondary data, the main model on the real data; number
+  or reference table, compute one cell; pooled data, the headline
+  coefficient on a handful of datasets; how-to, a small benchmark.
 - A threshold must be able to fire in every cell it covers. A threshold
   that is only defined when OLD works cannot detect OLD failing.
 - When the author cannot write the top, sketch the open questions as an

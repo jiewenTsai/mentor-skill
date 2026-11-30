@@ -1,7 +1,7 @@
 # mentor
 
 一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
-同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 5.1。
+同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 5.2。
 
 A research-paper mentor skill for quantitative methods and psychometrics.
 One skill, works in Claude, ChatGPT and Gemini.
@@ -46,12 +46,12 @@ Settings → Capabilities → Skills → **Upload skill**，選 `mentor-skill.zi
 ### ChatGPT
 建立 GPT（Explore GPTs → Create → Configure），或建立一個 Project：
 1. 把 `instructions.md` 的全文貼進 **Instructions**。
-2. 把其餘 9 個檔案上傳到 **Knowledge**。
+2. 把其餘 10 個檔案上傳到 **Knowledge**。
 
 ### Gemini
 Gems → New Gem：
 1. `instructions.md` 全文貼進 **Instructions**。
-2. 其餘 9 個檔案加到 **Knowledge**（上限 10 個）。
+2. 其餘 10 個檔案加到 **Knowledge**（上限 10 個）。
 
 ### 命令列 agent（Codex CLI、Gemini CLI 等）
 `skills/mentor/` 符合 Agent Skills 標準，複製到對應資料夾：
@@ -75,6 +75,7 @@ Gems → New Gem：
 ```
 skills/mentor/
   SKILL.md                 主流程（先讀這個）
+  references/intuition.md  直覺卡：從已發表論文回推學到的模式
   references/tests.md      所有關卡測試
   references/writing.md    寫作與翻譯規則
   references/glossary.md   名詞
