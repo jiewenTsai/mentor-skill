@@ -4,3 +4,11 @@ dist/
 mentor-private/
 **/phrasebank*
 **/*-full.md
+
+# Experiment sources are copyrighted: never commit
+experiments/*/source/
+# Paper-derived answer keys, author personas and Q&A in a simulated author voice stay local
+experiments/*/A/
+experiments/*/qa-log*.md
+experiments/*/opaque-map.md
+experiments/**/.t*

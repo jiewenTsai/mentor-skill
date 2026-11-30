@@ -1,0 +1,11 @@
+step	agent	tokens	tool_uses	duration_s
+A-setup	A	87984	10	173
+B-questions	B	62719	11	50
+A-answers	A	93441	5	36
+A-persona	A	95179	2	18
+B-build(oracle)	B	80151	6	160
+B2-questions(persona)	B2	61136	7	49
+A-answers(persona)	A	98032	2	20
+C-score(oracle)	C	78037	5	85
+B2-build(persona)	B2	81785	13	242
+C2-score(persona)	C2	80381	5	109
