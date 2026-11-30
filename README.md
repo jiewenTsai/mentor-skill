@@ -98,6 +98,10 @@ scripts/build.sh           產生 dist/ 的兩個 zip
 
 [CC BY 4.0](LICENSE)：可自由使用、修改、再散布，請註明出處（mentor, jwtsai）。
 
+## 評估紀錄
+
+實驗協定、評分與用量紀錄在另一個 repo：`mentor-skill-evals`。
+
 ## 狀態
 
 v5.0 由 mentor-verse 4.5 簡化而來，依據一次新手試用與一份專家審查。完整歷史見 `CHANGELOG.md`。
