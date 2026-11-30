@@ -56,9 +56,11 @@ Gate | ID | Test | Object tested | Status | Evidence file
   is defined in the Quantities line of plan.md. The design
   block is filled. Fail on: a branch written as a question, an undefined
   quantity, a threshold whose outcome is set by the author's choice of a
-  condition level.
+  condition level, or a threshold that cannot fire in some cell it covers
+  (for example, one defined only where OLD can be computed).
 - **F1 Fit.** The target journal has published this paper type recently,
-  and the template paper is named.
+  and the template paper is named. For a proceedings venue, the venue type
+  and paper shape are named instead.
 - **T2, T3, T6** on the OLD and HARM rows (see Target tests). T2 and T3
   apply to the HARM row only when HARM cites a published instance. At
   Gate 1, T6 passes when HARM is "shown by us" and names its leaf.

@@ -1,7 +1,7 @@
 # mentor
 
 一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
-同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 5.0。
+同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 5.1。
 
 A research-paper mentor skill for quantitative methods and psychometrics.
 One skill, works in Claude, ChatGPT and Gemini.

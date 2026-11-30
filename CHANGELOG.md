@@ -1,5 +1,23 @@
 # Changelog
 
+## 5.1.0 (2026-12-01)
+From recovery-experiment pilot 1 (one paper, two runs; single-paper evidence
+where noted in experiments/).
+- The author brings intent, the mentor brings the plan: ask the author only
+  what intent or experience can answer; propose the top, design, thresholds,
+  sub-claims and kill leaf as two or three options. Replaces "ask one
+  question at a time".
+- HARM: effort counts when it yields wrong answers (a manual pipeline that
+  fails silently or cannot be computed). "Slow" alone still does not.
+- Kill leaf for a comparison: by default, every method in the hardest cell.
+  A threshold must be able to fire in every cell it covers (new S22 clause).
+- Comparison sub-claims: each method returns a usable result in every cell.
+- A secondary qualifier may be covered by one robustness leaf.
+- Parent not at hand: a draft tree is allowed, marked "draft: OLD
+  unverified"; it cannot pass Gate 1.
+- Proceedings venue: name venue type and paper shape instead of a template
+  paper (F1).
+
 ## 5.0.0 (2026-12-01)
 Simplified from mentor-verse 4.5 after a first-user trial and an expert review.
 - Seven skills merged into one skill, `mentor`. Testing, status, draft and

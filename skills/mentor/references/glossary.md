@@ -35,7 +35,7 @@ old plan.md files. Read them as the term on their row.
 | Confidence | The author's guess that a sub-claim holds: low, medium, high | |
 | Kill threshold | Fixed before the run: the quantity, in the reader's units, over which cases, that fails the leaf | Kill criterion |
 | Negligible range | An interval in the reader's units no user would act on. A result inside it is evidence of no difference | |
-| Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a reading or a pilot | |
+| Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a reading or a pilot. For a comparison, by default every method in the hardest cell | |
 | Kill condition | The kill leaf, its threshold, and what the paper becomes if it fails | 認賠條件 |
 | Design block | Factors and levels with real-data source, methods incl. a baseline, outcomes, replications, failed runs | |
 | Ghost deck | One row per leaf: caption with numbers blank, threshold, what the paper becomes if it fails | |

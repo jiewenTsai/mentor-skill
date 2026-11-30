@@ -28,7 +28,9 @@ with OLD where OLD works. The condition that identifies NEW holds (a
 logical claim, tested by derivation).
 
 **Method property: comparison or decision rule.** OLD and NEW target the same quantity, or
-the paper says which one the user wants. Neither dominates over the stated
+the paper says which one the user wants. Each method returns a usable result in
+every cell; the share of failed or non-computable runs is an outcome and,
+when methods differ on it, a sub-claim. Neither dominates over the stated
 range. The rule, applied to the sample, beats always-OLD and always-NEW on
 a stated loss, counting the samples where a method fails. The rule holds
 beyond the model and conditions that produced it (hold out conditions). A
