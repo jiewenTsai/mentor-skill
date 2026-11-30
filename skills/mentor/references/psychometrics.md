@@ -27,12 +27,12 @@ adds to the pipeline and never changes it.
 |-------|----------|-------------|
 | Comparison | Methods on the same conditions, the parent's design as Study 1 | Yes |
 | New method | Derivation, recovery, NEW fitted at realistic size | Usually |
-| Derivation and demo | Proof or construction, a worked numeric check, code, one real-data illustration | No |
+| Argument | Proof or construction, or a re-reading of named precedents; a numeric check only when there is a formula; code when there is an algorithm | No |
 | Review | Taxonomy of proposals with their formal relations, a small comparison of the runnable ones | Small |
 | Reference table | An analytic grid, checked against a few simulated cells | Check only |
-| Tutorial or procedure | Cheat sheet or explicit procedure, a benchmark, one worked example per task | No |
+| Tool, resource or procedure | Architecture or standard, breadth, workflow code or an explicit procedure, a demo per named class or task, a benchmark when speed is claimed | No |
 | Case study | A model extension fitted to one real dataset by a nested model ladder | Optional |
-| Pooled data | The same model on many datasets, pooled by meta-analysis, heterogeneity | No |
+| Pooled data | The same model on many datasets, pooled by meta-analysis, heterogeneity | Only a coverage check for a proposed SE |
 | Instrument | Pilot to formal study: reliability, retest, CFA of planned dimensions, criterion and known-groups validity, IRT linking | No |
 | Secondary-data effect | Invariance, one main model, the directional test; robustness as upgrades | No |
 

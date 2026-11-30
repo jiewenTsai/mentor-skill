@@ -1,5 +1,29 @@
 # Changelog
 
+## 5.3.0 (2026-12-02)
+From recovery batch 2 (ten papers; Tree Recovery 45 at T0, 49 at T1; the
+real top was among the candidates in 8 of 10; the solver's plan won the
+blind comparison in 10 of 10, with caveats).
+- Station 1 is now "guess the tree, then update it": two or three candidate
+  trees with probabilities before the first question, updated after each
+  piece of evidence; merge rather than swap; a non-answer moves nothing;
+  the mentor's own objection is a qualifier, not evidence. Candidates table
+  added to plan.md.
+- intuition.md rewritten: the six cards narrowed with "not when" clauses
+  (cards 3 and 6 misled more often than they helped); seven new cards seen
+  in 2+ papers (the complaint names where NEW wins; a one-signed price; a
+  non-answer is not a null; tool papers claim it works; aggregates hide
+  local movement; more categories; a recalled paper does not pivot the plan).
+- Kill leaf by shape revised (6 papers): NEW against the expert OLD in the
+  deciding cell; a sure-pass precondition is not a kill leaf; when trees
+  are close, the test that changes which tree is on top.
+- A fallback is a comparator only if it estimates the same quantity.
+- Pruning never drops the author's named HARM or deliverable.
+- Negligible range only when the top claims absence or agreement, in the
+  reader's unit, fixed before the data.
+- Shapes: "argument" replaces "derivation and demo"; tools, resources and
+  procedures share one row.
+
 ## 5.2.0 (2026-12-01)
 From recovery batch 1 (ten papers, mean 36.7/50 raw, 40.8/50 with
 different-but-valid credit). Only patterns seen in two or more papers.

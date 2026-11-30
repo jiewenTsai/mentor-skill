@@ -17,7 +17,7 @@ old plan.md files. Read them as the term on their row.
 | Day One Answer | One arguable sentence written by the author before any run. The top of the tree | Paper sentence |
 | Answer | The Day One Answer rewritten as a verdict after the report is frozen | 本文一句話 |
 | Paper type | Effect, description, method property (under C, does M have P), how-to | |
-| Paper shape | The form a type takes, which sets the evidence: comparison, new method, derivation and demo, review, reference table, tutorial, case study, pooled data, instrument, secondary-data effect | |
+| Paper shape | The form a type takes, which sets the evidence: comparison, new method, argument, review, reference table, tool/resource/procedure, case study, pooled data, instrument, secondary-data effect | |
 | Intuition card | A pattern from recovered papers: what to notice, what the real paper usually is, what to propose (`references/intuition.md`) | |
 | The rule | Who does what differently, as "if C, use NEW". The selling point; its final wording is the citable rule | Selling point, so-what, decision rule |
 | Citable rule | The rule's final wording, repeated in title, abstract, discussion and conclusion | |

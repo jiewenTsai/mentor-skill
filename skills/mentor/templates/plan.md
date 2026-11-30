@@ -20,6 +20,12 @@ Blocking tests: 0 pass / 0 fail / 0 not run   tests.md v0
 
 ## Station 1
 
+### 0. Candidate trees (prior x evidence)
+| Tree | Top (one line) | Kill leaf | P at T0 | Evidence that moved it | P now |
+|------|----------------|-----------|---------|------------------------|-------|
+| A    |                |           |         |                        |       |
+| B    |                |           |         |                        |       |
+
 ### 1. Parent and diff
 Parent: [Author, year, journal]
 Template paper: [same type, target journal]

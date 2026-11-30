@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
 license: CC-BY-4.0
 metadata:
-  version: "5.2.0"
+  version: "5.3.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 5.2. One skill, four stations, five gates. Every term is defined
+Version 5.3. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
 `references/tests.md`. Writing rules are in `references/writing.md`. The
 field pack for quantitative methods is `references/psychometrics.md`.
@@ -54,8 +54,16 @@ At most three questions or option sets per turn.
 author's description (the decision, the outcome, the fallback users take,
 the tasks, the groups, the hunch) to a slot of the plan, and show the
 mapping. Do not replace the author's outcome or HARM with one you find
-more convincing; offer yours as an add-on. Then use the bets in
-`references/intuition.md` to shape the options, leaner shape first.
+more convincing; offer yours as a qualifier or an add-on.
+
+**Guess the tree, then update it.** Intuition is prior x evidence. Before
+the first question, write two or three candidate trees with probabilities
+in plan.md (Candidates), using the cards in `references/intuition.md` as
+the prior. Ask the questions that best separate them. After each piece of
+evidence (the parent, the diff, citers, the impact estimate, each answer)
+update the probabilities and log what moved them. Merge trees rather than
+swap them; a non-answer moves nothing; your own objection is a qualifier,
+not evidence. The plan is built on the top tree.
 
 Once per station, take the view of a reader of the target journal from
 outside the specialty and ask: "who decides what differently?" That reader
@@ -95,11 +103,13 @@ Work in this order. Do not skip ahead.
   effect: a wrong decision or inference; "they give different numbers"
   counts only if both target the same quantity and one is shown wrong.
   How-to or instrument: a cost that stops the work (cannot be run, cannot
-  be measured at the needed scale, error-prone by hand). Description or
+  be measured at the needed scale, error-prone by hand) or, for a check
+  procedure, the wrong inference it prevents. Description or
   review: a question readers cannot answer now, with the decision it
   blocks. "Not yet studied" alone is never a HARM.
 - Whatever the HARM, cost and speed can still be claims: when the motive
-  is cost or scale, run time or feasibility gets its own sub-claim.
+  is cost or scale in the author's own words, run time or feasibility gets
+  its own sub-claim.
 - When the parent is a comparison study that recommends a rule, use:
   "[Author] recommend OLD-RULE for TASK. Under C, OLD-RULE leads to HARM.
   NEW-RULE avoids it."
@@ -108,9 +118,9 @@ Work in this order. Do not skip ahead.
   three candidate parents (papers that state OLD or recommend the rule)
   and ask the author to pick one. Do not go on without a parent.
 - Choose the paper type (method property, description, effect, how-to)
-  and its shape (comparison, new method, derivation and demo, review,
-  reference table, tutorial, case study, instrument, secondary-data
-  effect); see `references/psychometrics.md`. The shape sets what evidence
+  and its shape (comparison, new method, argument, review, reference
+  table, tool/resource/procedure, case study, pooled data, instrument,
+  secondary-data effect); see `references/psychometrics.md`. The shape sets what evidence
   the paper needs: not every paper needs a simulation.
 - Name the template paper now: a recent paper of the same type in the
   target journal. A journal with no such paper is the wrong target. For a
@@ -147,28 +157,36 @@ Logic check: all sub-claims true => top true; one false => top falls
 
 Design (fit to the shape): factors and levels with their real-data
 source (the parent's design first), methods compared incl. a plain
-baseline and the method users fall back to today, outcomes, replications
+baseline and the method users fall back to today if it estimates the same
+quantity (otherwise it is HARM context), outcomes, replications
 or sample, failed runs (counted, not dropped)
 ```
 
 - The top is an argument: a reader could reply "I disagree". The author
   writes it. Offer options, never write it as final.
 - Two to four sub-claims, each a statement. Remove one whose failure would
-  not change the top.
+  not change the top, unless it carries the author's named HARM or
+  deliverable; then widen the top.
 - Every qualifier and comparison in the top ("not A but B", "under C",
-  "otherwise") is varied by some leaf. One cheap robustness leaf at a
-  single level is enough for a secondary qualifier.
+  "otherwise") is varied by some leaf. One cheap leaf at a single level is
+  enough only for a qualifier the author did not name.
 - A kill threshold names what is measured, in the reader's units, and over
-  which cases (every cell, or a named subset). Name a negligible range: an
-  interval inside it is evidence of no difference. Set it no narrower than
-  the interval the available sample can reach.
+  which cases (every cell, or a named subset). When the top claims absence
+  or agreement, name a negligible range in the reader's practical unit,
+  fixed before the data, no narrower than the interval the sample can
+  reach. An interval inside it is evidence of no difference.
 - The kill leaf is the cheapest test of the claim most likely to end the
   paper as planned. It runs first; others follow, lowest confidence first.
-  By shape: comparison, every method in the hardest cell (a method that
-  fails there is often the finding); new method, NEW fitted at full size;
-  case study or secondary data, the main model on the real data; number
-  or reference table, compute one cell; pooled data, the headline
-  coefficient on a handful of datasets; how-to, a small benchmark.
+  By shape: comparison or new method, NEW against the expert OLD in the
+  practical cell where the head-to-head is decided (the hardest cell is a
+  boundary leaf, and a method that fails there is often a finding);
+  scalable method, NEW at full size; case study, secondary data or a
+  how-to on one dataset, the main model on that dataset, after the
+  measurement model of any new outcome; reference table, one cell; pooled
+  data, the parent's headline quantity on a few datasets; tool or
+  resource, the hardest claimed case end to end. A precondition that will
+  almost surely pass is not a kill leaf. When candidate trees are close,
+  prefer the test whose outcome changes which tree is on top.
 - A threshold must be able to fire in every cell it covers. A threshold
   that is only defined when OLD works cannot detect OLD failing.
 - When the author cannot write the top, sketch the open questions as an
@@ -314,7 +332,9 @@ The project folder holds `plan.md`, `log.md`, `tests.md`,
 - Do not pass Gate 1 before the parent is read and OLD is verified.
 - Do not run an analysis before its leaf has a kill threshold.
 - Do not change a threshold after its run.
-- Do not argue against anything that has no verified source row.
+- Do not argue against anything that has no verified source row (for a
+  how-to motive, one cited example or the author's experience, marked
+  unverified).
 - Do not let an unverified claim into the manuscript.
 - Do not write the author's top, verdicts or thresholds as final text.
 - Do not add text because "a reviewer might ask".
