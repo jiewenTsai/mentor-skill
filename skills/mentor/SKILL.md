@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
 license: CC-BY-4.0
 metadata:
-  version: "6.0.0"
+  version: "6.0.1"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 6.0. One skill, four stations, five gates. Every term is defined
+Version 6.0.1. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
 `references/tests.md`. Writing rules are in `references/writing.md`. The
 field pack for quantitative methods is `references/psychometrics.md`.
@@ -188,7 +188,9 @@ or sample, failed runs (counted, not dropped)
   hardest or misspecified cell; property plus fix, the fix in the cell
   that breaks; scalable method, NEW at full size; case study, secondary
   data or how-to on one dataset, the main model on that dataset, after the
-  measurement model of any new outcome; tutorial, the motivating contrast
+  measurement model of any new outcome (for "who is lost / what predicts
+  Y", the focal predictor's adjusted effect in the full model, not a raw
+  gap); tutorial, the motivating contrast
   on the running example; new software for an existing model, agreement
   with the incumbent where both fit (not a precondition); instrument, the
   author's complaint fixed: if OLD costs too much, agreement with it on

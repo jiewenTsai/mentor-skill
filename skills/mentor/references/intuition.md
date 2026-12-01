@@ -348,6 +348,11 @@ author always has.
   effect at that level); the total effect and any contrast with OLD are
   sub-claims.
 A test the author mentions in passing is not the job.
+Card 20 is for papers whose NEW is a method, measure or model. In a
+substantive paper (who drops out, what predicts an outcome, how two
+groups differ) there is no reference to beat: the kill leaf is the focal
+association in the adjusted model, and a raw gap or a proxy (a parent's
+answer, a cited figure) is a sub-claim.
 
 ## 21. A hedge stays a hedge [4 papers]
 
@@ -361,7 +366,9 @@ In four of four empirical papers where this happened, the threshold or
 firm claim was contradicted by the results.
 
 **Propose:** a hedged direction gets a direction-only leaf (sign, or
-"non-zero"), no size threshold. "Not sure" or "no bet" adds no sub-claim;
+"non-zero"), no size threshold; a hedge that still names a direction
+("not sure, maybe higher") keeps that direction (card 17). "Not sure" or
+"no bet" with no direction adds no sub-claim;
 it goes to the next-fork list or becomes a descriptive question. Never
 add an effect the author did not name (a leftover direct path, an extra
 predictor) as a sub-claim.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 6.0.1 (2026-12-02)
+From batch 7 (ten new papers on 6.0, each run three times). 6.0 was stable
+(kill score the same in at least 2 of 3 runs for 10/10 papers; TR spread
+4.5) and held on tree recovery (77.7), risk placement (0.8) and claims
+holding (91%); the kill leaf reached 11/20, just under the 12/20 bar.
+Small clarifications, no new mechanism:
+- Card 20 scoped to method, measure and model papers. In substantive
+  papers (who drops out, what predicts Y) the kill leaf is the focal
+  association in the adjusted model; a raw gap or proxy is a sub-claim
+  (q023, q024, q027 pattern). Also in the step-3 shape list.
+- Card 21: a hedge that still names a direction ("not sure, maybe higher")
+  keeps a direction-only leaf, as card 17 says.
+
 ## 6.0.0 (2026-12-02)
 5.9 frozen after a generalisation test on eight papers never used before
 (batch 6): kill leaf 10/16, Tree Recovery after the author's answers 71,
