@@ -1,5 +1,19 @@
 # Changelog
 
+## 6.0.3 (2026-12-03)
+From batch 9 and a re-score of the methods kill leaf with a second,
+independent setter (batches 8-9). Two setters agreed on the kill leaf in
+8 of 10 papers; the mentor found a defensible kill leaf in 85% but the
+paper's own in only 40-50%. The misses had a direction: when a paper had
+to show first what an old habit costs, card 20 pulled the kill leaf to
+NEW against its reference.
+- Card 20, SKILL.md step 3 and the short instructions: a habit complaint
+  is the HARM. If nobody has shown what the habit costs, the kill leaf is
+  OLD's harm against the truth and NEW is a sub-claim; if the cost is
+  known, the kill leaf is NEW against its reference. One question to ask
+  the author when unsure.
+- Card 14 points to card 20 for this choice.
+
 ## 6.0.2 (2026-12-02)
 From batch 8 (ten new papers on 6.0.1). 6.0.1 held: kill leaf 12/20
 (substantive papers 8/12, up from 2/8), tree recovery 72, risk placement

@@ -254,8 +254,8 @@ precondition.
 
 **Propose:** kill leaf = default vs NEW, or incumbent vs NEW on the overlap,
 on the running example, with a size or decision-change threshold.
-The default here is the one NEW replaces. A habit the author complains
-about that NEW does not replace is a sub-claim (card 20).
+The default here is the one NEW replaces. For a habit the author
+complains about, card 20 decides whether its harm or NEW is the kill leaf.
 
 ## 15. A derived NEW is checked against the truth, not a rival [3 papers]
 
@@ -318,7 +318,7 @@ paper's plan to hold.
 not the top; keep the author's hedges ("partly"); no unnamed arm; the risk
 sits in the kill leaf only.
 
-## 20. The kill leaf is NEW doing its own job against a reference [7 papers]
+## 20. The kill leaf is NEW doing its own job against a reference [11 papers]
 
 **Notice:** your tree has a leaf where NEW meets a reference (the Monte
 Carlo truth, the incumbent software where both fit, the costly
@@ -350,12 +350,22 @@ author always has.
   effect at that level); the total effect and any contrast with OLD are
   sub-claims.
 A test the author mentions in passing is not the job.
-A complaint about a user habit that NEW does not itself replace (users
-skip a check, report one value as if certain, keep a default model) is
-the HARM and the rule, not the job. The kill leaf stays NEW against its
-reference: the incumbent estimator where both fit, or a derived result
-against the full model or the truth. The contrast with the habit, or a
-verdict change on the worked example, is a sub-claim.
+A complaint about a user habit (users skip a check, report one value as
+if certain, assume something is zero, keep a default model) is the HARM.
+Whether it is also the job depends on what the paper must establish
+first:
+- The habit's cost has not been shown yet ("nobody has looked at what
+  ignoring X does", "people just assume X away"): the kill leaf is OLD's
+  harm against the truth or the correct model, in the conditions users
+  actually meet (the paper ends if the habit turns out harmless). NEW,
+  any remedy, and a verdict change on the worked example are sub-claims.
+- The cost is already known (the parent or the field shows it; the author
+  takes it for granted and wants a better tool): the kill leaf is NEW
+  against its reference, the incumbent where both estimate the same
+  quantity, else the truth or the full model. The contrast with the habit
+  is a sub-claim.
+If unsure, ask: "Has anyone shown how much this habit costs, or is that
+part of what you want to show?"
 Card 20 is for papers whose NEW is a method, measure or model. In a
 substantive paper (who drops out, what predicts an outcome, how two
 groups differ) there is no reference to beat: the kill leaf is the focal
