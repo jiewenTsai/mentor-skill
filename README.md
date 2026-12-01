@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 6.0.1.
+The same files work in **Claude, ChatGPT and Gemini**. Version 6.0.2.
 
 ## What it does
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.0.2 (2026-12-02)
+From batch 8 (ten new papers on 6.0.1). 6.0.1 held: kill leaf 12/20
+(substantive papers 8/12, up from 2/8), tree recovery 72, risk placement
+0.95, claims holding 87%. One fix from a two-paper pattern in methods
+papers (q041, q042), where the kill leaf missed:
+- Card 20, SKILL.md step 3 and the short instructions: a complaint about a
+  user habit that NEW does not replace (skipping a check, one value
+  reported as certain, a default model) is the HARM and the rule, not the
+  job. The kill leaf stays NEW against its reference; the contrast with the
+  habit or a verdict change on the worked example is a sub-claim.
+- Card 14: the "default" in a tutorial's contrast is the one NEW replaces.
+
 ## 6.0.1 (2026-12-02)
 From batch 7 (ten new papers on 6.0, each run three times). 6.0 was stable
 (kill score the same in at least 2 of 3 runs for 10/10 papers; TR spread
