@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
 license: CC-BY-4.0
 metadata:
-  version: "5.6.0"
+  version: "5.7.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 5.6. One skill, four stations, five gates. Every term is defined
+Version 5.7. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
 `references/tests.md`. Writing rules are in `references/writing.md`. The
 field pack for quantitative methods is `references/psychometrics.md`.
@@ -209,7 +209,8 @@ or sample, failed runs (counted, not dropped)
 - Keep the tree as modest as the author's idea. Sub-claim 1 holds by
   construction; numbers live in leaves, not the top; keep the author's
   hedges; add no arm the author did not name; the risk sits in the kill
-  leaf only (intuition card 19).
+  leaf only (intuition card 19). A hedged answer ("mostly", "not sure")
+  gets a direction-only leaf or none, never a size threshold (card 21).
 - A threshold must be able to fire in every cell it covers. A threshold
   that is only defined when OLD works cannot detect OLD failing.
 - When the author cannot write the top, sketch the open questions as an

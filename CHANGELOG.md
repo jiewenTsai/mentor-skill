@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.7.0 (2026-12-02)
+From batch 5 (9 papers: 5 instruments, 4 empirical; citers via OpenAlex).
+Stop rule failed on two of three items: one instrument kill leaf scored 0
+(a construct complaint), and empirical Tree Recovery at T1 was 56 (needed
+65). Risk placement passed (RISK_HIT 0.89). One fix, untested:
+- Card 21, "a hedge stays a hedge" (4 empirical papers): "mostly", "not
+  sure", "maybe" get a direction-only leaf or none, never a size threshold;
+  no effect the author did not name becomes a sub-claim. Also in step 3.
+- Waiting list: card 20 on a construct complaint (2 papers), not applied.
+- Experiment IDs removed from the skill text.
+
 ## 5.6.0 (2026-12-02)
 From batch 4b (5.5 re-run on seven papers: kill leaf 45% -> 75%, but
 control q007 fell from 2 to 1). Card 20 grabbed a test the author mentioned

@@ -325,8 +325,8 @@ default or a structure check as the kill leaf, or called the reference
 leaf a "precondition".
 
 **Bet:** the paper ends if NEW fails its own job, not if a rival is close.
-In batch 4, 3 of 10 kill leaves scored 0 and 5 scored 1; in five of them
-the key's test was already in the tree as another leaf or a sub-claim.
+In recovered papers the key's test was often already in the tree as
+another leaf or a sub-claim.
 
 **Propose:** kill leaf = NEW against its reference, in the hardest cell
 (largest ceiling share, smallest n, the subsample on the examiner test).
@@ -337,11 +337,33 @@ author always has. "The examiner test is costly" -> the job is agreement
 with that test. "The old test stops at 6 / is outdated" -> the job is
 precision and targeting where the old one stops (floor, ceiling, the
 oldest band); correlation with the old test is a sub-claim. A test the
-author mentions in passing is not the job (batch 4b: q007 lost its kill
-leaf this way).
+author mentions in passing is not the job.
+
+## 21. A hedge stays a hedge [4 papers]
+
+**Notice:** the author answered with "mostly", "partly", "I think",
+"not sure", "maybe", or "no bet yet", and your tree turns it into a firm
+sub-claim or a numeric threshold ("indirect share >= .50", "I2 >= 50%",
+"SES keeps a direct effect").
+
+**Bet:** in empirical papers the hardened hedge is the claim that fails.
+In four of four empirical papers where this happened, the threshold or
+firm claim was contradicted by the results, and Tree Recovery fell after
+the author's answers.
+
+**Propose:** a hedged direction gets a direction-only leaf (sign, or
+"non-zero"), no size threshold. "Not sure" or "no bet" adds no sub-claim;
+it goes to the next-fork list or becomes a descriptive question. Never
+add an effect the author did not name (a remaining direct effect, a
+predictor of class membership) as a sub-claim.
 
 ## Waiting for a second case
 
+- Card 20 on a construct complaint ("OLD treats X as the wrong kind of
+  thing": a personal attitude vs a school property, knowing AI vs learning
+  with it): the job is that the new conception holds (structure replicates
+  on a holdout; the multilevel path exists), not a contrast with OLD.
+  Seen twice in batch 5; not yet applied.
 - A reference-table sequel: compute one cell before framing; the headline
   is usually the magnitude.
 - An ordered construction (vines, Cholesky): order is content; give an
