@@ -330,9 +330,15 @@ the key's test was already in the tree as another leaf or a sub-claim.
 
 **Propose:** kill leaf = NEW against its reference, in the hardest cell
 (largest ceiling share, smallest n, the subsample on the examiner test).
-The contrast with a patch or default is a sub-claim; a factor-structure
-check is a sub-claim of an instrument whose author plans a criterion
-subsample.
+The contrast with a patch or default is a sub-claim.
+
+**Which job:** read it from the author's complaint (HARM), which a fuzzy
+author always has. "The examiner test is costly" -> the job is agreement
+with that test. "The old test stops at 6 / is outdated" -> the job is
+precision and targeting where the old one stops (floor, ceiling, the
+oldest band); correlation with the old test is a sub-claim. A test the
+author mentions in passing is not the job (batch 4b: q007 lost its kill
+leaf this way).
 
 ## Waiting for a second case
 

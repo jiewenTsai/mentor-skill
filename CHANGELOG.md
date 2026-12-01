@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.6.0 (2026-12-02)
+From batch 4b (5.5 re-run on seven papers: kill leaf 45% -> 75%, but
+control q007 fell from 2 to 1). Card 20 grabbed a test the author mentioned
+in passing as the kill reference.
+- Card 20 and step 3: the kill leaf tests the author's complaint (HARM),
+  which a fuzzy author always has. Costly examiner test -> agreement with
+  it; old test does not reach some ages -> precision and targeting there.
+  A comparison mentioned in passing is a sub-claim.
+
 ## 5.5.0 (2026-12-02)
 From validation batch 4 (5 batch-3 papers re-run with 5.4, plus 5 new ones).
 Two of three stop-rule items passed: the mentor's tree held in 3 of 5
