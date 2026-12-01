@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.8.0 (2026-12-02)
+- Card 20 and step 3: a third complaint type. "OLD treats the construct as
+  the wrong kind of thing" -> the kill leaf is the new conception holding
+  on its own terms (holdout structure, the path at the right level); the
+  contrast with OLD is a sub-claim (2 papers in batch 5).
+
 ## 5.7.0 (2026-12-02)
 From batch 5 (9 papers: 5 instruments, 4 empirical; citers via OpenAlex).
 Stop rule failed on two of three items: one instrument kill leaf scored 0

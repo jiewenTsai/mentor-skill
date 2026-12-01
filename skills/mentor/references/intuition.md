@@ -336,8 +336,13 @@ The contrast with a patch or default is a sub-claim.
 author always has. "The examiner test is costly" -> the job is agreement
 with that test. "The old test stops at 6 / is outdated" -> the job is
 precision and targeting where the old one stops (floor, ceiling, the
-oldest band); correlation with the old test is a sub-claim. A test the
-author mentions in passing is not the job.
+oldest band); correlation with the old test is a sub-claim. "OLD treats X
+as the wrong kind of thing" (a personal attitude that is really a school
+property; "knowing about AI" when the point is learning with it) -> the
+job is that the new conception holds on its own terms: its structure
+replicates on a holdout, or the path exists when modelled at the right
+level. Contrast with OLD (discriminant validity, a single-level rival) is
+a sub-claim. A test the author mentions in passing is not the job.
 
 ## 21. A hedge stays a hedge [4 papers]
 
@@ -359,11 +364,6 @@ predictor of class membership) as a sub-claim.
 
 ## Waiting for a second case
 
-- Card 20 on a construct complaint ("OLD treats X as the wrong kind of
-  thing": a personal attitude vs a school property, knowing AI vs learning
-  with it): the job is that the new conception holds (structure replicates
-  on a holdout; the multilevel path exists), not a contrast with OLD.
-  Seen twice in batch 5; not yet applied.
 - A reference-table sequel: compute one cell before framing; the headline
   is usually the magnitude.
 - An ordered construction (vines, Cholesky): order is content; give an
