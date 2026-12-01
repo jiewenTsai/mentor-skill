@@ -1,6 +1,6 @@
 {
   "name": "mentor",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "description": "Research-paper mentor for quantitative methods and psychometrics: parent and diff, hypothesis tree with kill thresholds, frozen report, pyramid, pass/fail gates, academic writing in Chinese and English.",
   "author": {
     "name": "jwtsai"

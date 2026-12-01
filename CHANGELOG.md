@@ -1,5 +1,20 @@
 # Changelog
 
+## 5.5.0 (2026-12-02)
+From validation batch 4 (5 batch-3 papers re-run with 5.4, plus 5 new ones).
+Two of three stop-rule items passed: the mentor's tree held in 3 of 5
+paired papers by blind judge (batch 3: 0/5; HOLD% >= 80 in 4 of 5), and new
+papers reached mean Tree Recovery 70.8 at T1. The kill leaf failed: 9 of 20
+points (45%, needed 50%). Per the protocol, only this item was fixed.
+- Card 20, "the kill leaf is NEW doing its own job against a reference"
+  (5 papers): in five misses the key's test was already in the tree as
+  another leaf. Kill leaf = NEW against the truth, the incumbent where both
+  fit, or the examiner test it stands in for, in the hardest cell; a
+  contrast with a patch, a default or a structure check is a sub-claim.
+- Shape defaults split: tutorial = contrast on the example; new software
+  for an existing model = agreement with the incumbent (not a
+  precondition); proxy instrument = agreement with the examiner test.
+
 ## 5.4.0 (2026-12-02)
 From recovery batch 3 (ten 2026 papers from Zotero; Tree Recovery 48.6 at
 T0, 49.4 after citers, 67.0 after the author's answers; batch 2 gained 3.6.

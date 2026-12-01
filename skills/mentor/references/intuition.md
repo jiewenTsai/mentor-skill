@@ -35,9 +35,10 @@ author choose. Each card says when it does not apply.
    never write a middle claim. Import a lighter tree's sub-claim only with
    an author noun. (With merging, the author's answers raised Tree Recovery
    by 18 points in batch 3, against 4 in batch 2.)
-4. **Kill leaf.** Start from the shape default (SKILL.md, step 3). When two
-   trees are close, prefer the cheapest test whose outcome changes which
-   tree is on top.
+4. **Kill leaf.** Start from the shape default (SKILL.md, step 3), then
+   apply card 20: if a leaf tests NEW against its reference, that leaf in
+   its hardest cell is the kill leaf. When two trees are close, prefer the
+   cheapest test whose outcome changes which tree is on top.
 5. **Make it hold (card 19).** Before showing the tree, check it against
    card 19. A plan that impresses but will not survive the data is the
    commonest failure.
@@ -314,6 +315,24 @@ paper's plan to hold.
 **Propose:** sub-claim 1 holds by construction; numbers live in leaves,
 not the top; keep the author's hedges ("partly"); no unnamed arm; the risk
 sits in the kill leaf only.
+
+## 20. The kill leaf is NEW doing its own job against a reference [5 papers]
+
+**Notice:** your tree has a leaf where NEW meets a reference (the Monte
+Carlo truth, the incumbent software where both fit, the examiner-given
+test a report stands in for), but you picked a contrast with a patch, a
+default or a structure check as the kill leaf, or called the reference
+leaf a "precondition".
+
+**Bet:** the paper ends if NEW fails its own job, not if a rival is close.
+In batch 4, 3 of 10 kill leaves scored 0 and 5 scored 1; in five of them
+the key's test was already in the tree as another leaf or a sub-claim.
+
+**Propose:** kill leaf = NEW against its reference, in the hardest cell
+(largest ceiling share, smallest n, the subsample on the examiner test).
+The contrast with a patch or default is a sub-claim; a factor-structure
+check is a sub-claim of an instrument whose author plans a criterion
+subsample.
 
 ## Waiting for a second case
 
