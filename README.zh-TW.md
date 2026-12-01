@@ -1,0 +1,107 @@
+# mentor
+
+[English](README.md) | **繁體中文**
+
+一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
+同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 5.5。
+
+## 它做什麼
+
+把一篇論文當成「驗證報告」來建：
+
+```
+母論文 + diff  →  假設樹（每個葉子先寫好失敗門檻）  →  凍結報告  →  金字塔大綱  →  成文  →  投稿
+     Gate 1              Gate 2                 Gate 3        Gate 4    Gate 5
+```
+
+1. **Diff**：「[作者] 用 OLD 做 TASK。我們用 NEW 做 TASK，因為 OLD 造成 HARM。」
+2. **先讀母論文**：它的設計已經涵蓋你的條件了嗎？沒有 diff 就不往下做。
+3. **假設樹**：一句可被反對的主張，二到四個子主張，每個葉子在跑分析前就寫好 kill threshold。
+4. **關卡**：每個測試都能從檔案判對錯，只有 blocking test 能擋住你。
+5. **寫作**：中英學術寫作、翻譯、潤稿、cover letter、審稿回覆。
+
+常用說法：「我想 fork 這篇」「進度」「跑關卡」「稻草人檢查」「可以投了嗎」「幫我寫這一節」「潤稿」。
+
+## 安裝
+
+到 [Releases](../../releases) 下載兩個檔案：
+
+| 檔案 | 用在 |
+|------|------|
+| `mentor-skill.zip` | Claude.ai、Claude Desktop |
+| `mentor-knowledge.zip` | ChatGPT（GPT／Project）、Gemini（Gem）、Claude Project |
+
+### Claude（claude.ai／Desktop）
+Settings → Capabilities → Skills → **Upload skill**，選 `mentor-skill.zip`。
+（需開啟 Code execution and file creation。）
+
+### Claude Code
+```bash
+/plugin marketplace add jiewenTsai/mentor-skill
+/plugin install mentor@mentor-skill
+```
+或直接複製：`cp -r skills/mentor ~/.claude/skills/`
+
+### ChatGPT
+建立 GPT（Explore GPTs → Create → Configure），或建立一個 Project：
+1. 把 `instructions.md` 的全文貼進 **Instructions**。
+2. 把其餘 10 個檔案上傳到 **Knowledge**。
+
+### Gemini
+Gems → New Gem：
+1. `instructions.md` 全文貼進 **Instructions**。
+2. 其餘 10 個檔案加到 **Knowledge**（上限 10 個）。
+
+### 命令列 agent（Codex CLI、Gemini CLI 等）
+`skills/mentor/` 符合 Agent Skills 標準，複製到對應資料夾：
+
+| 工具 | 位置 |
+|------|------|
+| Codex CLI | `~/.codex/skills/mentor/` |
+| Gemini CLI | `~/.gemini/skills/mentor/` |
+| 專案內、跨工具 | `.agents/skills/mentor/` |
+
+## 怎麼開始
+
+1. 開一個專案資料夾，從 `skills/mentor/templates/` 複製 `plan.md`、`log.md`、`tests.md`。
+   網頁版沒有檔案存取：每次回覆結尾它會給你要更新的 plan.md 段落與 log 行，自己貼回存檔；新對話開頭把 plan.md 和 log.md 貼進去。
+2. 手邊打開母論文 PDF，說「我有一個論文想法」或「我想 fork 這篇」。
+3. 填完第一站後說「跑關卡」。最好在**新對話**裡只貼檔案來跑，建構和測試才真的分開。
+4. 已經有稿子：說「這篇稿子幫我跑一次」。
+
+## 檔案
+
+```
+skills/mentor/
+  SKILL.md                 主流程（先讀這個）
+  references/intuition.md  直覺卡：從已發表論文回推學到的模式
+  references/tests.md      所有關卡測試
+  references/writing.md    寫作與翻譯規則
+  references/glossary.md   名詞
+  references/psychometrics.md  計量領域包
+  templates/               plan.md、log.md、tests.md、reviewer-notes.md
+prompts/instructions.md    給 ChatGPT／Gemini 的精簡指令（< 8000 字元）
+scripts/build.sh           產生 dist/ 的兩個 zip
+```
+
+自己打包：`./scripts/build.sh`。推一個 `v*` tag，GitHub Actions 會自動建 Release 並附上兩個 zip。
+
+## 個人資料不放這裡
+
+你的個人背景、資料庫 ID、資料夾路徑、書摘與 phrasebank 不要 commit。第一次使用時它會問你一次姓名、領域、職涯階段、目標讀者，寫在 plan.md 頂端。
+
+## 來源
+
+假設驅動方法取自管理顧問：Conn & McLean, *Bulletproof Problem Solving* (2019)；Chevallier, *Strategic Thinking in Complex Problem Solving* (2016)。假設樹的信心標籤與每葉 kill criterion 參考 Sruthi Reddy (MIT) 的 hypothesis-tree skill。論證與重要性主張的區分取自 Belcher, *Writing Your Journal Article in Twelve Weeks*。
+
+## 授權
+
+[CC BY 4.0](LICENSE)：可自由使用、修改、再散布，請註明出處（mentor, jwtsai）。
+
+## 評估紀錄
+
+實驗協定、評分與用量紀錄在另一個 repo：`mentor-skill-evals`。
+
+## 狀態
+
+v5.0 由 mentor-verse 4.5 簡化而來，依據一次新手試用與一份專家審查。完整歷史見 `CHANGELOG.md`。

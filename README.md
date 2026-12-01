@@ -1,108 +1,107 @@
 # mentor
 
-一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
-同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 5.5。
+**English** | [繁體中文](README.zh-TW.md)
 
-A research-paper mentor skill for quantitative methods and psychometrics.
-One skill, works in Claude, ChatGPT and Gemini.
+An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
+The same files work in **Claude, ChatGPT and Gemini**. Version 5.5.
 
-## 它做什麼
+## What it does
 
-把一篇論文當成「驗證報告」來建：
+It builds a paper as a verification report:
 
 ```
-母論文 + diff  →  假設樹（每個葉子先寫好失敗門檻）  →  凍結報告  →  金字塔大綱  →  成文  →  投稿
-     Gate 1              Gate 2                 Gate 3        Gate 4    Gate 5
+parent paper + diff  →  hypothesis tree (kill thresholds before data)  →  frozen report  →  pyramid outline  →  prose  →  submit
+       Gate 1                          Gate 2                                  Gate 3            Gate 4         Gate 5
 ```
 
-1. **Diff**：「[作者] 用 OLD 做 TASK。我們用 NEW 做 TASK，因為 OLD 造成 HARM。」
-2. **先讀母論文**：它的設計已經涵蓋你的條件了嗎？沒有 diff 就不往下做。
-3. **假設樹**：一句可被反對的主張，二到四個子主張，每個葉子在跑分析前就寫好 kill threshold。
-4. **關卡**：每個測試都能從檔案判對錯，只有 blocking test 能擋住你。
-5. **寫作**：中英學術寫作、翻譯、潤稿、cover letter、審稿回覆。
+1. **Diff**: "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM."
+2. **Read the parent first**: does its design already cover your conditions? No diff, no paper.
+3. **Hypothesis tree**: one arguable top claim, two to four sub-claims, and a kill threshold for every leaf, written before any analysis.
+4. **Gates**: every test is pass/fail from your files; only blocking tests stop you.
+5. **Writing**: academic writing in Chinese and English, translation, editing, cover letters and responses to reviewers.
 
-常用說法：「我想 fork 這篇」「進度」「跑關卡」「稻草人檢查」「可以投了嗎」「幫我寫這一節」「潤稿」。
+Things to say: "I have a paper idea", "I want to fork this paper", "status", "run the gates", "straw-man check", "can I submit?", "draft this section", "edit this".
 
-## 安裝
+## Install
 
-到 [Releases](../../releases) 下載兩個檔案：
+Download two files from [Releases](../../releases):
 
-| 檔案 | 用在 |
-|------|------|
-| `mentor-skill.zip` | Claude.ai、Claude Desktop |
-| `mentor-knowledge.zip` | ChatGPT（GPT／Project）、Gemini（Gem）、Claude Project |
+| File | For |
+|------|-----|
+| `mentor-skill.zip` | Claude.ai, Claude Desktop |
+| `mentor-knowledge.zip` | ChatGPT (GPT or Project), Gemini (Gem), Claude Project |
 
-### Claude（claude.ai／Desktop）
-Settings → Capabilities → Skills → **Upload skill**，選 `mentor-skill.zip`。
-（需開啟 Code execution and file creation。）
+### Claude (claude.ai or Desktop)
+Settings → Capabilities → Skills → **Upload skill**, and choose `mentor-skill.zip`.
+(Code execution and file creation must be on.)
 
 ### Claude Code
 ```bash
 /plugin marketplace add jiewenTsai/mentor-skill
 /plugin install mentor@mentor-skill
 ```
-或直接複製：`cp -r skills/mentor ~/.claude/skills/`
+Or copy it: `cp -r skills/mentor ~/.claude/skills/`
 
 ### ChatGPT
-建立 GPT（Explore GPTs → Create → Configure），或建立一個 Project：
-1. 把 `instructions.md` 的全文貼進 **Instructions**。
-2. 把其餘 10 個檔案上傳到 **Knowledge**。
+Create a GPT (Explore GPTs → Create → Configure) or a Project:
+1. Paste all of `instructions.md` into **Instructions**.
+2. Upload the other 10 files to **Knowledge**.
 
 ### Gemini
-Gems → New Gem：
-1. `instructions.md` 全文貼進 **Instructions**。
-2. 其餘 10 個檔案加到 **Knowledge**（上限 10 個）。
+Gems → New Gem:
+1. Paste all of `instructions.md` into **Instructions**.
+2. Add the other 10 files to **Knowledge** (the limit is 10).
 
-### 命令列 agent（Codex CLI、Gemini CLI 等）
-`skills/mentor/` 符合 Agent Skills 標準，複製到對應資料夾：
+### Command-line agents (Codex CLI, Gemini CLI and others)
+`skills/mentor/` follows the Agent Skills standard. Copy it to:
 
-| 工具 | 位置 |
-|------|------|
+| Tool | Location |
+|------|----------|
 | Codex CLI | `~/.codex/skills/mentor/` |
 | Gemini CLI | `~/.gemini/skills/mentor/` |
-| 專案內、跨工具 | `.agents/skills/mentor/` |
+| Per project, any tool | `.agents/skills/mentor/` |
 
-## 怎麼開始
+## Getting started
 
-1. 開一個專案資料夾，從 `skills/mentor/templates/` 複製 `plan.md`、`log.md`、`tests.md`。
-   網頁版沒有檔案存取：每次回覆結尾它會給你要更新的 plan.md 段落與 log 行，自己貼回存檔；新對話開頭把 plan.md 和 log.md 貼進去。
-2. 手邊打開母論文 PDF，說「我有一個論文想法」或「我想 fork 這篇」。
-3. 填完第一站後說「跑關卡」。最好在**新對話**裡只貼檔案來跑，建構和測試才真的分開。
-4. 已經有稿子：說「這篇稿子幫我跑一次」。
+1. Make a project folder and copy `plan.md`, `log.md` and `tests.md` from `skills/mentor/templates/`.
+   Web chat has no file access: at the end of each reply the mentor gives you the plan.md sections and log lines to update; paste them into your files. In a new chat, paste plan.md and log.md first.
+2. Have the parent paper's PDF at hand and say "I have a paper idea" or "I want to fork this paper".
+3. When station 1 is filled in, say "run the gates". Best done in a **new chat** with only your files pasted, so building and testing stay separate.
+4. Already have a draft? Say "run the gates on this draft".
 
-## 檔案
+## Files
 
 ```
 skills/mentor/
-  SKILL.md                 主流程（先讀這個）
-  references/intuition.md  直覺卡：從已發表論文回推學到的模式
-  references/tests.md      所有關卡測試
-  references/writing.md    寫作與翻譯規則
-  references/glossary.md   名詞
-  references/psychometrics.md  計量領域包
-  templates/               plan.md、log.md、tests.md、reviewer-notes.md
-prompts/instructions.md    給 ChatGPT／Gemini 的精簡指令（< 8000 字元）
-scripts/build.sh           產生 dist/ 的兩個 zip
+  SKILL.md                     main procedure (read this first)
+  references/intuition.md      intuition cards: patterns learned by recovering published papers
+  references/tests.md          all gate tests
+  references/writing.md        writing and translation rules
+  references/glossary.md       terms
+  references/psychometrics.md  field pack for measurement
+  templates/                   plan.md, log.md, tests.md, reviewer-notes.md
+prompts/instructions.md        short instructions for ChatGPT and Gemini (< 8000 characters)
+scripts/build.sh               builds the two zips in dist/
 ```
 
-自己打包：`./scripts/build.sh`。推一個 `v*` tag，GitHub Actions 會自動建 Release 並附上兩個 zip。
+Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with both zips.
 
-## 個人資料不放這裡
+## Keep personal data out
 
-你的個人背景、資料庫 ID、資料夾路徑、書摘與 phrasebank 不要 commit。第一次使用時它會問你一次姓名、領域、職涯階段、目標讀者，寫在 plan.md 頂端。
+Do not commit your background, database IDs, folder paths, reading notes or phrasebanks. On first use the mentor asks once for your name, field, career stage and target readers, and keeps them at the top of plan.md.
 
-## 來源
+## Sources
 
-假設驅動方法取自管理顧問：Conn & McLean, *Bulletproof Problem Solving* (2019)；Chevallier, *Strategic Thinking in Complex Problem Solving* (2016)。假設樹的信心標籤與每葉 kill criterion 參考 Sruthi Reddy (MIT) 的 hypothesis-tree skill。論證與重要性主張的區分取自 Belcher, *Writing Your Journal Article in Twelve Weeks*。
+The hypothesis-driven method comes from management consulting: Conn & McLean, *Bulletproof Problem Solving* (2019); Chevallier, *Strategic Thinking in Complex Problem Solving* (2016). Confidence labels and per-leaf kill criteria follow Sruthi Reddy's (MIT) hypothesis-tree skill. The split between argument and significance claims comes from Belcher, *Writing Your Journal Article in Twelve Weeks*.
 
-## 授權
+## License
 
-[CC BY 4.0](LICENSE)：可自由使用、修改、再散布，請註明出處（mentor, jwtsai）。
+[CC BY 4.0](LICENSE): free to use, adapt and share with attribution (mentor, jwtsai).
 
-## 評估紀錄
+## Evaluation
 
-實驗協定、評分與用量紀錄在另一個 repo：`mentor-skill-evals`。
+Protocols, scores and usage logs for the recovery experiments live in a separate repository, `mentor-skill-evals`.
 
-## 狀態
+## Status
 
-v5.0 由 mentor-verse 4.5 簡化而來，依據一次新手試用與一份專家審查。完整歷史見 `CHANGELOG.md`。
+v5.0 was simplified from mentor-verse 4.5 after one novice trial and one expert review. Later versions come from recovery experiments on published papers. Full history in `CHANGELOG.md`.
