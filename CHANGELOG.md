@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.0.0 (2026-12-02)
+5.9 frozen after a generalisation test on eight papers never used before
+(batch 6): kill leaf 10/16, Tree Recovery after the author's answers 71,
+risk placed on a real trouble spot in 7 of 8, claims holding 81%. No
+content change from 5.9.
+Known limits: card 20 can misfire on substantive (non-method) papers,
+taking a proxy as the reference; a merged tree can lose its descriptive
+sub-claims at the answer step.
+
 ## 5.9.0 (2026-12-02)
 From batch 5b (card 21 worked; card 20's construct type misfired on a
 mediation top).
