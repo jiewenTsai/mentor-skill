@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
 license: CC-BY-4.0
 metadata:
-  version: "5.8.0"
+  version: "5.9.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 5.8. One skill, four stations, five gates. Every term is defined
+Version 5.9. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
 `references/tests.md`. Writing rules are in `references/writing.md`. The
 field pack for quantitative methods is `references/psychometrics.md`.
@@ -191,11 +191,12 @@ or sample, failed runs (counted, not dropped)
   measurement model of any new outcome; tutorial, the motivating contrast
   on the running example; new software for an existing model, agreement
   with the incumbent where both fit (not a precondition); instrument, the
-  author's complaint fixed: if OLD costs too much (an examiner test),
-  agreement with it on the subsample; if OLD does not reach some people
+  author's complaint fixed: if OLD costs too much, agreement with it on
+  the subsample measured both ways; if OLD does not reach some people
   (ages, levels), precision and targeting where it stops; if OLD treats
   the construct as the wrong kind of thing, the new conception holding on
-  its own terms (holdout structure, the right-level path);
+  its own terms (holdout structure; for "X works through M", the mechanism
+  at the right level, not the total effect);
   argument or rebuttal, its one concrete case; reference table, one cell;
   pooled data, the parent's headline quantity on a few datasets; resource,
   the hardest claimed case. A precondition that will almost surely pass

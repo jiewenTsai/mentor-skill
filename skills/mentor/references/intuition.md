@@ -319,8 +319,8 @@ sits in the kill leaf only.
 ## 20. The kill leaf is NEW doing its own job against a reference [5 papers]
 
 **Notice:** your tree has a leaf where NEW meets a reference (the Monte
-Carlo truth, the incumbent software where both fit, the examiner-given
-test a report stands in for), but you picked a contrast with a patch, a
+Carlo truth, the incumbent software where both fit, the costly
+measurement a cheaper one stands in for), but you picked a contrast with a patch, a
 default or a structure check as the kill leaf, or called the reference
 leaf a "precondition".
 
@@ -329,38 +329,42 @@ In recovered papers the key's test was often already in the tree as
 another leaf or a sub-claim.
 
 **Propose:** kill leaf = NEW against its reference, in the hardest cell
-(largest ceiling share, smallest n, the subsample on the examiner test).
+(the most extreme condition, the smallest n, the subsample measured both
+ways).
 The contrast with a patch or default is a sub-claim.
 
 **Which job:** read it from the author's complaint (HARM), which a fuzzy
-author always has. "The examiner test is costly" -> the job is agreement
-with that test. "The old test stops at 6 / is outdated" -> the job is
-precision and targeting where the old one stops (floor, ceiling, the
-oldest band); correlation with the old test is a sub-claim. "OLD treats X
-as the wrong kind of thing" (a personal attitude that is really a school
-property; "knowing about AI" when the point is learning with it) -> the
-job is that the new conception holds on its own terms: its structure
-replicates on a holdout, or the path exists when modelled at the right
-level. Contrast with OLD (discriminant validity, a single-level rival) is
-a sub-claim. A test the author mentions in passing is not the job.
+author always has.
+- "OLD costs too much" (a lab assay, an expert rating) -> agreement with
+  OLD on the subsample measured both ways.
+- "OLD does not reach some people" (a scale built for adults, a test
+  normed on one region) -> precision and targeting where OLD stops;
+  correlation with OLD is a sub-claim.
+- "OLD treats X as the wrong kind of thing" (a trait that is really a
+  state; a team property scored as each member's opinion) -> the new
+  conception holds on its own terms: its structure replicates on a
+  holdout, or its mechanism shows up at the right level. If the top says
+  "X works through M", the job is the mechanism (X -> M and the indirect
+  effect at that level); the total effect and any contrast with OLD are
+  sub-claims.
+A test the author mentions in passing is not the job.
 
 ## 21. A hedge stays a hedge [4 papers]
 
 **Notice:** the author answered with "mostly", "partly", "I think",
 "not sure", "maybe", or "no bet yet", and your tree turns it into a firm
-sub-claim or a numeric threshold ("indirect share >= .50", "I2 >= 50%",
-"SES keeps a direct effect").
+sub-claim or a numeric threshold ("the effect explains at least half",
+"the moderator matters", "the direct path stays").
 
 **Bet:** in empirical papers the hardened hedge is the claim that fails.
 In four of four empirical papers where this happened, the threshold or
-firm claim was contradicted by the results, and Tree Recovery fell after
-the author's answers.
+firm claim was contradicted by the results.
 
 **Propose:** a hedged direction gets a direction-only leaf (sign, or
 "non-zero"), no size threshold. "Not sure" or "no bet" adds no sub-claim;
 it goes to the next-fork list or becomes a descriptive question. Never
-add an effect the author did not name (a remaining direct effect, a
-predictor of class membership) as a sub-claim.
+add an effect the author did not name (a leftover direct path, an extra
+predictor) as a sub-claim.
 
 ## Waiting for a second case
 

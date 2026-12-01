@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.9.0 (2026-12-02)
+From batch 5b (card 21 worked; card 20's construct type misfired on a
+mediation top).
+- Card 20: for a top that says "X works through M", the kill leaf is the
+  mechanism (X -> M and the indirect effect at the right level); the total
+  effect and any contrast with OLD are sub-claims. Complaint types laid
+  out as a list.
+- Cards 20 and 21 use neutral examples, not cases from the test papers.
+
 ## 5.8.0 (2026-12-02)
 - Card 20 and step 3: a third complaint type. "OLD treats the construct as
   the wrong kind of thing" -> the kill leaf is the new conception holding
