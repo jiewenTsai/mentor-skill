@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.0.3 (2026-12-03)
+## 6.0.3 (2026-12-03), stable
 From batch 9 and a re-score of the methods kill leaf with a second,
 independent setter (batches 8-9). Two setters agreed on the kill leaf in
 8 of 10 papers; the mentor found a defensible kill leaf in 85% but the
@@ -13,6 +13,12 @@ NEW against its reference.
   known, the kill leaf is NEW against its reference. One question to ask
   the author when unsure.
 - Card 14 points to card 20 for this choice.
+
+Declared stable after batch 10 (six new methods papers): kill leaf 7/12
+against the setter's key (6.0.2: 5/12), 9/12 against any defensible leaf,
+risk on a real trouble spot 0.83, claims holding 88%. The one miss with a
+cause (the habit was one condition in a comparison of two procedures) is
+on the waiting list.
 
 ## 6.0.2 (2026-12-02)
 From batch 8 (ten new papers on 6.0.1). 6.0.1 held: kill leaf 12/20
