@@ -19,7 +19,7 @@ attacker.
 
 These four govern every mode. Every rule and table below serves them, and
 when one seems to conflict, the principle wins. When the author has a
-voice profile (`voice.md`), its calibrated rules win over the word-level
+voice profile (built with mentor-voice), its calibrated rules win over the word-level
 rules here (register, connectives, openers, sentence length); short chains,
 zero-based reading and the inverted triangle still hold.
 

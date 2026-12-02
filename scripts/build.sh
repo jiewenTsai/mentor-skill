@@ -2,7 +2,8 @@
 # Build the downloadable packages into dist/.
 #   dist/mentor-skill.zip           Claude.ai: Settings > Capabilities > Skills > Upload
 #   dist/mentor-coldread-skill.zip  the cold-read companion, uploaded the same way
-#   dist/mentor-writing-skill.zip   the writing companion (rules and the author's voice)
+#   dist/mentor-writing-skill.zip   the writing companion (writing rules)
+#   dist/mentor-voice-skill.zip     the voice companion (build, calibrate and check a voice profile)
 #   dist/mentor-knowledge.zip  ChatGPT GPT / Gemini Gem / Claude Project: instructions + knowledge files
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,6 +15,7 @@ rm -rf dist && mkdir -p dist/mentor-knowledge
 (cd skills && zip -qr -X ../dist/mentor-skill.zip mentor -x '*.DS_Store')
 (cd skills && zip -qr -X ../dist/mentor-coldread-skill.zip mentor-coldread -x '*.DS_Store')
 (cd skills && zip -qr -X ../dist/mentor-writing-skill.zip mentor-writing -x '*.DS_Store')
+(cd skills && zip -qr -X ../dist/mentor-voice-skill.zip mentor-voice -x '*.DS_Store')
 
 # 2. Flat knowledge files for chat apps
 K=dist/mentor-knowledge
@@ -34,10 +36,12 @@ n=$(ls "$K" | grep -vc instructions.md)
 [ "$n" -le 10 ] || { echo "$n knowledge files (> 10, the Gem limit)"; exit 1; }
 head -2 "$SKILL/SKILL.md" | grep -q '^name: mentor$' || { echo "SKILL.md name must be 'mentor'"; exit 1; }
 head -2 skills/mentor-writing/SKILL.md | grep -q '^name: mentor-writing$' || { echo "mentor-writing SKILL.md name must be 'mentor-writing'"; exit 1; }
+head -2 skills/mentor-voice/SKILL.md | grep -q '^name: mentor-voice$' || { echo "mentor-voice SKILL.md name must be 'mentor-voice'"; exit 1; }
 head -2 skills/mentor-coldread/SKILL.md | grep -q '^name: mentor-coldread$' || { echo "mentor-coldread SKILL.md name must be 'mentor-coldread'"; exit 1; }
 
 echo "mentor $VERSION"
 echo "  dist/mentor-skill.zip      $(wc -c < dist/mentor-skill.zip) bytes"
 echo "  dist/mentor-coldread-skill.zip  $(wc -c < dist/mentor-coldread-skill.zip) bytes"
 echo "  dist/mentor-writing-skill.zip   $(wc -c < dist/mentor-writing-skill.zip) bytes"
+echo "  dist/mentor-voice-skill.zip     $(wc -c < dist/mentor-voice-skill.zip) bytes"
 echo "  dist/mentor-knowledge.zip  $(wc -c < dist/mentor-knowledge.zip) bytes ($n knowledge files, instructions $chars chars)"

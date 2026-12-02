@@ -1,6 +1,7 @@
 # Voice profile: [author]
 
 Private. Keep with the author's own material, not in a shared repository.
+A rules-only copy may be published: see `examples/voice-profile-example.md`.
 
 ## Sources
 | Text | Language | Written by the author? | Weight |

@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.0.1 (2026-12-03)
+- mentor-voice 0.1.0, new: the voice part of mentor-writing as its own
+  skill. Modes: build a profile from the author's texts, calibrate it over
+  rounds of author edits, check a passage, and publish a rules-only copy.
+  It holds voice.md (what to measure, six warmth moves), the blank
+  profile, and examples/voice-profile-example.md: one author's profile
+  after four calibration rounds and a cold-session test, with rules only
+  (no name, sources, counts or quotations; example sentences are made up).
+- mentor-writing 0.2.0: drafts, polishes and translates; reads the voice
+  profile but no longer builds or calibrates it.
+- mentor 7.0.1: points voice requests to mentor-voice. No method change.
+- Release adds mentor-voice-skill.zip (five zips).
+
 ## 7.0.0 (2026-12-03)
 - Thresholds fixed before the run are no longer required. Writing the
   story after seeing the results is normal practice, and a reviewer cannot

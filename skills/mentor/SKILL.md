@@ -1,18 +1,18 @@
 ---
 name: mentor
-description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, or a technical question on IRT, SEM, Bayesian or simulation design. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
+description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, or a technical question on IRT, SEM, Bayesian or simulation design. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "7.0.0"
+  version: "7.0.1"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 7.0.0. One skill, four stations, five gates. Every term is defined
+Version 7.0.1. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
-`references/tests.md`. Prose (drafting, polishing, translating, the author's voice) is the
-mentor-writing skill. The
+`references/tests.md`. Prose (drafting, polishing, translating) is the mentor-writing skill;
+the author's voice profile is built and calibrated by mentor-voice. The
 field pack for quantitative methods is `references/psychometrics.md`.
 Blank project files are in `templates/`.
 

@@ -2,6 +2,6 @@
   "name": "mentor-skill",
   "owner": { "name": "jwtsai" },
   "plugins": [
-    { "name": "mentor", "source": "./", "description": "Research-paper mentor (build the paper, five gates), mentor-writing (prose in the author's voice) and mentor-coldread (cold-read proofreading)." }
+    { "name": "mentor", "source": "./", "description": "Research-paper mentor (build the paper, five gates), mentor-writing (prose), mentor-voice (the author's voice profile) and mentor-coldread (cold-read proofreading)." }
   ]
 }

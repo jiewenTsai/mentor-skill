@@ -2,7 +2,8 @@
 
 A voice profile records how one author writes, as features a writer can
 check. It is built from the author's own texts, then corrected by the
-author's edits. No quotations from other authors are needed or kept here.
+author's edits. A finished example, rules only, is
+`examples/voice-profile-example.md`. No quotations from other authors are needed or kept here.
 
 ## What to measure (per language)
 

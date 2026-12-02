@@ -3,7 +3,7 @@
 [English](README.md) | **繁體中文**
 
 一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
-同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 7.0.0。
+同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 7.0.1。
 
 ## 它做什麼
 
@@ -22,7 +22,9 @@
 
 常用說法：「我想 fork 這篇」「進度」「跑關卡」「稻草人檢查」「可以投了嗎」「幫我寫這一節」「潤稿」。
 
-**mentor-writing**（0.1.1，新增）負責文字：中英起草、潤稿、翻譯、cover letter、審稿回覆。目標是寫得像作者本人，語氣比一般方法論文溫一點。它先從作者自己寫的三到五篇文章建立文風檔，再請作者修改幾輪短範本來校準。文風檔留在作者手上，不公開。說「幫我寫這一節」「潤稿」「翻譯」「寫得像我」就會用到。
+**mentor-writing**（0.2.0）負責文字：中英起草、潤稿、翻譯、cover letter、審稿回覆，用淺語、短鏈來寫。作者有文風檔時，就照文風檔寫，語氣比一般方法論文溫一點。說「幫我寫這一節」「潤稿」「翻譯」就會用到。
+
+**mentor-voice**（0.1.0，新增）負責建立文風檔。它先量作者自己寫的三到五篇文章，再請作者修改幾輪短範本來校準，也可以檢查一段文字像不像作者。完整的文風檔留在作者手上，不公開；`examples/voice-profile-example.md` 是一位作者校準四輪後的文風檔，只放規則。說「寫得像我」「建立文風檔」「這段像不像我」就會用到。
 
 **mentor-coldread**（0.2.0）是給完成稿用的搭配 skill。它只讀稿子本身，像同領域的審稿人一樣讀，交出一張依嚴重度排序的發現表：主張與限定條件、範圍與動詞、數字、先用後定義的詞、方法邏輯、引用、報告標準，最後才看語言。不需要 mentor 的檔案。說「冷讀」「校稿」「投稿前檢查」就會用到。它只找問題、不改稿；「可以投了嗎」仍由 mentor 的 Gate 5 回答。
 
@@ -34,6 +36,7 @@
 |------|------|
 | `mentor-skill.zip` | Claude.ai、Claude Desktop |
 | `mentor-writing-skill.zip` | Claude.ai、Claude Desktop（寫作 skill，上傳方式相同） |
+| `mentor-voice-skill.zip` | Claude.ai、Claude Desktop（文風 skill，上傳方式相同） |
 | `mentor-coldread-skill.zip` | Claude.ai、Claude Desktop（選用的冷讀 skill，上傳方式相同） |
 | `mentor-knowledge.zip` | ChatGPT（GPT／Project）、Gemini（Gem）、Claude Project |
 
@@ -46,7 +49,7 @@ Settings → Capabilities → Skills → **Upload skill**，選 `mentor-skill.zi
 /plugin marketplace add jiewenTsai/mentor-skill
 /plugin install mentor@mentor-skill
 ```
-或直接複製：`cp -r skills/mentor skills/mentor-writing skills/mentor-coldread ~/.claude/skills/`
+或直接複製：`cp -r skills/mentor skills/mentor-writing skills/mentor-voice skills/mentor-coldread ~/.claude/skills/`
 
 ### ChatGPT
 建立 GPT（Explore GPTs → Create → Configure），或建立一個 Project：
@@ -86,20 +89,23 @@ skills/mentor/
   references/psychometrics.md  計量領域包
   templates/               plan.md、log.md、tests.md、reviewer-notes.md
 skills/mentor-writing/
-  SKILL.md                 模式：起草、潤稿、翻譯、建立與校準文風檔
+  SKILL.md                 模式：起草、潤稿、翻譯、cover letter、審稿回覆
   references/writing.md    寫作與翻譯規則
+skills/mentor-voice/
+  SKILL.md                 模式：建立、校準、檢查、公開規則版
   references/voice.md      文風檔要量什麼、六個溫度做法、校準方式
   templates/voice-profile.md  空白文風檔（作者自己保管）
+  examples/voice-profile-example.md  一份校準過的文風檔，只放規則
 skills/mentor-coldread/
   SKILL.md                 冷讀流程與報告格式
   references/checklist.md  九道檢查：查什麼、注意什麼、去哪裡查
   references/qualifiers.md 從 116 篇已發表論文整理的十種限定條件
   references/evidence.md   每條規則的來源與第一次盲讀結果
 prompts/instructions.md    給 ChatGPT／Gemini 的精簡指令（< 8000 字元）
-scripts/build.sh           產生 dist/ 的四個 zip
+scripts/build.sh           產生 dist/ 的五個 zip
 ```
 
-自己打包：`./scripts/build.sh`。推一個 `v*` tag，GitHub Actions 會自動建 Release 並附上四個 zip。
+自己打包：`./scripts/build.sh`。推一個 `v*` tag，GitHub Actions 會自動建 Release 並附上五個 zip。
 
 ## 個人資料不放這裡
 
@@ -121,6 +127,6 @@ scripts/build.sh           產生 dist/ 的四個 zip
 
 v5.0 由 mentor-verse 4.5 簡化而來，依據一次新手試用與一份專家審查。完整歷史見 `CHANGELOG.md`。
 
-**6.1.0 是目前的版本。** 只改了站 1（計畫與假設樹）。在同樣十篇新論文、同樣的作者回答下，盲評者有 8 篇偏好它的計畫勝過 6.0.3；樹的還原分數從 66 升到 80，挑中論文本身殺手葉的分數是 12/20 對 5/20。進步主要來自一個提問：當作者抱怨的是使用者的習慣時，它讓殺手葉留在 NEW 上。站 2 到 4 與 6.0.3 相同，只有寫作原則例外：中英文都用淺語、短鏈、倒三角、ABT、零基閱讀，取代原本的「口語→學術」對照表。 7.0.0 拿掉「跑分析前一定要先定門檻」：評審看不到私人 log，所以論文報告每一次分析，除非有公開的預先註冊，結果一律寫成「發現」。6.2.0 把寫作獨立成 mentor-writing，並加入作者文風。6.1.1 加了一條對話規則：作者偏離目前的關卡時，mentor 把想法記到 next-fork 清單，再重述唯一的下一步。
+**6.1.0 是目前的版本。** 只改了站 1（計畫與假設樹）。在同樣十篇新論文、同樣的作者回答下，盲評者有 8 篇偏好它的計畫勝過 6.0.3；樹的還原分數從 66 升到 80，挑中論文本身殺手葉的分數是 12/20 對 5/20。進步主要來自一個提問：當作者抱怨的是使用者的習慣時，它讓殺手葉留在 NEW 上。站 2 到 4 與 6.0.3 相同，只有寫作原則例外：中英文都用淺語、短鏈、倒三角、ABT、零基閱讀，取代原本的「口語→學術」對照表。 7.0.0 拿掉「跑分析前一定要先定門檻」：評審看不到私人 log，所以論文報告每一次分析，除非有公開的預先註冊，結果一律寫成「發現」。7.0.1 把文風從 mentor-writing 拆成 mentor-voice，並公開一份校準過的文風檔當範例，只放規則。6.2.0 把寫作獨立成 mentor-writing，並加入作者文風。6.1.1 加了一條對話規則：作者偏離目前的關卡時，mentor 把想法記到 next-fork 清單，再重述唯一的下一步。
 
 **6.0.3 是前一個穩定版。** 它在 32 篇從未看過的已發表論文上驗證過（第七到第十批）。同樣的作者回答會得到同樣的計畫（每次執行的差異小於評分誤差）。計畫中的主張約有八到九成被論文的實際結果支持，而且多數論文的主要風險都放在真正出問題的地方。最弱的一環是挑出方法論文的「殺手葉」（會讓整篇論文站不住的那個檢驗）：多數時候挑得出說得通的一個，但挑中論文本身那一個的比例約一半。

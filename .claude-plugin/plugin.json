@@ -1,6 +1,6 @@
 {
   "name": "mentor",
-  "version": "7.0.0",
+  "version": "7.0.1",
   "description": "Research-paper mentor for quantitative methods and psychometrics: parent and diff, hypothesis tree with the riskiest test first, a frozen report of every run, pyramid, pass/fail gates, academic writing in Chinese and English.",
   "author": {
     "name": "jwtsai"
