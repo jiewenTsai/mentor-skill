@@ -1,5 +1,19 @@
 # Changelog
 
+## 8.1.1 (2026-12-03)
+Wording fixes found by building three test projects with 8.1.0, each of
+which wrote `status.yaml` unprompted:
+- A leaf's state in `status.yaml` comes from its latest log line; a long
+  run logs a NOTE when it starts, so "running" has a source. A leaf that
+  passed in part, with the qualifier in the top, is passed.
+- NARROW's change to the top is the decision point's own change, not a
+  REOPEN.
+- The Files list names `figures/` and `report/figdata/` (made with the
+  first figure).
+- `status.yaml` template: `day` is the day of the current phase; gate
+  values listed; a not-applicable count added.
+- The SKILL.md body showed the old version number.
+
 ## 8.1.0 (2026-12-03)
 - New project file `status.yaml` (template in `skills/mentor/templates/`):
   a summary of plan.md, log.md and tests.md for tools that read the

@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.1.0"
+  version: "8.1.1"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.0.0. One skill, three phases, five gates. Every term is defined
+Version 8.1.1. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -353,6 +353,7 @@ leaf's verdict is in, log a DECISION and fill the Decision point line
 and row in plan.md, with one of four exits:
 - **GO**: it passed. Run the other leaves.
 - **NARROW**: it passed in part. Add the qualifier to the top; log REREAD.
+  This is the decision point's own change, not a REOPEN.
 - **PIVOT**: it failed, and its ghost row names a paper that changes some
   reader's decision. Rewrite the top from that row and redo the plan from
   step 3.
@@ -368,7 +369,8 @@ early, and a line in the hidden reason.
 For each leaf, kill leaf first, then lowest confidence first:
 1. Name the report file and its columns.
 2. Write the analysis program. One program may feed several leaves.
-3. Run it. Read the leaf's checks first; if one fails, the run is void.
+3. Run it (log a NOTE when a long run starts). Read the leaf's checks
+   first; if one fails, the run is void.
 4. Put the result beside the threshold: passed, failed or inconclusive.
    Log a NOTE. A leaf with no threshold is read and described, not
    graded. A condition or criterion added after seeing the result is
@@ -505,7 +507,8 @@ file exists.
 ## Files
 
 The project folder holds `plan.md`, `log.md`, `tests.md`,
-`reviewer-notes.md`, `status.yaml`, `report/` and `paper/` (the draft, with
+`reviewer-notes.md`, `status.yaml`, `report/` and `paper/`, and
+`figures/` with `report/figdata/` once the first figure is made (the draft, with
 `coldread-report.md` and `gates-report.md` from phase 2). Copy the four .md files and `status.yaml` from
 `templates/` (`tests-template.md` becomes `tests.md`). Create `report/` and
 `paper/` empty.
@@ -520,7 +523,9 @@ The project folder holds `plan.md`, `log.md`, `tests.md`,
 - `status.yaml` (from `templates/status.yaml`) summarises plan.md, log.md
   and tests.md for tools that read the project. Rewrite it whole whenever
   one of them changes: the phase and its day, the decision, the gates,
-  each leaf's state, and the next action as Status mode would give it.
+  each leaf's state (from its latest log line: started is running, then
+  its verdict; a leaf that passed in part, with the qualifier in the top,
+  is passed), and the next action as Status mode would give it.
   It adds nothing new; plan.md wins when the two disagree. Skip it
   without file access.
 - **No file access** (web chat): work from what the author pastes. At the
