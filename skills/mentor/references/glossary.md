@@ -14,7 +14,7 @@ old plan.md files. Read them as the term on their row.
 | Template paper | A recent paper of the same type in the target journal, used to measure the budget | |
 | Diff | "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM." | |
 | TASK / OLD / NEW / HARM | What both papers do / the parent's way or rule / our way / the wrong decision or inference OLD causes | X / Y / Z / W |
-| Day One Answer | One arguable sentence written by the author before any run. The top of the tree | Paper sentence |
+| Day One Answer | One arguable sentence written by the author: first a bet, then rewritten from the results if needed (REREAD). The top of the tree | Paper sentence |
 | Answer | The Day One Answer rewritten as a verdict after the report is frozen | 本文一句話 |
 | Paper type | Effect, description, method property (under C, does M have P), how-to | |
 | Paper shape | The form a type takes, which sets the evidence: comparison, new method, argument, review, reference table, tool/resource/procedure, case study, pooled data, instrument, secondary-data effect | |
@@ -35,7 +35,7 @@ old plan.md files. Read them as the term on their row.
 | Sub-claim | A statement that must be true for the top to hold | Branch |
 | Leaf | One test built to overturn its sub-claim, with one object and one kill threshold | |
 | Confidence | The author's guess that a sub-claim holds: low, medium, high | |
-| Kill threshold | Fixed before the run: the quantity, in the reader's units, over which cases, that fails the leaf | Kill criterion |
+| Kill threshold | Optional. Logged before the run when the author has one: the quantity, in the reader's units, over which cases, that fails the leaf. An internal record, not evidence for reviewers | Kill criterion |
 | Negligible range | An interval in the reader's units no user would act on. A result inside it is evidence of no difference | |
 | Threshold source | Why a threshold sits where it does: the smallest change a reader would act on, a precision target, or a named convention | |
 | Inconclusive | The third outcome of a leaf: the interval crosses the threshold. Not a pass. Its ghost row says what the paper claims then | |
@@ -75,6 +75,7 @@ old plan.md files. Read them as the term on their row.
 | Blocking test | Right or wrong from a file. Can stop the work |
 | Advisory question | A judgment. Asked once, reply logged, never blocks |
 | REOPEN | Changing a frozen object, after a failed blocking test or the author's explicit decision |
+| REREAD | Changing how a result is read after seeing it (a new criterion, condition or narrower claim), with the reason. Allowed; hiding it is not |
 | Next-fork list | Good questions that do not move this paper toward its next gate. Seeds of the next paper |
 | Timebox | The days a station may take. Only the author extends it |
 

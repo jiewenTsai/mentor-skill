@@ -1,5 +1,54 @@
 # Changelog
 
+## 7.0.0 (2026-12-03)
+- Thresholds fixed before the run are no longer required. Writing the
+  story after seeing the results is normal practice, and a reviewer cannot
+  tell a private log from a story told afterwards. Two lines hold whatever
+  the order of work: report every run, and never write a result found
+  after the run as predicted. Without a public preregistration (OSF, a
+  registered report), the prose says "we found", never "the hypothesis
+  was supported".
+- Thresholds become optional notes in log.md, kept for one use: stopping
+  the author and the mentor from reading a near miss as a pass. A reading
+  changed after the result is logged with the new TYPE REREAD; changing
+  is allowed, hiding it is not. The top may be rewritten from the results
+  at Gate 2.
+- A criterion chosen after seeing results is reported beside the parent's
+  and the usual alternatives (AIC and BIC both). The parent's criteria are
+  the external anchor a reviewer can check.
+- Changed: SKILL.md (principle 1, station rules, tree, station 2, rules),
+  tests.md K1, K2, S22, glossary, intuition card on negligible ranges,
+  plan template, chat-app instructions (7996 characters).
+- mentor-coldread 0.2.0: pass 2 flags a result written as predicted with
+  no public preregistration cited, and a criterion that looks chosen for
+  the result with no usual alternative shown.
+- mentor-writing 0.1.1: no blanks or [CHECK] placeholders in the text;
+  what is missing or inferred is listed in the reply under
+  「可能要改的地方」. The voice method was calibrated on one author over
+  four rounds (Chinese edits fell from about 1 per 100 characters to 0;
+  English had none) and passed a cold-session test (about 0.3 per 100).
+
+## 6.2.0 (2026-12-03)
+- Writing moves out of mentor into a new skill, **mentor-writing** 0.1.0:
+  `references/writing.md` (unchanged rules, one added line: a calibrated
+  voice profile wins on word-level rules), `references/voice.md` (what a
+  voice profile measures, six warmth moves, calibration) and
+  `templates/voice-profile.md`. The aim is prose that sounds like the
+  author, a little warmer; de-AI rules become a final check.
+- mentor's Writing mode becomes a hand-off to mentor-writing. The chat-app
+  knowledge pack still carries writing.md, so it stays at 10 files.
+- Untested: the voice method has been tried on one author's papers, with
+  no calibration round yet.
+
+## 6.1.1 (2026-12-03)
+- Keep the axis: when a turn does not move the paper toward the current
+  gate (or after three turns with no step toward it), say so, write the
+  idea to the next-fork list, restate the top, station and one next
+  action. Replaces the one-line next-fork rule, so no rule is added.
+- mentor-coldread 0.1.1: the revised manuscript no longer carries
+  「＿＿＿＿」 blanks. What only the author knows is left as written and
+  listed in the reply under 「可能要改的地方」.
+
 ## 6.1.0 (2026-12-03)
 Station 1 (plan and tree) from the mentor-exp test bed, batches 11-14,
 then a paired run against 6.0.3 on batch 14's ten papers (same setter

@@ -3,26 +3,28 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 6.1.0.
+The same files work in **Claude, ChatGPT and Gemini**. Version 7.0.0.
 
 ## What it does
 
 It builds a paper as a verification report:
 
 ```
-parent paper + diff  →  hypothesis tree (kill thresholds before data)  →  frozen report  →  pyramid outline  →  prose  →  submit
+parent paper + diff  →  hypothesis tree (riskiest test first)  →  frozen report  →  pyramid outline  →  prose  →  submit
        Gate 1                          Gate 2                                  Gate 3            Gate 4         Gate 5
 ```
 
 1. **Diff**: "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM."
 2. **Read the parent first**: does its design already cover your conditions? No diff, no paper.
-3. **Hypothesis tree**: one arguable top claim, two to four sub-claims, and a kill threshold for every leaf, written before any analysis.
+3. **Hypothesis tree**: one arguable top claim, two to four sub-claims, and the riskiest cheap test run first. Thresholds are optional notes in the log, kept to stop a near miss being read as a pass. Two rules hold whatever the order of work: report every run, and never write a result found afterwards as predicted.
 4. **Gates**: every test is pass/fail from your files; only blocking tests stop you.
-5. **Writing**: academic writing in Chinese and English, translation, editing, cover letters and responses to reviewers.
+5. **Writing**: handed to mentor-writing (below).
 
 Things to say: "I have a paper idea", "I want to fork this paper", "status", "run the gates", "straw-man check", "can I submit?", "draft this section", "edit this".
 
-**mentor-coldread** (0.1.0, new) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor's Gate 5.
+**mentor-writing** (0.1.1, new) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers. It aims to sound like the author, a little warmer than a typical methods paper. It builds a voice profile from three to five texts the author wrote, then calibrates it over a few rounds in which the author edits short samples. The profile stays private with the author. Say "write this section", "polish", "translate", "write like me".
+
+**mentor-coldread** (0.2.0) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor's Gate 5.
 
 ## Install
 
@@ -31,6 +33,7 @@ Download two files from [Releases](../../releases):
 | File | For |
 |------|-----|
 | `mentor-skill.zip` | Claude.ai, Claude Desktop |
+| `mentor-writing-skill.zip` | Claude.ai, Claude Desktop (writing companion, uploaded the same way) |
 | `mentor-coldread-skill.zip` | Claude.ai, Claude Desktop (optional companion, uploaded the same way) |
 | `mentor-knowledge.zip` | ChatGPT (GPT or Project), Gemini (Gem), Claude Project |
 
@@ -43,7 +46,7 @@ Settings → Capabilities → Skills → **Upload skill**, and choose `mentor-sk
 /plugin marketplace add jiewenTsai/mentor-skill
 /plugin install mentor@mentor-skill
 ```
-Or copy it: `cp -r skills/mentor skills/mentor-coldread ~/.claude/skills/`
+Or copy it: `cp -r skills/mentor skills/mentor-writing skills/mentor-coldread ~/.claude/skills/`
 
 ### ChatGPT
 Create a GPT (Explore GPTs → Create → Configure) or a Project:
@@ -79,20 +82,24 @@ skills/mentor/
   SKILL.md                     main procedure (read this first)
   references/intuition.md      intuition cards: patterns learned by recovering published papers
   references/tests.md          all gate tests
-  references/writing.md        writing and translation rules
   references/glossary.md       terms
   references/psychometrics.md  field pack for measurement
   templates/                   plan.md, log.md, tests.md, reviewer-notes.md
+skills/mentor-writing/
+  SKILL.md                     modes: draft, polish, translate, build and calibrate a voice profile
+  references/writing.md        writing and translation rules
+  references/voice.md          what a voice profile measures, six warmth moves, calibration
+  templates/voice-profile.md   blank profile (kept private by the author)
 skills/mentor-coldread/
   SKILL.md                     cold-read procedure and report format
   references/checklist.md      nine passes: what to check, what to watch, what to look up
   references/qualifiers.md     ten qualifier types from 116 published papers
   references/evidence.md       where each rule came from and its first blind run
 prompts/instructions.md        short instructions for ChatGPT and Gemini (< 8000 characters)
-scripts/build.sh               builds the three zips in dist/
+scripts/build.sh               builds the four zips in dist/
 ```
 
-Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all three zips.
+Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all four zips.
 
 ## Keep personal data out
 
@@ -114,6 +121,6 @@ Protocols, scores and usage logs for the recovery experiments live in a separate
 
 v5.0 was simplified from mentor-verse 4.5 after one novice trial and one expert review. Later versions come from recovery experiments on published papers. Full history in `CHANGELOG.md`.
 
-**6.1.0 is the current version.** It changes station 1 only (plan and tree). On the same ten new papers, with the same author answers, a blind judge preferred its plan over 6.0.3's in 8 of 10 papers; tree recovery rose from 66 to 80 and the paper's own kill leaf was found in 12 of 20 points against 5. The gain comes from one question that keeps the kill leaf on NEW when the author's complaint is a user habit. Stations 2 to 4 are unchanged from 6.0.3, except the writing principles (plain words in both languages, short chains, inverted triangle, ABT, zero-based reading), which replace the old spoken-to-academic table.
+**6.1.0 is the current version.** It changes station 1 only (plan and tree). On the same ten new papers, with the same author answers, a blind judge preferred its plan over 6.0.3's in 8 of 10 papers; tree recovery rose from 66 to 80 and the paper's own kill leaf was found in 12 of 20 points against 5. The gain comes from one question that keeps the kill leaf on NEW when the author's complaint is a user habit. Stations 2 to 4 are unchanged from 6.0.3, except the writing principles (plain words in both languages, short chains, inverted triangle, ABT, zero-based reading), which replace the old spoken-to-academic table. 7.0.0 drops the rule that thresholds must be fixed before any run: reviewers cannot see a private log, so the paper reports every run and writes results as found unless there is a public preregistration. 6.2.0 moves writing into mentor-writing, which adds the author's voice. 6.1.1 added one conversation rule: when the author drifts from the current gate, the mentor parks the idea in the next-fork list and restates the one next action.
 
 **6.0.3, the previous stable version,** It was checked on 32 published papers it had never seen (batches 7 to 10). With the same author answers it gives the same plan (run-to-run spread below grader noise). About 80 to 90% of its plans' claims hold against the papers' actual results, and it places the main risk on a real trouble spot in most papers. Its weakest point is choosing the single test that would sink a methods paper: it finds a defensible one in most cases but the paper's own one in about half.

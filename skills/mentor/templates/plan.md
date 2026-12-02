@@ -53,12 +53,12 @@ Logic check:
 
 1 [sub-claim]                                  confidence:
   1a test:
-     kill if:                                  source:
+     kill if (optional):                       source:
      checks:
      object:                                   KILL LEAF
 2 [sub-claim]                                  confidence:
   2a test:
-     kill if:                                  source:
+     kill if (optional):                       source:
      checks:
      object:
 
@@ -70,7 +70,7 @@ Order: [kill leaf first, then lowest confidence first]
 Design: factors and levels (real-data source) / methods incl. baseline, each at its authors' recommended settings / outcomes / replications or sample / failed runs
 
 ### 4. Ghost deck
-| Leaf | Caption, numbers blank | Kill threshold | If it fails, the paper becomes | If inconclusive, the paper claims |
+| Leaf | Caption, numbers blank | Threshold (optional) | If it fails, the paper becomes | If inconclusive, the paper claims |
 |------|------------------------|----------------|--------------------------------|-----------------------------------|
 
 ### 5. The rule

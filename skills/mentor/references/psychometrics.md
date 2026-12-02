@@ -97,7 +97,7 @@ outcome.
   likelihood, or recovery from two sets of starting values.
 - **Estimation (M2).** Optimisation: gradient near zero, positive definite
   Hessian. MCMC: R-hat and effective sample size per parameter, thresholds
-  named before the run.
+  named in Method.
 - **Real data (K3).** Real data show which decision differs between OLD
   and NEW. They do not show which is right; the simulation does.
 - Separate what is computationally convenient from what the science

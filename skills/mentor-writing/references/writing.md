@@ -1,7 +1,7 @@
 # Writing
 
-Used at station 3 and in Writing mode. Drafts, edits and translates
-academic prose in Chinese and English.
+Used by mentor-writing: station 3 of a mentor paper and any request to
+draft, edit or translate academic prose in Chinese and English.
 
 ## Stance
 
@@ -18,7 +18,10 @@ attacker.
 ## Principles (寫作準則)
 
 These four govern every mode. Every rule and table below serves them, and
-when one seems to conflict, the principle wins.
+when one seems to conflict, the principle wins. When the author has a
+voice profile (`voice.md`), its calibrated rules win over the word-level
+rules here (register, connectives, openers, sentence length); short chains,
+zero-based reading and the inverted triangle still hold.
 
 1. **淺語 Plain words, in both languages.** Everyday words a reader in
    the field would say out loud: 中文淺語, and plain English (B1–B2
@@ -236,5 +239,6 @@ About 300 words, four blocks.
 ## Output
 
 Return the text first. Then, only if asked or if a rule forced a visible
-change, a short list of changes. Mark facts you could not verify as
-[CHECK: ...] rather than inventing them.
+change, a short list of changes. Never invent a fact and never leave a
+blank or placeholder in the text: list what you could not verify under
+「可能要改的地方」 (where, what, why).

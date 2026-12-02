@@ -37,8 +37,9 @@ been tried on one manuscript only. Treat it as a candidate.
    polish must not raise the register, in Chinese or English; the
    author's words are never swapped (與/和, 作為/當作 both fine); 零基 as a
    rule and a test; APA symbols and next-sentence definitions exempt; no
-   added 因此/然而 openers; deliver the revised manuscript with blanks for
-   what only the author knows; papers from Zotero only. These are the
+   added 因此/然而 openers; deliver the revised manuscript, with what only the
+   author knows left as it is and listed in the reply (blanks were tried
+   and dropped as distracting); papers from Zotero only. These are the
    standing rules in SKILL.md.
 
 ## First blind run (0.1.0, 2026-12-02)

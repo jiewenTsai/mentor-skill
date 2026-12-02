@@ -159,8 +159,9 @@ metric in one line, even without the PDF.
 can reach. At N in the thousands everything is detectable, and the paper
 calls a difference small or large in the reader's unit.
 
-**Propose:** set the range in the reader's practical unit before the data
-are seen. No range for resource, software, tutorial or argument papers,
+**Propose:** set the range in the reader's practical unit, from the parent
+or the reader's decision, before reading the result when possible; a range
+set afterwards is logged REREAD and shown beside the usual alternative. No range for resource, software, tutorial or argument papers,
 or when the paper decides by a test at N in the thousands.
 
 ## 7. The complaint names where NEW wins [3 papers]

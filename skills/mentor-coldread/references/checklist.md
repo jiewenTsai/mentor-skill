@@ -2,7 +2,7 @@
 
 Run in order. Each pass says what to read, what to check, what to watch
 for most, and what to look up outside the text. The test codes in brackets
-are the matching tests in mentor 6.1.0 `references/tests.md`, for authors who
+are the matching tests in mentor 7.0.0 `references/tests.md`, for authors who
 use mentor. A code marked "exp" exists only in the mentor-exp test bed so far.
 
 ## Pass 1. Rebuild the claim from the abstract alone
@@ -49,9 +49,16 @@ sentence that states a result:
 - Is the verb as strong as the evidence, and no stronger?
   - Causal verbs (影響, 導致, 提升, effect, cause, improve) need a design
     that identifies a cause.
-  - "Shows", 「顯示」, 「證實」 need a pre-set criterion that was met.
-    If Method says no criterion was set, Results cannot say 成立 or
-    達成.
+  - A result written as predicted (「本研究假設……結果獲得支持」,
+    「證實了假設」, "as hypothesized", "the hypothesis was supported")
+    needs a public preregistration (OSF, a registered report) cited in
+    Method. A reviewer cannot tell a prediction from a story told
+    afterwards, so without one write it as found (「比較後發現」, "we
+    found"). 重要.
+  - 成立 or 達成 against a criterion need the criterion stated in
+    Method. A criterion that looks chosen for the result (an unusual fit
+    index, a cut-off unlike the cited work's) needs the result under the
+    usual alternative too. 重要.
   - "No difference", 「沒有差異」 from a non-significant test needs a
     named negligible range or equivalence test; otherwise write "not
     significant".

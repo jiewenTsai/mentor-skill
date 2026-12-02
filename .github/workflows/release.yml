@@ -15,4 +15,5 @@ jobs:
           files: |
             dist/mentor-skill.zip
             dist/mentor-coldread-skill.zip
+            dist/mentor-writing-skill.zip
             dist/mentor-knowledge.zip

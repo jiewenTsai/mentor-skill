@@ -1,9 +1,9 @@
 ---
 name: mentor-coldread
-description: "The cold-read half of the mentor family. Cold-read proofreader for a finished or nearly finished quantitative paper (psychometrics, methods, educational and developmental research; Chinese or English). Reads only the manuscript, as a reviewer would, and reports what to fix: claim and its qualifier, scope and verbs, numbers, terms used before they are defined, short chains, method logic, citations, reporting standard, then language. Does not rewrite the paper. Use for: 冷讀, 校稿, 幫我看稿, 審稿前檢查, 投稿前檢查, 找問題, proofread, cold read, pre-submission check, mock review. Not for 「可以投了嗎」 (mentor's Gate 5 yes/no check) or for rewriting prose (mentor's writing mode)."
+description: "The cold-read half of the mentor family. Cold-read proofreader for a finished or nearly finished quantitative paper (psychometrics, methods, educational and developmental research; Chinese or English). Reads only the manuscript, as a reviewer would, and reports what to fix: claim and its qualifier, scope and verbs, numbers, terms used before they are defined, short chains, method logic, citations, reporting standard, then language. Does not rewrite the paper. Use for: 冷讀, 校稿, 幫我看稿, 審稿前檢查, 投稿前檢查, 找問題, proofread, cold read, pre-submission check, mock review. Not for 「可以投了嗎」 (mentor's Gate 5 yes/no check) or for rewriting prose (mentor-writing)."
 license: CC-BY-4.0
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   source: "mentor gate tests (tests.md), the zero-based read and reporting-standard checks from the mentor-exp test bed, and the mentor recovery experiments"
 ---
 
@@ -142,11 +142,13 @@ instead:
 3. Apply only fixes whose content the manuscript itself supplies (a
    definition taken from a later sentence, a moved sentence, a consistent
    name, a corrected number that a table shows).
-4. Where the content must come from the author, leave a blank 「＿＿＿＿」
-   in place, never a guess. List every blank in the reply.
-5. Check after editing: no number or citation removed, every blank
-   listed, formatting that could not be kept (an italic symbol in an added
-   phrase) named.
+4. Where the content must come from the author, leave the original text
+   as it is: no blank, no placeholder, no guess. List each such spot in
+   the reply under 「可能要改的地方」: location, the original text, what
+   may need changing and why.
+5. Check after editing: no number or citation removed, every spot left
+   for the author listed, formatting that could not be kept (an italic
+   symbol in an added phrase) named.
 
 ## Scope
 
