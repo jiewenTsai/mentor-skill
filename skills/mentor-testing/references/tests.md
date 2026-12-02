@@ -16,11 +16,11 @@ filled when it is marked and logged.
 
 | Gate | When | Blocking | Advisory, asked once |
 |------|------|----------|----------------------|
-| 1 Framing | Station 1 fields written | K1, S0, S1, S2, S5, S22, F1, T2 and T3 on the OLD row, T6 on the HARM row | L3 |
-| 2 Report | Report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
-| 3 Pyramid | Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Outsider read of the pyramid |
-| 4 Draft | Each part, then the whole | D1, D2, D3, D11, D14, D18, D22, C3, C5, T1–T6 on new text | D4, L1 |
-| 5 Release | 「可以投了嗎」 | The four submit items, every row of tests.md passing | — |
+| 1 Framing | Phase 1 plan written, before the kill leaf runs | K1, S0, S1, S2, S5, S22, F1, T2 and T3 on the OLD row, T6 on the HARM row | L3 |
+| 2 Report | Leaving phase 1: report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
+| 3 Pyramid | Leaving phase 1. Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Outsider read of the pyramid |
+| 4 Draft | Phase 2: each part, then the whole; saved as paper/gates-report.md with the target tests | D1, D2, D3, D11, D14, D18, D22, C3, C5, T1–T6 on new text | D4, L1 |
+| 5 Release | End of phase 3, 「可以投了嗎」 | The four submit items, every row of tests.md passing | — |
 
 How-to (software or tutorial) paper: run only S0, S1, M2, D1–D3 and one
 outside user run.
@@ -71,8 +71,8 @@ Gate | ID | Test | Object tested | Status | Evidence file
 - **F1 Fit.** The target journal has published this paper type recently,
   and the template paper is named. For a proceedings venue, the venue type
   and paper shape are named instead. When the template cannot be checked
-  at station 1, F1 passes if it is marked unchecked and log.md says it
-  will be checked before station 3 (S19 then needs it).
+  in the phase 1 plan, F1 passes if it is marked unchecked and log.md
+  says it will be checked before Gate 3 (S19 then needs it).
 - **T2, T3** on the OLD row, and on the HARM row only when HARM cites a
   published instance. **T6** on the HARM row; at Gate 1 it passes when
   HARM is "shown by us" and names its leaf. See Target tests.
@@ -119,19 +119,23 @@ Description or effect paper:
 Advisory, **purpose interrogation**, once, before the discussion is
 drafted. For each purpose: met, met under conditions, or not met (one word,
 then one sentence)? Which file and field shows it? Is it what you expected
-at station 1? Can the named reader act on it today? Accept no answer that
+when the plan was written? Can the named reader act on it today? Accept no answer that
 starts with details or caveats. Do not help reword a not-met purpose.
 
 ## Gate 3: pyramid
 
 - **S19 Template profile.** plan.md has the profile of a named same-type
   paper (or the logged fallback): section order, heading style, paragraphs
-  and words per section, figure and table count, abstract form, reference
-  count. No profile, no pyramid.
+  and words per section (with the counting unit: words, or Chinese
+  characters with or without punctuation), figure and table count,
+  abstract form, reference count. No profile, no pyramid.
 - **D20 Tree and objects.** Every leaf has a report file and one object.
   Every figure or table is a leaf's object, a use object of the rule, the
   design table, or the replication table. Anything else goes to the
-  appendix.
+  appendix. Every figure has an image in `figures/`; a data figure has
+  its data file in `report/figdata/` and a script that redraws the image
+  from it; a diagram has an editable source beside its image (.pptx,
+  Mermaid or DiagrammeR).
 - **D21 Labels and verdicts.** Every heading and object has a label and a
   verdict. Each verdict matches the frozen report. A verdict that differs
   from its ghost row has a log entry.

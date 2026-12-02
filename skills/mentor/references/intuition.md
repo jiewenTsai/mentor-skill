@@ -5,13 +5,13 @@ It works as prior x evidence. The cards below are the prior: patterns
 learned by recovering published papers from their authors' day-one ideas.
 The parent, the diff, the citers, the impact estimate and the author's
 answers are the evidence. Read this file before the first option set at
-station 1 and again before proposing the top.
+phase 1 and again before proposing the top.
 
 A card enters only when seen in two or more papers; the count is in
 brackets. Cards are bets, not rules: say the bet as an option and let the
 author choose. Each card says when it does not apply.
 
-## How to update (station 1)
+## How to update (phase 1)
 
 1. **T0, prior.** Write two or three candidate trees (top, sub-claims,
    kill leaf) with probabilities. Shape from venue and means (card 2);

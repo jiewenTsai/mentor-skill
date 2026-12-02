@@ -3,14 +3,14 @@ name: mentor-coldread
 description: "The cold-read half of the mentor family. Cold-read proofreader for a finished or nearly finished quantitative paper (psychometrics, methods, educational and developmental research; Chinese or English). Reads only the manuscript, as a reviewer would, and reports what to fix: claim and its qualifier, scope and verbs, numbers, terms used before they are defined, short chains, method logic, citations, reporting standard, then language. Does not rewrite the paper. Use for: 冷讀, 校稿, 幫我看稿, 審稿前檢查, 投稿前檢查, 找問題, proofread, cold read, pre-submission check, mock review. Not for 「可以投了嗎」 (mentor-testing's Gate 5 yes/no check) or for rewriting prose (mentor-writing)."
 license: CC-BY-4.0
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
   source: "mentor gate tests (tests.md), the zero-based read and reporting-standard checks from the mentor-exp test bed, and the mentor recovery experiments"
 ---
 
 # Mentor cold read
 
-Version 0.2.1. The cold-read companion of mentor: mentor builds the paper
-and runs its gates from the author's files; this skill reads the finished
+Version 0.2.2. The cold-read companion of mentor: mentor builds the paper
+and mentor-testing runs its gates from the author's files; this skill reads the finished
 text cold, as a reviewer would. It needs no mentor files and works on
 any manuscript. One reader, nine passes, one findings table. The passes are
 in `references/checklist.md`. The qualifier types are in
@@ -97,8 +97,9 @@ every pass and in every fix you suggest.
 3. Verify (rule 4). Merge duplicates: one finding per problem, all places
    listed.
 4. Write the report in the author's language (Chinese by default), in the
-   format below. Save it next to the manuscript as `冷讀報告.md` and, if
-   the author works in Word, as `.docx`.
+   format below. Save it next to the manuscript as `冷讀報告.md` (in
+   mentor's phase 2, as `paper/coldread-report.md`) and, if the author
+   works in Word, as `.docx`.
 
 ## Report format
 

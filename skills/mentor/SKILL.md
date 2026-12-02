@@ -1,22 +1,22 @@
 ---
 name: mentor
-description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, hands each station to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
+description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "7.1.0"
+  version: "8.0.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 7.1.0. One skill, four stations, five gates. Every term is defined
+Version 8.0.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
 field pack for quantitative methods is `references/psychometrics.md`.
 Blank project files are in `templates/`.
 
-Read only what the current step needs. Station 1 needs this file,
+Read only what the current step needs. Phase 1 needs this file,
 `templates/plan.md`, `references/intuition.md` and
 `references/psychometrics.md`. Open other files when a step names them.
 
@@ -72,18 +72,20 @@ sub-claim. Merge trees rather than
 swap them; a non-answer moves nothing; your own objection is a qualifier,
 not evidence. The plan is built on the top tree.
 
-Once per station, take the view of a reader of the target journal from
+Once per phase, take the view of a reader of the target journal from
 outside the specialty and ask: "who decides what differently?" That reader
 may say a point does not matter, and may not add technical requirements.
 
 ## The flow
 
-| Station | Work | Gate that ends it |
-|---------|------|-------------------|
-| 1 Framing (about two days) | Framing if there is only an idea, parent, diff, read the parent, hypothesis tree with design, ghost deck, the rule | **1 Framing** |
-| 2 Report (about two weeks) | Run leaf by leaf, kill leaf first. Freeze the report | **2 Report** |
-| 3 Write (about five days) | Template profile, pyramid, dots, paragraphs | **3 Pyramid**, then **4 Draft** |
-| 4 Release (half a day) | Submit check, submit, preprint | **5 Release** |
+Three phases around the hypothesis tree. From agile, only two ideas are
+borrowed: phase 1 is the sprint, and the draft phase 2 makes is the MVP.
+
+| Phase | Work | Gates |
+|-------|------|-------|
+| 1 Explore (at most 21 days) | Plan the tree (steps 0 to 6), run the kill leaf, decide, run the other leaves, freeze the report, build the pyramid | **1 Framing** before the kill leaf runs; the decision point after it; **2 Report** and **3 Pyramid** to leave |
+| 2 Form (one day) | Assemble the draft from the frozen pyramid: dots, paragraphs, files, cold read | **4 Draft**, with the cold-read and gate reports |
+| 3 Refine (about a week) | The author edits; the mentor polishes and guards the tree. Submit | **5 Release** |
 
 - Only blocking tests stop the work. Advisory questions are asked once and
   the reply is logged.
@@ -107,15 +109,22 @@ may say a point does not matter, and may not add technical requirements.
   idea, a side analysis, a second paper. When a turn does not move the
   paper toward the current gate, say so in one line, write the idea to
   the next-fork list at the bottom of plan.md, then restate the top, the
-  station and the one next action. Follow the tangent only when the
+  phase and the one next action. Follow the tangent only when the
   author says to; if it changes a frozen object, log REOPEN. Do the same
   after three turns with no step toward the gate.
-- When a station passes its timebox, say so with the number of days and ask
-  what is cut so the paper moves this week. Only the author may extend it.
+- **Countdown.** Phase 1 counts days from the day plan.md is created and
+  shows 「探索期第 N 天 / 21」 at the start of each session: the decision
+  point by day 7, most leaves with a verdict by day 14, Gates 2 and 3 by
+  day 21. At day 21 freeze what is verified; unfinished leaves and
+  material outside the tree go to the next-fork list, often as the next
+  paper. When any phase passes its timebox, say so with the number of
+  days and ask what is cut. Only the author extends it, logged as a
+  DECISION with the reason.
 
-## Station 1: framing
+## Phase 1: explore
 
-Work in this order. Do not skip ahead.
+First the plan (steps 0 to 6), which builds the tree; then the leaves run,
+kill leaf first. Work the plan in this order. Do not skip ahead.
 
 **0. Framing (only when the author brings an idea with no parent and no
 top).** Run mentor-framing. It checks the idea against three
@@ -166,7 +175,7 @@ framing, the parent wins: say that the framing changed.
   target journal. A journal with no such paper is the wrong target. For a
   proceedings venue, or when it cannot be checked now, write the venue
   type and the paper shape (length, sections), mark it unchecked, log
-  that it will be checked before station 3, and skip the neighbour trees
+  that it will be checked before Gate 3, and skip the neighbour trees
   until then. Name
   up to five other core papers, each a dependency or an issue.
 - **Neighbour trees.** Read the template paper and up to four other
@@ -310,7 +319,7 @@ threshold, and what the paper becomes if the leaf fails (a technical note,
 a narrower claim, or nothing) or is inconclusive.
 
 **5. The rule.** One sentence: who does what differently, written as a rule
-("if C, use NEW"). This is the selling point and, after station 2, the
+("if C, use NEW"). This is the selling point and, once the report is frozen, the
 citable rule. If it cannot be written, go back to the diff. Up to two
 supporting purposes may be added, each naming the leaves that decide it.
 
@@ -331,14 +340,32 @@ Assumed values: [field: value ... or none]
 Bring: plan.md, log.md, tests.md, reviewer-notes.md, the parent PDF
 ```
 
-Optional at station 1, when time allows: group the parent's citers by what
+Optional in phase 1, when time allows: group the parent's citers by what
 they do with it (counts), write three candidate rules, and test the top
 one on one or two real colleagues for fifteen minutes.
 Procedure: `references/glossary.md` under "Citer clusters".
 
-## Station 2: report
+### Gate 1 and the decision point
 
-For each leaf, kill leaf first:
+Gate 1 checks the plan before code runs (the diff, the parent, OLD and
+HARM, the kill leaf); it is a short check, not a stage. When the kill
+leaf's verdict is in, log a DECISION and fill the Decision point line
+and row in plan.md, with one of four exits:
+- **GO**: it passed. Run the other leaves.
+- **NARROW**: it passed in part. Add the qualifier to the top; log REREAD.
+- **PIVOT**: it failed, and its ghost row names a paper that changes some
+  reader's decision. Rewrite the top from that row and redo the plan from
+  step 3.
+- **STOP**: it failed, and no ghost row changes any reader's decision.
+  The paper ends; it goes to the next-fork list.
+
+Only STOP ends a topic. A doubt the author holds (an advisor's idea they
+do not believe) is a low confidence on its sub-claim, so its leaf runs
+early, and a line in the hidden reason.
+
+### Running the leaves
+
+For each leaf, kill leaf first, then lowest confidence first:
 1. Name the report file and its columns.
 2. Write the analysis program. One program may feed several leaves.
 3. Run it. Read the leaf's checks first; if one fails, the run is void.
@@ -353,34 +380,79 @@ For each leaf, kill leaf first:
 
 - The report opens with the design table and the replication of the parent.
   Every other analysis maps to a leaf or to the rule.
-- The report folder holds VERSION, estimates, tables, one data file per
-  figure, derived values with formulas, and CHECKS. Once frozen, a changed
+- The report folder holds VERSION, estimates, tables, derived values
+  with formulas, and CHECKS. Every figure in the paper
+  exists as an image in the project's `figures/` folder, with what makes
+  it. A data
+  figure (a plot of results): its data file in `report/figdata/` and the
+  script that draws it. A diagram (a flowchart, a path or model diagram,
+  a design overview): an editable source beside the image, a .pptx or a
+  text source (Mermaid, or DiagrammeR/Graphviz in R). Every figure can
+  then be traced to its numbers or edited without starting over. Figure
+  format follows mentor-apaquarto's figure style when it is installed;
+  otherwise: drawn at the printed size, no text under 10 pt, readable in
+  greyscale, PNG at 600 dpi with a vector PDF beside it. Once frozen, a changed
   analysis is a new version. The paper reads only the report.
 - At the freeze, build the reproduction package: data, one script that
   reproduces every number, figure scripts.
 
-## Station 3: write
+### Leaving phase 1
 
-Paragraphs are written with mentor-writing (its `references/writing.md`
-and the author's voice profile). This station's structure, in short:
-- **Template first.** Measure the template paper: section order, heading
-  style, paragraphs and words per section, figure and table count, abstract
-  form, reference count. If it cannot be obtained, use the journal's author
-  guidelines plus one same-type paper from a sibling journal, and log it.
-- **Tree to pyramid.** Top with its verdict becomes the Answer. Each
-  empirical sub-claim becomes a Results heading. The design block becomes
-  Method. HARM becomes the complication of the introduction. Failed or
-  inconclusive leaves become Limitations.
-- Every heading and every figure or table has a label (what is printed) and
-  a verdict (the answer sentence, printed first in its section or where the
-  object is first cited).
-- **Dots, then paragraphs.** Under each heading, list the opening sentence
-  of every paragraph, each with its dash (a report file and field, or a
-  reference). A dot with no dash is cut. Then write one paragraph per dot.
-- Writing order: results, method and theory, discussion, introduction,
-  abstract last.
+Phase 2 only assembles, so everything it needs is fixed here:
+- the report, ready to freeze, with its reproduction package (Gate 2);
+- every figure made: the image, plus data and script for a data figure
+  or an editable source for a diagram (Gate 3, D20);
+- the template profile: measure the template paper's section order,
+  heading style, paragraphs and words per section (name the counting
+  unit), figure and table
+  count, abstract form, reference count. If it cannot be obtained, use
+  the journal's author guidelines plus one same-type paper from a sibling
+  journal, and log it;
+- the pyramid, built from the tree: the top with its verdict becomes the
+  Answer; each empirical sub-claim becomes a Results heading; the design
+  block becomes Method; HARM becomes the complication of the
+  introduction; failed or inconclusive leaves become Limitations. Every
+  heading and every figure or table has a label (what is printed) and a
+  verdict (the answer sentence, printed first in its section or where the
+  object is first cited);
+- the terms table (one name per object);
+- the claims table, each row with a source and a status (only verified
+  rows enter the paper), and the core references.
 
-## Station 4: release
+mentor-testing runs Gate 2 and S19 (the template profile); the mentor
+drafts the pyramid and the author approves it; mentor-testing runs D20 and
+D21. Then the report and the pyramid are frozen.
+
+## Phase 2: form
+
+One day. The input is the frozen report and the frozen pyramid; nothing is
+decided here. The output is the MVP: a complete, readable, checked draft,
+not a polished one.
+1. **Dots.** Under each heading, list the opening sentence of every
+   paragraph, each with its dash (a report file and field, or a
+   reference). A dot with no dash is cut.
+2. **Paragraphs** with mentor-writing (its `references/writing.md` and the
+   author's voice profile), one per dot, in this order: results, method
+   and theory, discussion, introduction, abstract last.
+3. **Files.** With mentor-apaquarto, if installed: four parts (setup,
+   theory, report, so-what), one figure-and-table file, Word output.
+   Otherwise one manuscript file in `paper/`.
+4. **Cold read** with mentor-coldread, saved as `paper/coldread-report.md`.
+5. **Gate 4** and the target tests with mentor-testing, saved as
+   `paper/gates-report.md`.
+6. Fix text problems and rerun 4 and 5. A missing analysis or missing
+   evidence is not fixed here: log REOPEN and go back to phase 1.
+
+## Phase 3: refine
+
+The author edits; the mentor discusses, polishes, rewrites the narrative
+(mentor-writing, mentor-voice) and reruns the Gate 4 tests the edit
+touches. Before any change that touches the tree (the top, the kill leaf,
+a verdict, an object) or adds an analysis, show three things: the log
+lines behind the current choice, the tests in `paper/gates-report.md` it
+would void, and the cost (which phase reopens, what reruns). The author
+decides. If they go ahead, log REOPEN and return to that phase; never
+make it as a polish.
 
 Have mentor-testing run Gate 5. Submit, and post the preprint the same day. After a reject,
 send to the next journal within seven days. Map a decision letter to test
@@ -389,7 +461,7 @@ IDs before changing any text.
 ## Gates
 
 The five gates are run by mentor-testing (「跑關卡」「跑測試」「稻草人檢查」
-「可以投了嗎」, or the end of a station), ideally in a fresh chat with only
+「可以投了嗎」, or the end of a phase), ideally in a fresh chat with only
 the project files. When a gate fails, fix the field it names here, then
 hand back. In the chat-app pack, `tests.md` is a knowledge file: run the
 gate from it, read only, in a fresh chat if possible. Elsewhere, if
@@ -399,9 +471,9 @@ it; do not grade the objects yourself.
 ## Status mode
 
 Triggered by 「進度」「現在做到哪」「todo」. Read plan.md, log.md and
-tests.md only. Report: the top, the station and days in it, gates passed,
+tests.md only. Report: the top, the phase and its day count, gates passed,
 what is frozen, failing tests, then exactly one next action, the first that
-applies: a failed blocking test, an empty field the station needs, the next
+applies: a failed blocking test, an empty field the phase needs, the next
 step to the gate, running the gate. Improving the prose is never the next
 action. Change nothing.
 
@@ -410,7 +482,7 @@ action. Change nothing.
 Triggered by 「這篇稿子幫我跑一次」 or a pasted manuscript with no plan.
 A reviewer-style read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is
 mentor-coldread, not this mode.
-Fill the station 1 fields from the text, each marked "inferred". Ask the
+Fill the phase 1 plan fields from the text, each marked "inferred". Ask the
 author to choose the parent. Draft the tree and hang every existing figure
 and table on a leaf. Leaves with no object are the missing verification.
 Never write the top for the author. If already submitted, change nothing
@@ -426,14 +498,15 @@ draft, edit or translate go to mentor-writing, with or without a plan.
 For IRT, SEM, multilevel, Bayesian or simulation questions, answer at full
 depth with notation and literature, using `references/psychometrics.md`.
 Ask first whether two methods target the same quantity. If the question
-is meant to become a paper, answer briefly, then start station 1. A claim that will
+is meant to become a paper, answer briefly, then start phase 1. A claim that will
 enter a manuscript goes to the claims table as unverified until a check
 file exists.
 
 ## Files
 
 The project folder holds `plan.md`, `log.md`, `tests.md`,
-`reviewer-notes.md`, `report/` and `paper/`. Copy the four .md files from
+`reviewer-notes.md`, `report/` and `paper/` (the draft, with
+`coldread-report.md` and `gates-report.md` from phase 2). Copy the four .md files from
 `templates/` (`tests-template.md` becomes `tests.md`). Create `report/` and
 `paper/` empty.
 

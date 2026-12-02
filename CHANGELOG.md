@@ -1,5 +1,52 @@
 # Changelog
 
+## 8.0.0 (2026-12-03)
+- Four stations become three phases around the hypothesis tree. From
+  agile, two ideas are borrowed, with no ceremonies: explore is the
+  sprint, and the draft from form is the MVP.
+  - **1 Explore** (at most 21 days): the plan (old station 1, steps 0 to
+    6, unchanged), Gate 1 before the kill leaf runs, then the runs (old
+    station 2). Leaving it needs Gates 2 and 3: the frozen report, the
+    template profile, and the pyramid the author approves.
+  - **2 Form** (one day): assembles the draft from the frozen pyramid:
+    dots, paragraphs, files (four qmd parts with mentor-apaquarto if
+    installed), a cold read saved as `paper/coldread-report.md`, Gate 4
+    saved as `paper/gates-report.md`. A missing analysis is not fixed
+    here: REOPEN, back to explore.
+  - **3 Refine** (about a week): the author edits, the mentor polishes.
+    Before a change to the tree, the mentor shows the log lines behind
+    the current choice, the tests it would void and the cost; the author
+    decides, and the change is logged as REOPEN. Gate 5, submit.
+- Decision point after the kill leaf, logged as a DECISION: GO, NARROW,
+  PIVOT (rewrite the top from the failed leaf's ghost row) or STOP. Only
+  STOP ends a topic. An author's doubt (an advisor's idea they do not
+  believe) is a low confidence, so its leaf runs early.
+- Countdown in explore: decision point by day 7, most verdicts by day
+  14, exit by day 21; then what is verified is frozen and the rest goes
+  to the next-fork list. Only the author extends.
+- Every figure is made in phase 1 and is traceable or editable: its
+  image in `figures/`; for a data figure, its data in `report/figdata/`
+  and the script that draws it; for a diagram such as a flowchart, an
+  editable source (.pptx, Mermaid or DiagrammeR). Format follows
+  mentor-apaquarto's figure style when installed, otherwise printed size,
+  text 10 pt or more, readable in grey, PNG 600 dpi with a vector PDF.
+  Phase 1 cannot end without them (Gate 3, D20).
+- How the tree is built is unchanged: the plan steps, intuition cards and
+  kill-leaf rules keep their text (only "station 1" reads "phase 1"), so
+  the recovery runs of 7.1.0 still apply.
+- plan.md gains Phase, day count, decision point, and the mentor version.
+  The glossary defines phase and decision point and maps the old station
+  numbers.
+- mentor-testing 0.2.0 (gate timing by phase; Gate 4 saved as a report),
+  mentor-writing 0.2.1, mentor-coldread 0.2.2, mentor-framing 0.1.1:
+  wording for the phases.
+- A dry run across files settled ten wordings: the pyramid ends phase 1
+  in the README diagrams; the report freezes after Gates 2 and 3; S19
+  runs before the pyramid is drafted; phase 1 also hands over the terms
+  table; claims rows carry a status and only verified rows enter the
+  paper; the decision point fills its plan.md line; the chat pack logs
+  the framing as a DECISION and sizes n to the negligible range.
+
 ## 7.1.0 (2026-12-03)
 - Station 1 is renamed framing (Gate 1 likewise). How steps 1 to 6 pick
   the tree is unchanged.

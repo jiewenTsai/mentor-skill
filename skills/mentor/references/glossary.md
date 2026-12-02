@@ -16,7 +16,7 @@ old plan.md files. Read them as the term on their row.
 | TASK / OLD / NEW / HARM | What both papers do / the parent's way or rule / our way / the wrong decision or inference OLD causes | X / Y / Z / W |
 | Day One Answer | One arguable sentence written by the author: first a bet, then rewritten from the results if needed (REREAD). The top of the tree | Paper sentence |
 | Answer | The Day One Answer rewritten as a verdict after the report is frozen | 本文一句話 |
-| Framing | What the reader believes now and after reading: one of ten, after Zuckerman (mentor-framing). Chosen at station 1, step 0, only when the author has an idea but no parent. Logged as a DECISION, not a plan.md field; its drafts feed the diff, the top and the rule | Genre |
+| Framing | What the reader believes now and after reading: one of ten, after Zuckerman (mentor-framing). Chosen in phase 1, step 0, only when the author has an idea but no parent. Logged as a DECISION, not a plan.md field; its drafts feed the diff, the top and the rule | Genre |
 | Paper type | Effect, description, method property (under C, does M have P), how-to | |
 | Paper shape | The form a type takes, which sets the evidence: comparison, new method, argument, review, reference table, tool/resource/procedure, case study, pooled data, instrument, secondary-data effect | |
 | Intuition card | A pattern from recovered papers: what to notice, what the real paper usually is, what to propose (`references/intuition.md`) | |
@@ -55,7 +55,7 @@ old plan.md files. Read them as the term on their row.
 
 | Term | Meaning |
 |------|---------|
-| Report | The folder of frozen results: VERSION, estimates, tables, one data file per figure, derived values, CHECKS |
+| Report | The folder of frozen results: VERSION, estimates, tables, derived values, CHECKS, figure data (`figdata/`) and figure scripts; each figure's image sits in `figures/`, a diagram with its editable .pptx, Mermaid or DiagrammeR source |
 | Freeze | The report version the paper reads from. A changed analysis is a new version |
 | Reproduction package | Data, one script that reproduces every number, figure scripts |
 | Template profile | Measured from the template paper: section order, heading style, paragraphs and words per section, figures and tables, abstract form, reference count |
@@ -73,16 +73,17 @@ old plan.md files. Read them as the term on their row.
 
 | Term | Meaning |
 |------|---------|
-| Station | A stretch of work with a timebox: 1 Framing, 2 Report, 3 Write, 4 Release |
-| Gate | A set of blocking tests at the end of a station |
+| Phase | A stretch of work with a timebox: 1 Explore (at most 21 days: the plan, the runs, the frozen report and pyramid), 2 Form (one day: the draft, the MVP), 3 Refine (about a week: author edits, release). Called station before 8.0.0 (station 1 and 2 are phase 1, station 3 is phase 2, station 4 is phase 3; Gate 3 and the pyramid moved from station 3 to the end of phase 1) |
+| Decision point | After the kill leaf's verdict, a DECISION with one of four exits: GO, NARROW (qualify the top), PIVOT (rewrite the top from the failed leaf's ghost row), STOP (no ghost row changes a reader's decision). Only STOP ends the topic |
+| Gate | A set of blocking tests at a fixed point in a phase |
 | Blocking test | Right or wrong from a file. Can stop the work |
 | Advisory question | A judgment. Asked once, reply logged, never blocks |
 | REOPEN | Changing a frozen object, after a failed blocking test or the author's explicit decision |
 | REREAD | Changing how a result is read after seeing it (a new criterion, condition or narrower claim), with the reason. Allowed; hiding it is not |
 | Next-fork list | Good questions that do not move this paper toward its next gate. Seeds of the next paper |
-| Timebox | The days a station may take. Only the author extends it |
+| Timebox | The days a phase may take. Phase 1 counts down from day 1 to 21. Only the author extends it |
 
-## Citer clusters (optional, station 1)
+## Citer clusters (optional, phase 1)
 
 To find which decision a paper could change, about twenty minutes:
 1. Pull the papers that cite the parent (Semantic Scholar, Google

@@ -4,13 +4,15 @@ Working title:
 Target journal:
 Status: active / paused / submitted / revising / accepted / closed
 Answer: [copied from TOP; after Gate 2, with its verdict]
-Station: 1   since [date]   timebox [days]
-Plan version: v1 on [date]
+Phase: 1 explore   since [date]   day [N] of 21
+Decision point: [GO / NARROW / PIVOT / STOP] on [date]
+Plan version: v1 on [date]   mentor [version]
 Frozen: tree - / report - / pyramid -
 
 | Gate      | State   | Date |
 |-----------|---------|------|
 | 1 Framing | not run |      |
+| Decision  | not run |      |
 | 2 Report  | not run |      |
 | 3 Pyramid | not run |      |
 | 4 Draft   | not run |      |
@@ -18,7 +20,7 @@ Frozen: tree - / report - / pyramid -
 
 Blocking tests: 0 pass / 0 fail / 0 not run   tests.md v0
 
-## Station 1
+## Phase 1: explore
 
 ### Candidate trees (prior x evidence)
 | Tree | Top (one line) | Kill leaf | P at T0 | Evidence that moved it | P now |
@@ -88,7 +90,7 @@ Fit: target journal published this type: [paper, year]
 Hidden reason (never enters the text):
 Boundary, not claimed:
 
-## Station 3
+## Leaving phase 1 (pyramid, frozen with the report)
 
 Answer (top with its verdict):
 Citable rule (final wording):

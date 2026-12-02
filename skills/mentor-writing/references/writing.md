@@ -1,6 +1,6 @@
 # Writing
 
-Used by mentor-writing: station 3 of a mentor paper and any request to
+Used by mentor-writing: phases 2 and 3 of a mentor paper and any request to
 draft, edit or translate academic prose in Chinese and English.
 
 ## Stance
@@ -71,7 +71,7 @@ Infer the mode from the input language and goal.
   keep writing under it.
 - **Cover letter** and **Response to reviewers**: see below.
 
-## Pyramid (station 3)
+## Pyramid (built at the end of phase 1)
 
 | Hypothesis tree | Paper |
 |-----------------|-------|

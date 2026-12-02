@@ -3,13 +3,13 @@ name: mentor-writing
 description: "The writing half of the mentor family. Drafts, polishes and translates academic prose (Chinese and English) for quantitative papers, in the author's own voice when a voice profile exists: plain words, short chains, inverted triangle, then the author's calibrated habits. Use for: 寫這一節, 幫我寫, 潤稿, 翻譯, 中翻英, 英翻中, cover letter, 回覆審稿意見, draft, polish, translate. Building or checking the voice profile (寫得像我, 文風, 這段像不像我) is mentor-voice. Not for planning, gates or status (mentor) or for finding problems in a finished manuscript (mentor-coldread)."
 license: CC-BY-4.0
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   source: "mentor writing rules (6.1.0 references/writing.md); the voice part moved to mentor-voice in 0.2.0"
 ---
 
 # Mentor writing
 
-Version 0.2.0. The aim is prose that sounds like the author, a little
+Version 0.2.1. The aim is prose that sounds like the author, a little
 warmer than a typical methods paper. Avoiding the marks of machine text
 is a final check, not the aim. Writing rules are in
 `references/writing.md`. The author's voice profile is built and
@@ -21,8 +21,11 @@ calibrated by mentor-voice; this skill reads it.
    private material: a folder or a private skill they name (for example
    `mentor-voice-private`). If there is none, say so once, write with
    `references/writing.md` alone, and offer to build one with mentor-voice.
-2. **Find the content.** At mentor's station 3, write from the pyramid,
-   the dots and the frozen report. Outside mentor, write only from what the
+2. **Find the content.** In mentor's phase 2 (form), write from the
+   frozen pyramid, the dots and the frozen report; nothing is decided
+   while writing. In phase 3 (refine), polish and rewrite the narrative,
+   and send any change to the tree (the top, a verdict, an object, a new
+   analysis) back to mentor. Outside mentor, write only from what the
    author gives. Never invent a number, a citation or a result. Put no
    blank or placeholder in the text: write around what is missing, and
    list it in the reply under 「可能要改的地方」 (where, what may need

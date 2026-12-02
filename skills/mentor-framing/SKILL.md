@@ -1,20 +1,20 @@
 ---
 name: mentor-framing
-description: "The framing part of the mentor family. Turns a research idea into a framing: what readers believe now and what they will believe after the paper. Uses ten framings after Zuckerman, adapted to quantitative methods and psychometrics, and first checks the idea against three pseudo-framings (literature has overlooked, open the black box, literature-based puzzle). Each candidate comes with a draft takeaway (the top of the hypothesis tree), a draft diff and a draft rule. Also names the framing of an existing paper. Use for: framing, 我有一個想法, 這算一篇論文嗎, 這個想法值得寫嗎, 貢獻是什麼, 怎麼定調, 讀者會帶走什麼, takeaway, is this a paper, what is the contribution, what is the framing of this paper. Building the plan from the chosen framing is mentor (station 1)."
+description: "The framing part of the mentor family. Turns a research idea into a framing: what readers believe now and what they will believe after the paper. Uses ten framings after Zuckerman, adapted to quantitative methods and psychometrics, and first checks the idea against three pseudo-framings (literature has overlooked, open the black box, literature-based puzzle). Each candidate comes with a draft takeaway (the top of the hypothesis tree), a draft diff and a draft rule. Also names the framing of an existing paper. Use for: framing, 我有一個想法, 這算一篇論文嗎, 這個想法值得寫嗎, 貢獻是什麼, 怎麼定調, 讀者會帶走什麼, takeaway, is this a paper, what is the contribution, what is the framing of this paper. Building the plan from the chosen framing is mentor (phase 1)."
 license: CC-BY-4.0
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   source: "station 1, step 0 of mentor 7.1.0; framings after Zuckerman, On genre (2015, revised 2017)"
 ---
 
 # Mentor framing
 
-Version 0.1.0. A framing says what the reader believes now and what they
+Version 0.1.1. A framing says what the reader believes now and what they
 will believe after reading. It decides whether a paper is worth reading.
 The ten framings, the three pseudo-framings and their methods versions
 are in `references/framings.md`.
 
-This skill runs before mentor's station 1, when the author has an idea
+This skill runs before mentor's phase 1 plan, when the author has an idea
 but no top yet, usually with no parent either. It needs no project files.
 
 ## Modes
@@ -37,15 +37,15 @@ but no top yet, usually with no parent either. It needs no project files.
   4. The author picks one, merges two (one leads, one mixes in), or
      rejects them all. If all are rejected, ask once which decision the
      result would change and try again; if none fits after that, hand over
-     to mentor's station 1 without a framing.
+     to mentor's phase 1 without a framing.
 - **Name a paper's framing.** For a parent, a template paper or the
   author's draft: which framing leads, which ones mix in, and the takeaway
   the introduction promises. Useful when reading the parent (mentor,
-  station 1, step 2) and before writing an introduction (mentor-writing).
+  phase 1, step 2) and before writing an introduction (mentor-writing).
 
 ## Hand-off to mentor
 
-End with one block that mentor's station 1 can use:
+End with one block that mentor's phase 1 can use:
 
 ```
 Framing: [lead number and name; any mixed in]
@@ -57,8 +57,8 @@ Draft rule: [...]
 
 mentor logs the choice as a DECISION line. The framing label is not a
 plan.md field: the drafts are options for the diff, the top and the
-rule, and the author confirms each at station 1. The paper type still
-sets the gates. If the parent found at station 1 points to another
+rule, and the author confirms each in phase 1. The paper type still
+sets the gates. If the parent found in phase 1 points to another
 framing, the parent wins: say that the framing changed.
 
 ## Rules

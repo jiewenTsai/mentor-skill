@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the downloadable packages into dist/.
 #   dist/mentor-skill.zip           Claude.ai: Settings > Capabilities > Skills > Upload
-#   dist/mentor-framing-skill.zip   framing an idea before station 1
+#   dist/mentor-framing-skill.zip   framing an idea before the phase 1 plan
 #   dist/mentor-testing-skill.zip   the five gates
 #   dist/mentor-coldread-skill.zip  the cold-read companion, uploaded the same way
 #   dist/mentor-writing-skill.zip   the writing companion (writing rules)
