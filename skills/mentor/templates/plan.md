@@ -30,6 +30,7 @@ Blocking tests: 0 pass / 0 fail / 0 not run   tests.md v0
 Parent: [Author, year, journal]
 Template paper: [same type, target journal]
 Core papers (five at most): [paper, role: dependency / issue]
+Neighbour trees (template + up to 4, same shape, target journal): [paper: top / kill leaf / object]
 Paper type: method property / description / effect / how-to
 
 Diff: [Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM.
@@ -52,22 +53,25 @@ Logic check:
 
 1 [sub-claim]                                  confidence:
   1a test:
-     kill if:
+     kill if:                                  source:
+     checks:
      object:                                   KILL LEAF
 2 [sub-claim]                                  confidence:
   2a test:
-     kill if:
+     kill if:                                  source:
+     checks:
      object:
 
 Quantities (name, definition, units):
 Negligible range per threshold: [in the reader's units]
+Precision: [replications or n] gives an interval or MC error of [x], against a range of [width]
 Order: [kill leaf first, then lowest confidence first]
 
-Design: factors and levels (real-data source) / methods incl. baseline / outcomes / replications or sample / failed runs
+Design: factors and levels (real-data source) / methods incl. baseline, each at its authors' recommended settings / outcomes / replications or sample / failed runs
 
 ### 4. Ghost deck
-| Leaf | Caption, numbers blank | Kill threshold | If it fails, the paper becomes |
-|------|------------------------|----------------|--------------------------------|
+| Leaf | Caption, numbers blank | Kill threshold | If it fails, the paper becomes | If inconclusive, the paper claims |
+|------|------------------------|----------------|--------------------------------|-----------------------------------|
 
 ### 5. The rule
 Rule: if [C], [reader] should [NEW] instead of [OLD].

@@ -13,7 +13,7 @@ reason (for example M1 in a paper that compares existing estimators).
 |------|------|----------|----------------------|
 | 1 Plan | Station 1 fields written | K1, S0, S1, S2, S5, S22, F1, T2, T3, T6 on the OLD and HARM rows | L3 |
 | 2 Report | Report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
-| 3 Pyramid | Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Cold read of the pyramid |
+| 3 Pyramid | Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Outsider read of the pyramid |
 | 4 Draft | Each part, then the whole | D1, D2, D3, D11, D14, D18, D22, C3, C5, T1–T6 on new text | D4, L1 |
 | 5 Release | 「可以投了嗎」 | The four submit items, every row of tests.md passing | — |
 
@@ -51,13 +51,16 @@ Gate | ID | Test | Object tested | Status | Evidence file
 - **S22 Hypothesis tree.** The top is the Day One Answer. Two to four
   sub-claims, each a statement with a confidence. Every qualifier and
   comparison in the top is varied by a named leaf. Every leaf has a test,
-  one object, a ghost row, and a threshold naming the quantity, units and
-  cases, and a negligible range is named. Every quantity a threshold uses
+  one object, a ghost row covering fail and inconclusive, checks fixed
+  before the run, and a threshold naming the quantity, units, cases and
+  its source, and a negligible range is named. Every quantity a threshold uses
   is defined in the Quantities line of plan.md. The design
   block is filled. Fail on: a branch written as a question, an undefined
   quantity, a threshold whose outcome is set by the author's choice of a
   condition level, or a threshold that cannot fire in some cell it covers
-  (for example, one defined only where OLD can be computed).
+  (for example, one defined only where OLD can be computed), or a
+  planned sample or replication count whose interval is wider than the
+  negligible range.
 - **F1 Fit.** The target journal has published this paper type recently,
   and the template paper is named. For a proceedings venue, the venue type
   and paper shape are named instead.
@@ -143,7 +146,7 @@ starts with details or caveats. Do not help reword a not-met purpose.
 Advisory:
 - **D4 Dots.** Each paragraph's first sentence is its dot; the dots under
   one heading, read alone, tell that section.
-- **L1 Cold read.** A reader from outside the specialty reads the abstract
+- **L1 Outsider read.** A reader from outside the specialty reads the abstract
   and introduction and writes the questions the discussion should answer.
   If they differ from the purposes, name the sentence that set the wrong
   expectation.

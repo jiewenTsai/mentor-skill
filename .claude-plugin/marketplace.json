@@ -2,6 +2,6 @@
   "name": "mentor-skill",
   "owner": { "name": "jwtsai" },
   "plugins": [
-    { "name": "mentor", "source": "./", "description": "Research-paper mentor skill (one skill, five gates)." }
+    { "name": "mentor", "source": "./", "description": "Research-paper mentor (build the paper, five gates) and mentor-coldread (cold-read proofreading)." }
   ]
 }

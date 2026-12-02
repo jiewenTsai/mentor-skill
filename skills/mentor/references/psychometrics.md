@@ -86,8 +86,13 @@ outcome.
   than one model. A plain baseline and the method users fall back to. Outcomes beyond bias: RMSE, coverage when intervals are
   claimed, rejection rates when a model decision is claimed, and the share
   of failed runs, reported and not dropped. Monte Carlo standard errors for
-  the key outcomes. A framework that records seeds and errors per
-  replication (in R, SimDesign).
+  the key outcomes, with replications chosen so the MCSE is about a
+  quarter of the negligible range. Every method at its authors'
+  recommended settings and the same tuning effort, and cells that do not
+  favour NEW (neutral comparison). Plan the study under ADEMP (aims,
+  data-generating mechanisms, estimands, methods, performance measures).
+  A framework that records seeds and errors per replication (in R,
+  SimDesign).
 - **Identification (M1).** Constraints stated. Checked by rank, profile
   likelihood, or recovery from two sets of starting values.
 - **Estimation (M2).** Optimisation: gradient near zero, positive definite

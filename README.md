@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 6.0.3.
+The same files work in **Claude, ChatGPT and Gemini**. Version 6.1.0.
 
 ## What it does
 
@@ -22,6 +22,8 @@ parent paper + diff  →  hypothesis tree (kill thresholds before data)  →  fr
 
 Things to say: "I have a paper idea", "I want to fork this paper", "status", "run the gates", "straw-man check", "can I submit?", "draft this section", "edit this".
 
+**mentor-coldread** (0.1.0, new) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor's Gate 5.
+
 ## Install
 
 Download two files from [Releases](../../releases):
@@ -29,6 +31,7 @@ Download two files from [Releases](../../releases):
 | File | For |
 |------|-----|
 | `mentor-skill.zip` | Claude.ai, Claude Desktop |
+| `mentor-coldread-skill.zip` | Claude.ai, Claude Desktop (optional companion, uploaded the same way) |
 | `mentor-knowledge.zip` | ChatGPT (GPT or Project), Gemini (Gem), Claude Project |
 
 ### Claude (claude.ai or Desktop)
@@ -40,7 +43,7 @@ Settings → Capabilities → Skills → **Upload skill**, and choose `mentor-sk
 /plugin marketplace add jiewenTsai/mentor-skill
 /plugin install mentor@mentor-skill
 ```
-Or copy it: `cp -r skills/mentor ~/.claude/skills/`
+Or copy it: `cp -r skills/mentor skills/mentor-coldread ~/.claude/skills/`
 
 ### ChatGPT
 Create a GPT (Explore GPTs → Create → Configure) or a Project:
@@ -63,7 +66,7 @@ Gems → New Gem:
 
 ## Getting started
 
-1. Make a project folder and copy `plan.md`, `log.md` and `tests.md` from `skills/mentor/templates/`.
+1. Make a project folder and copy `plan.md`, `log.md`, `tests-template.md` (as `tests.md`) and `reviewer-notes.md` from `skills/mentor/templates/`.
    Web chat has no file access: at the end of each reply the mentor gives you the plan.md sections and log lines to update; paste them into your files. In a new chat, paste plan.md and log.md first.
 2. Have the parent paper's PDF at hand and say "I have a paper idea" or "I want to fork this paper".
 3. When station 1 is filled in, say "run the gates". Best done in a **new chat** with only your files pasted, so building and testing stay separate.
@@ -80,11 +83,16 @@ skills/mentor/
   references/glossary.md       terms
   references/psychometrics.md  field pack for measurement
   templates/                   plan.md, log.md, tests.md, reviewer-notes.md
+skills/mentor-coldread/
+  SKILL.md                     cold-read procedure and report format
+  references/checklist.md      nine passes: what to check, what to watch, what to look up
+  references/qualifiers.md     ten qualifier types from 116 published papers
+  references/evidence.md       where each rule came from and its first blind run
 prompts/instructions.md        short instructions for ChatGPT and Gemini (< 8000 characters)
-scripts/build.sh               builds the two zips in dist/
+scripts/build.sh               builds the three zips in dist/
 ```
 
-Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with both zips.
+Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all three zips.
 
 ## Keep personal data out
 
@@ -106,4 +114,6 @@ Protocols, scores and usage logs for the recovery experiments live in a separate
 
 v5.0 was simplified from mentor-verse 4.5 after one novice trial and one expert review. Later versions come from recovery experiments on published papers. Full history in `CHANGELOG.md`.
 
-**6.0.3 is the current stable version.** It was checked on 32 published papers it had never seen (batches 7 to 10). With the same author answers it gives the same plan (run-to-run spread below grader noise). About 80 to 90% of its plans' claims hold against the papers' actual results, and it places the main risk on a real trouble spot in most papers. Its weakest point is choosing the single test that would sink a methods paper: it finds a defensible one in most cases but the paper's own one in about half.
+**6.1.0 is the current version.** It changes station 1 only (plan and tree). On the same ten new papers, with the same author answers, a blind judge preferred its plan over 6.0.3's in 8 of 10 papers; tree recovery rose from 66 to 80 and the paper's own kill leaf was found in 12 of 20 points against 5. The gain comes from one question that keeps the kill leaf on NEW when the author's complaint is a user habit. Stations 2 to 4 are unchanged from 6.0.3, except the writing principles (plain words in both languages, short chains, inverted triangle, ABT, zero-based reading), which replace the old spoken-to-academic table.
+
+**6.0.3, the previous stable version,** It was checked on 32 published papers it had never seen (batches 7 to 10). With the same author answers it gives the same plan (run-to-run spread below grader noise). About 80 to 90% of its plans' claims hold against the papers' actual results, and it places the main risk on a real trouble spot in most papers. Its weakest point is choosing the single test that would sink a methods paper: it finds a defensible one in most cases but the paper's own one in about half.

@@ -15,19 +15,51 @@ attacker.
 - Answer a question only when a real reader asked it (a review, a cold
   read, a known published objection).
 
+## Principles (寫作準則)
+
+These four govern every mode. Every rule and table below serves them, and
+when one seems to conflict, the principle wins.
+
+1. **淺語 Plain words, in both languages.** Everyday words a reader in
+   the field would say out loud: 中文淺語, and plain English (B1–B2
+   vocabulary, see Sentences). This governs the words you write. In
+   editing, the author's own words stay as written, plain or formal. A
+   translation keeps the plain register of its source: a plain Chinese
+   draft becomes plain English, never a formal one.
+2. **短鏈 Short chains.** A claim sits next to the object it is about,
+   named, not 「這」「上述」「前者」. A meaning sits next to its evidence:
+   the reading and its number, condition or citation in the same sentence
+   or the next. Nothing long between subject and verb.
+   **零基 Zero-based.** The reader has only the text read so far, never
+   plan.md, log.md, the tree, the report or the conversation. Every term,
+   symbol, abbreviation, code name and object (a Greek symbol, a data
+   release code, a project's name for a reference scale) is introduced in
+   the text before or at its first use, in the abstract and again in the
+   body. Write each sentence as if those files did not exist.
+3. **倒三角 Inverted triangle.** Point first, then evidence, then detail
+   and limits, at every level: section, paragraph, sentence. A reader who
+   stops after the first sentence has the point.
+4. **ABT.** Introduction and Discussion run AND, BUT, THEREFORE. Method
+   and Results run AND, AND, AND (see Generating a paragraph).
+
 ## Modes
 
 Infer the mode from the input language and goal.
 
 - **EN→EN edit.** Minimum change. Keep the author's voice, sentence length
   and parenthetical supplements. Add no content and no hedging.
-- **ZH→EN translate.** Restructure for natural English, never word for
-  word. Keep terms, proper nouns and math unchanged.
-- **EN→ZH translate.** 書面學術語體. Use the terms table below. Split
+- **ZH→EN translate.** Restructure for natural, plain English, never word
+  for word. Plain Chinese stays plain: 「和」 is "and", not "in conjunction
+  with"; 「讀成」 is "read as", not "interpreted as constituting". Keep
+  terms, proper nouns and math unchanged.
+- **EN→ZH translate.** 中文淺語 (see Principles). Use the terms table below. Split
   sentences over about 50 characters when clauses stack. 「本研究」 for
   empirical studies, 「本文」 for methodological papers.
-- **ZH→ZH rewrite.** Replace spoken phrasing with academic phrasing. Keep
-  the meaning, add no interpretation.
+- **ZH→ZH rewrite.** Minimum change, like EN→EN edit. Keep the author's
+  words, plain or formal: no word swaps in either direction. Fix only what
+  breaks a Principle: a long chain, a buried point, an unclear or overlong
+  sentence, an error. Words you add follow 中文淺語. Keep the meaning, add
+  no interpretation, delete no clause.
 - **Draft.** From plan.md dots, a report, a YES/AND/BUT/THEREFORE scaffold
   or bullets. If plan.md exists, read its template profile and pyramid
   first and stay within 20 percent of each section's budget. Each paragraph
@@ -46,7 +78,7 @@ Infer the mode from the input language and goal.
 | Empirical sub-claim | A Results heading, one sub-heading per leaf when it has several |
 | Logical sub-claim | A theory or model heading |
 | The rule and supporting purposes | Discussion headings |
-| Failed or partial thresholds | Limitations |
+| Failed or inconclusive leaves | Limitations |
 
 - Theory is derived backwards from the leaves. What no leaf needs goes to
   a handout or appendix.
@@ -109,8 +141,10 @@ Structures:
   write one under 15.
 - B1–B2 vocabulary: use, explain, determine, so far, mostly, form, instead
   of utilise, elucidate, ascertain, hitherto, predominantly, constitute.
-- No sentence-initial But, So, Also, Besides. Use However, Therefore, In
-  addition. At most one signpost adverb (Notably, Indeed) per paragraph.
+- No sentence-initial But, So, Also, Besides. Most sentences need no
+  connective. Add However or Therefore only where the two sentences really
+  contrast or follow, the same rule as 「然而，」「因此，」. At most one
+  signpost adverb (Notably, Indeed) per paragraph.
 - No hedges in Results (may indicate, seems to show).
 - No "It can be seen that", "It is worth noting that", "There exists a
   need to". Write "Results show that".
@@ -152,14 +186,20 @@ Structures:
 | goodness of fit | 適配度 |
 | Bayesian | 貝氏 |
 
-| 口語 | 學術 |
+淺語方向：這張表只管自己寫進去的字（起草、翻譯、改寫時新加的字），不管
+作者原稿已經寫的字。改稿時作者原本的用詞一律不動；只有自己新加的字要用右欄，
+不用左欄。「與」和「和」、「作為」和「當作」都算淺語，兩個都可以用。
+
+| 不用 | 用 |
 |------|------|
-| 很多研究發現 | 多項研究指出 |
-| 我們覺得 | 本研究認為 / 本文主張 |
-| 結果不太好 | 結果未達預期 |
-| 後來我們發現 | 進一步分析顯示 |
-| 所以（句首） | 因此， |
-| 但是（句首） | 然而， |
+| 視為 | 當作、作為、是 |
+| 以……比對 | 拿……比 |
+| 解讀為 | 讀成 |
+| 予以、加以、進行 X | 直接用動詞 X |
+| 句首「因此，」「然而，」 | 前後句本來就是因果或轉折時才用，平常不加 |
+
+保留不改：作者原本的用詞，不論淺白或正式（「和」「與」「讀成」「找得到」
+「孩子」），除非同一物件全文要統一一個名稱。
 
 ## Cover letter
 

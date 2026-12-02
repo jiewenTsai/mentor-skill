@@ -37,10 +37,13 @@ old plan.md files. Read them as the term on their row.
 | Confidence | The author's guess that a sub-claim holds: low, medium, high | |
 | Kill threshold | Fixed before the run: the quantity, in the reader's units, over which cases, that fails the leaf | Kill criterion |
 | Negligible range | An interval in the reader's units no user would act on. A result inside it is evidence of no difference | |
+| Threshold source | Why a threshold sits where it does: the smallest change a reader would act on, a precision target, or a named convention | |
+| Inconclusive | The third outcome of a leaf: the interval crosses the threshold. Not a pass. Its ghost row says what the paper claims then | |
+| Checks | What must hold before a leaf is read (parent replicated, runs converged, truth recovered in an easy cell). Fixed with the threshold. A failed check voids the run; it is not a kill | |
 | Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a reading or a pilot. For a comparison, by default every method in the hardest cell | |
 | Kill condition | The kill leaf, its threshold, and what the paper becomes if it fails | 認賠條件 |
 | Design block | Factors and levels with real-data source, methods incl. a baseline, outcomes, replications, failed runs | |
-| Ghost deck | One row per leaf: caption with numbers blank, threshold, what the paper becomes if it fails | |
+| Ghost deck | One row per leaf: caption with numbers blank, threshold, what the paper becomes if it fails or is inconclusive | |
 | Ghost row | One row of the ghost deck | |
 | Verification object | The one figure, table or equation that shows a leaf's verdict | |
 | Use object | A figure, table or code that helps the reader apply the rule (decision table, function) | Switching aid |

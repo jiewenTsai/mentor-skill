@@ -1,15 +1,15 @@
 ---
 name: mentor
-description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design."
+description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree with kill thresholds fixed before any analysis, a frozen report, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, reports status with one next action, and drafts or translates academic text (Chinese and English). Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, 幫我寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見, or a technical question on IRT, SEM, Bayesian or simulation design. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "6.0.3"
+  version: "6.1.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 6.0.3. One skill, four stations, five gates. Every term is defined
+Version 6.1.0. One skill, four stations, five gates. Every term is defined
 once in `references/glossary.md`. Every test is defined once in
 `references/tests.md`. Writing rules are in `references/writing.md`. The
 field pack for quantitative methods is `references/psychometrics.md`.
@@ -133,6 +133,15 @@ Work in this order. Do not skip ahead.
   type and the paper shape (length, sections), mark it unchecked, and
   check it before station 3. Name
   up to five other core papers, each a dependency or an issue.
+- **Neighbour trees.** Read the template paper and up to four other
+  recent papers of the same shape in the target journal as trees: top,
+  sub-claims, kill leaf, the object that showed it, in five lines each.
+  They are evidence on venue, shape, design arms (comparators, outcomes)
+  and the hardest cell. They never move the kill leaf, which still
+  follows the author's complaint (card 20); they are not counted as
+  votes; and they add no sub-claim or study arm (a simulation, a real
+  dataset) the author did not name. A neighbour that already does NEW
+  under C goes to the novelty reading (intuition card 13).
 
 **2. Read the parent, before building anything.** Write in plan.md:
 - the parent's design table and one result table the author can redo, and
@@ -155,7 +164,8 @@ Logic check: all sub-claims true => top true; one false => top falls
 
 1 [sub-claim, a statement]                    confidence: low
   1a test: [what is run]
-     kill if: [quantity, reader's units, over which cases]
+     kill if: [quantity, reader's units, over which cases]   source: [why]
+     checks: [what must hold before the leaf is read]
      object: [one figure, table or equation]   KILL LEAF
 2 [sub-claim]                                 confidence: medium
   2a test: ...   kill if: ...   object: ...
@@ -163,8 +173,9 @@ Logic check: all sub-claims true => top true; one false => top falls
 Design (fit to the shape): factors and levels with their real-data
 source (the parent's design first), methods compared incl. a plain
 baseline and the method users fall back to today if it estimates the same
-quantity (otherwise it is HARM context), outcomes, replications
-or sample, failed runs (counted, not dropped)
+quantity (otherwise it is HARM context), each at its authors' recommended
+settings with the same tuning effort as NEW, outcomes, replications or
+sample sized to the thresholds, failed runs (counted, not dropped)
 ```
 
 - The top is an argument: a reader could reply "I disagree". The author
@@ -178,8 +189,20 @@ or sample, failed runs (counted, not dropped)
 - A kill threshold names what is measured, in the reader's units, and over
   which cases (every cell, or a named subset). When the top claims absence
   or agreement, name a negligible range in the reader's practical unit,
-  fixed before the data, no narrower than the interval the sample can
-  reach. An interval inside it is evidence of no difference.
+  fixed before the data. An interval inside it is evidence of no
+  difference. Each threshold names its source: the smallest change a
+  reader would act on (preferred), a precision target, or a convention
+  named as such. Size the replications or sample so the interval (or
+  Monte Carlo error) is narrow against that range, about a quarter of
+  its width, never wider than it.
+- Every leaf has three outcomes, fixed before its run: pass, fail, and
+  inconclusive (the interval crosses the threshold). An inconclusive leaf
+  is not a pass; its ghost row says what the paper claims then.
+- Each leaf names its checks, fixed with the threshold: what must hold
+  before the result is read (the parent replicated within tolerance, runs
+  converged, NEW recovers the truth in an easy cell). A failed check makes
+  the run void, to be fixed and rerun with a log line; it is never read as
+  a pass or a kill, and no check is added after the run.
 - The kill leaf is the cheapest test of the claim most likely to end the
   paper as planned. It runs first; others follow, lowest confidence first.
   By shape: comparison, NEW against the expert OLD in the practical cell
@@ -210,27 +233,36 @@ or sample, failed runs (counted, not dropped)
   sub-claim (intuition card 20). The job is the author's complaint: a
   comparison the author only mentions in passing is a sub-claim, not the
   kill leaf. A complaint about a user habit (skipping a check,
-  assuming something is zero) is the HARM; if nobody has shown what the
-  habit costs, the kill leaf is OLD's harm against the truth and NEW is a
-  sub-claim; if the cost is known, the kill leaf is NEW against its
-  reference (card 20). When candidate trees are close, prefer
+  assuming something is zero) is the HARM. The kill leaf is OLD's harm
+  against the truth only when the author would drop the paper if the
+  habit turned out harmless and that harm could come out small;
+  otherwise it is NEW against its reference and the habit's cost is a
+  sub-claim (card 20). When candidate trees are close, prefer
   the test whose outcome changes which tree is on top.
 - Keep the tree as modest as the author's idea. Sub-claim 1 holds by
   construction; numbers live in leaves, not the top; keep the author's
   hedges; add no arm the author did not name; the risk sits in the kill
   leaf only (intuition card 19). A hedged answer ("mostly", "not sure")
-  gets a direction-only leaf or none, never a size threshold (card 21).
+  gets a direction-only leaf or none, never a size threshold; a hedge
+  sets the leaf's form, never its rank or presence, and an analysis the
+  author names with "maybe" stays in the tree (card 21).
 - A threshold must be able to fire in every cell it covers. A threshold
   that is only defined when OLD works cannot detect OLD failing.
 - When the author cannot write the top, sketch the open questions as an
   issue tree in the chat, find the statement worth betting on, then build
-  this tree. The issue tree does not enter plan.md.
+  this tree. Seed it with three questions: what is done (TASK), who would
+  act on the answer (reader), what goes wrong now (HARM); then two
+  branches per candidate top: what observation would make it wrong, and
+  what else would explain the same result. Two moves find new tops: flip
+  an assumption OLD takes for granted, and move to the scale where OLD
+  stops (smaller n, more items, another level, longer time). The issue
+  tree does not enter plan.md.
 
 Usual sub-claims by paper type: `references/psychometrics.md`.
 
 **4. Ghost deck.** One row per leaf: the caption with numbers blank, the
 threshold, and what the paper becomes if the leaf fails (a technical note,
-a narrower claim, or nothing).
+a narrower claim, or nothing) or is inconclusive.
 
 **5. The rule.** One sentence: who does what differently, written as a rule
 ("if C, use NEW"). This is the selling point and, after station 2, the
@@ -251,12 +283,13 @@ Procedure: `references/glossary.md` under "Citer clusters".
 For each leaf, kill leaf first:
 1. Name the report file and its columns.
 2. Write the analysis program. One program may feed several leaves.
-3. Run it.
-4. Put the result beside the threshold: passed or failed. Log a NOTE.
-   "Passed under conditions" is allowed only for conditions the threshold
-   named before the run.
-5. If it failed, do what its ghost row says. Narrowing the claim after the
-   run is a failed leaf and a smaller paper, not a pass.
+3. Run it. Read the leaf's checks first; if one fails, the run is void.
+4. Put the result beside the threshold: passed, failed or inconclusive.
+   Log a NOTE. "Passed under conditions" is allowed only for conditions
+   the threshold named before the run.
+5. If it failed or is inconclusive, do what its ghost row says. Narrowing
+   the claim after the run is a failed leaf and a smaller paper, not a
+   pass.
 
 - The report opens with the design table and the replication of the parent.
   Every other analysis maps to a leaf or to the rule.
@@ -276,7 +309,7 @@ Read `references/writing.md` first. In short:
 - **Tree to pyramid.** Top with its verdict becomes the Answer. Each
   empirical sub-claim becomes a Results heading. The design block becomes
   Method. HARM becomes the complication of the introduction. Failed or
-  partial thresholds become Limitations.
+  inconclusive leaves become Limitations.
 - Every heading and every figure or table has a label (what is printed) and
   a verdict (the answer sentence, printed first in its section or where the
   object is first cited).
@@ -317,6 +350,8 @@ action. Change nothing.
 ## Draft mode (existing manuscript)
 
 Triggered by 「這篇稿子幫我跑一次」 or a pasted manuscript with no plan.
+A reviewer-style read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is
+mentor-coldread, not this mode.
 Fill the station 1 fields from the text, each marked "inferred". Ask the
 author to choose the parent. Draft the tree and hang every existing figure
 and table on a leaf. Leaves with no object are the missing verification.

@@ -1,5 +1,52 @@
 # Changelog
 
+## 6.1.0 (2026-12-03)
+Station 1 (plan and tree) from the mentor-exp test bed, batches 11-14,
+then a paired run against 6.0.3 on batch 14's ten papers (same setter
+keys, author answers and citers; one run per arm). A blind judge preferred
+6.1.0's plan in 8 of 10 (rule fixed before the run: 7); TR 80.3 against
+66.3, higher in 7, lower in 0; kill leaf strict 12/20 against 5/20,
+lenient 18/20 against 13/20; HOLD and RISK within noise. The gain comes
+after the author's answers: 6.0.3 moved the kill leaf to OLD's harm in 5
+of 10 papers (1 strict point), 6.1.0 in 1.
+- Card 20: the branch is decided by "If the habit turned out to cost
+  almost nothing, would you still write this paper?" No: OLD's harm is
+  the kill leaf. Yes: NEW against its reference, the habit's cost a
+  sub-claim. A shortcoming that holds by construction is HARM context.
+  The 6.0.3 question is retired.
+- Card 21: a hedge sets a leaf's form, never its rank or presence.
+- Neighbour trees: the template and up to four same-shape papers in the
+  target journal, read as trees; evidence on venue, shape, design arms
+  and the hardest cell only; never the kill leaf, not votes, no new arm.
+- Leaf fields: threshold source, checks, three outcomes (pass, fail,
+  inconclusive) with a ghost-deck column; precision sized to the
+  negligible range; rivals at their authors' settings. Gate 1, station 2
+  steps 3-5 and the pyramid map follow these fields.
+- Issue-tree seeds for an author who cannot write the top.
+- Short instructions: the above in brief; trimmed to stay under 8,000
+  characters (the log line format now points to SKILL.md).
+- Writing principles (writing.md): plain words (淺語) in Chinese and
+  English, short chains with zero-based reading, inverted triangle, ABT.
+  ZH→ZH rewrite is minimum change and keeps the author's words; translation
+  keeps the source's plain register; However/Therefore and 因此/然而 only
+  where sentences really follow or contrast. The 口語→學術 table is
+  replaced by a 淺語 table for words the writer adds. Source: the author's
+  corrections on one manuscript; both mentor versions had raised the
+  register (和→與, added 因此/然而). Not a recovery-experiment result.
+- L1 renamed "Outsider read" (also at Gate 3), so "cold read" means only
+  mentor-coldread. Draft mode and the description route 冷讀, 校稿 and
+  投稿前檢查 to mentor-coldread.
+- New companion skill **mentor-coldread 0.1.0** (skills/mentor-coldread):
+  a manuscript-only, reviewer-style read in nine passes with one findings
+  table. First blind run on one unpublished manuscript: of 14 real
+  problems found earlier by two gate reviews, 10 found, 2 in part, 2
+  missed (both now in the checklist). Built as its own zip.
+Not merged (untested; stations 2-4 other than the writing principles,
+and the novelty-reading procedure, stay in mentor-exp). Waiting list: q087 (a hedged "maybe" became the kill
+leaf), q093 (a comparison the author only complained about was added),
+q089 (kill leaf on a secondary trait); and, at two cases, a new estimator
+or SE judged by coverage instead of against the Monte Carlo truth.
+
 ## 6.0.3 (2026-12-03), stable
 From batch 9 and a re-score of the methods kill leaf with a second,
 independent setter (batches 8-9). Two setters agreed on the kill leaf in

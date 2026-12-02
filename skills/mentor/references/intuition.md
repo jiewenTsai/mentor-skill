@@ -15,7 +15,9 @@ author choose. Each card says when it does not apply.
 
 1. **T0, prior.** Write two or three candidate trees (top, sub-claims,
    kill leaf) with probabilities. Shape from venue and means (card 2);
-   result direction from cards 3, 7, 8, 11.
+   result direction from cards 3, 7, 8, 11. Neighbour trees, when read,
+   are evidence on venue, shape, design arms and the hardest cell; none
+   on the kill leaf or on the direction of the result.
 2. **Update with stated likelihoods.**
    - Strong evidence: the author's answers on shape, venue, data and
      comparators; a directional hunch or a specific complaint.
@@ -239,8 +241,8 @@ the rest.
 
 **Bet:** it is a neighbour or a dependency, or the target itself.
 
-**Propose:** a novelty reading as a pre-gate before Gate 1. Keep building
-the plan the author described; the kill leaf still follows the shape.
+**Propose:** a novelty reading as a pre-gate before Gate 1. Keep building the plan the author described; the kill
+leaf still follows the shape.
 
 ## 14. A tutorial's kill leaf is its contrast on the running example [3 papers]
 
@@ -359,13 +361,27 @@ first:
   harm against the truth or the correct model, in the conditions users
   actually meet (the paper ends if the habit turns out harmless). NEW,
   any remedy, and a verdict change on the worked example are sub-claims.
+  This holds only when the harm is a number that could come out small
+  (a bias, an error rate, a share of wrong decisions). When OLD's
+  shortcoming holds by construction (it gives no interval, no curve, no
+  per-person answer, cannot be run on the case), showing it cannot fail:
+  it is HARM context, and the kill leaf stays NEW against its reference.
+  A hedged "probably part of the paper" does not switch the branch.
+  The test that decides the branch is the author's answer to: "If the
+  habit turned out to cost almost nothing, would you still write this
+  paper?" No (the cost is the headline): the kill leaf is OLD's harm.
+  Yes (NEW is the point, the cost is the motive): the kill leaf is NEW
+  against its reference, and the habit's cost is a sub-claim, even when
+  nobody has shown it yet.
 - The cost is already known (the parent or the field shows it; the author
   takes it for granted and wants a better tool): the kill leaf is NEW
   against its reference, the incumbent where both estimate the same
   quantity, else the truth or the full model. The contrast with the habit
   is a sub-claim.
-If unsure, ask: "Has anyone shown how much this habit costs, or is that
-part of what you want to show?"
+If unsure, ask: "If the habit turned out to cost almost nothing, would
+you still write this paper?" Do not ask whether anyone has shown the
+cost: authors almost always answer "part of what I want", which does not
+separate the branches.
 Card 20 is for papers whose NEW is a method, measure or model. In a
 substantive paper (who drops out, what predicts an outcome, how two
 groups differ) there is no reference to beat: the kill leaf is the focal
@@ -390,6 +406,11 @@ firm claim was contradicted by the results.
 it goes to the next-fork list or becomes a descriptive question. Never
 add an effect the author did not name (a leftover direct path, an extra
 predictor) as a sub-claim.
+A hedge sets a leaf's threshold form, never its rank or its presence. An
+analysis, arm, demo or comparison the author names with "maybe" or
+"probably" stays in the tree as a direction-only or descriptive leaf,
+not on the next-fork list, and a hedged comparison the author's
+complaint is about can still be the kill leaf (in direction-only form).
 
 ## Waiting for a second case
 
