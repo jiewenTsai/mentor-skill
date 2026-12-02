@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.1.2 (2026-12-03)
+- New log type WITHDRAW: a wrong log line is taken back by appending a
+  line (`withdraws YYYY-MM-DD "first words" ...`, same part), never by
+  editing log.md. Quoting the first words names the exact lines, so lines
+  of the same day that still hold are kept. A leaf's state in `status.yaml` comes from its latest
+  line that is not withdrawn. Found when a resumed session voided a run
+  and a dashboard kept showing the void numbers.
+
 ## 8.1.1 (2026-12-03)
 Wording fixes found by building three test projects with 8.1.0, each of
 which wrote `status.yaml` unprompted:

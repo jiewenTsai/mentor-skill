@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.1.1"
+  version: "8.1.2"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.1.1. One skill, three phases, five gates. Every term is defined
+Version 8.1.2. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -516,14 +516,23 @@ The project folder holds `plan.md`, `log.md`, `tests.md`,
 - Read plan.md and log.md at the start of every session.
 - log.md: one line per entry, append only:
   `YYYY-MM-DD | TYPE | part | what | why or evidence | who`.
-  TYPE is DECISION, CHANGE, FREEZE, REOPEN, REREAD, TEST, NOTE or STATUS.
+  TYPE is DECISION, CHANGE, FREEZE, REOPEN, REREAD, TEST, NOTE, STATUS
+  or WITHDRAW.
+- A wrong line is never edited or deleted. Append a WITHDRAW line with
+  the same part; start "what" with `withdraws YYYY-MM-DD`, the date of the
+  lines it takes back, then the first words of each line in quotes
+  (`withdraws 2026-12-03 "checks:" "read:"`). It takes back the earlier
+  lines with that part and date whose "what" starts with a quoted text;
+  with no quotes, all of them except DECISION and STATUS lines. Example:
+  `2026-12-03 | WITHDRAW | leaf 2d | withdraws 2026-12-03 "checks:"
+  "read:": the run used an old sim_lib.R | numbers not valid | mentor`.
 - Log without asking when a field is filled or changed, a choice is made,
   something is frozen, or a test runs. List new log lines at the end of the
   reply.
 - `status.yaml` (from `templates/status.yaml`) summarises plan.md, log.md
   and tests.md for tools that read the project. Rewrite it whole whenever
   one of them changes: the phase and its day, the decision, the gates,
-  each leaf's state (from its latest log line: started is running, then
+  each leaf's state (from its latest log line that is not withdrawn: started is running, then
   its verdict; a leaf that passed in part, with the qualifier in the top,
   is passed), and the next action as Status mode would give it.
   It adds nothing new; plan.md wins when the two disagree. Skip it
