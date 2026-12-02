@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.1.0 (2026-12-03)
+- New project file `status.yaml` (template in `skills/mentor/templates/`):
+  a summary of plan.md, log.md and tests.md for tools that read the
+  project, such as a dashboard. It holds the phase and its day, the
+  decision, the gates, the blocking-test counts, each leaf's state
+  (todo, running, passed, failed, inconclusive, described, dropped) and
+  the next action. mentor rewrites it whole whenever one of those files
+  changes; mentor-testing (0.2.1) updates its gates and next action.
+  It adds no new information, and plan.md wins when the two disagree.
+  Skipped without file access, so the chat-app pack is unchanged.
+- How the tree is built is unchanged.
+
 ## 8.0.0 (2026-12-03)
 - Four stations become three phases around the hypothesis tree. From
   agile, two ideas are borrowed, with no ceremonies: explore is the

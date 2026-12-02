@@ -3,7 +3,7 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.0.0"
+  version: "8.1.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
@@ -505,8 +505,8 @@ file exists.
 ## Files
 
 The project folder holds `plan.md`, `log.md`, `tests.md`,
-`reviewer-notes.md`, `report/` and `paper/` (the draft, with
-`coldread-report.md` and `gates-report.md` from phase 2). Copy the four .md files from
+`reviewer-notes.md`, `status.yaml`, `report/` and `paper/` (the draft, with
+`coldread-report.md` and `gates-report.md` from phase 2). Copy the four .md files and `status.yaml` from
 `templates/` (`tests-template.md` becomes `tests.md`). Create `report/` and
 `paper/` empty.
 
@@ -517,6 +517,12 @@ The project folder holds `plan.md`, `log.md`, `tests.md`,
 - Log without asking when a field is filled or changed, a choice is made,
   something is frozen, or a test runs. List new log lines at the end of the
   reply.
+- `status.yaml` (from `templates/status.yaml`) summarises plan.md, log.md
+  and tests.md for tools that read the project. Rewrite it whole whenever
+  one of them changes: the phase and its day, the decision, the gates,
+  each leaf's state, and the next action as Status mode would give it.
+  It adds nothing new; plan.md wins when the two disagree. Skip it
+  without file access.
 - **No file access** (web chat): work from what the author pastes. At the
   end of each reply that changed the plan, give the changed plan.md
   section and the new log lines in one copyable block.

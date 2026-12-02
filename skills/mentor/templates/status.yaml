@@ -1,0 +1,23 @@
+# status.yaml: a summary of plan.md, log.md and tests.md for tools that
+# read the project. Rewritten whole whenever one of those files changes.
+# plan.md wins when the two disagree.
+mentor: 8.1.0
+updated: YYYY-MM-DD
+title: short name
+phase: 1                 # 1 explore, 2 form, 3 refine
+phase_since: YYYY-MM-DD
+day: 1                   # phase 1 day count, of 21
+decision: null           # GO, NARROW, PIVOT, STOP, or null before the decision point
+top: "one line"
+frozen: {tree: null, report: null, pyramid: null}   # dates or null
+gates: {"1": not run, decision: not run, "2": not run, "3": not run, "4": not run, "5": not run}
+blocking_tests: {pass: 0, fail: 0, not_run: 0}
+leaves:
+  # id: one per leaf in the tree, in tree order
+  1a:
+    claim: "1"           # the sub-claim it belongs to
+    kill: false          # true for the kill leaf
+    state: todo          # todo, running, passed, failed, inconclusive, described, dropped
+    object: "Figure 1"   # or null
+    report: null         # report file holding the result, or null
+next: "the one next action from Status mode"
