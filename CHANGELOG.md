@@ -1,5 +1,62 @@
 # Changelog
 
+## 7.1.0 (2026-12-03)
+- Station 1 is renamed framing (Gate 1 likewise). How steps 1 to 6 pick
+  the tree is unchanged.
+- New optional step 0, used only when the author brings an idea with no
+  parent and no top. The mentor checks the idea against three
+  pseudo-framings (literature has overlooked, open the black box,
+  literature-based puzzle), each a diff with no HARM, then proposes two or
+  three of ten framings after Zuckerman's "On genre" (2017). Each framing
+  gives the reader's belief before and after (a draft of the top), a
+  draft diff and a draft rule. The framing is logged as a DECISION, not a
+  plan.md field; the paper type still sets the gates.
+- mentor-framing 0.1.0, new: step 0 as its own skill. Modes: frame an
+  idea, and name the framing of an existing paper. It holds
+  references/framings.md (ten framings, three pseudo-framings, methods
+  versions) and ends with a hand-off block for station 1.
+- mentor-testing 0.1.0, new: Test mode and references/tests.md move out
+  of mentor, so building and testing sit in separate skills. The gates
+  and tests are unchanged. mentor hands each station to it.
+- The chat-app knowledge pack is unchanged in content: tests.md comes from
+  mentor-testing and the framings follow psychometrics.md. The glossary
+  defines framing. The chat instructions add step 0 and drop lines
+  repeated in the knowledge files.
+- Nine contradictions between files, found in a dry run, are settled in
+  wording only:
+  - candidate trees stay in the chat until there is a parent; the plan
+    template's "0. Candidate trees" loses its number (step 0 is framing);
+  - redoing one parent table is a check reported first, never a leaf or a
+    purpose (intuition card 5 now agrees with the glossary);
+  - plan.md and log.md are the author's working files; the private-profile
+    rule covers the paper and files that leave the author;
+  - F1 passes with the template marked unchecked and logged for checking
+    before station 3; neighbour trees wait until then;
+  - an [ASSUMED] value counts as not filled for the author's decisions
+    (top, thresholds, confidences, verdicts); mentor asks the author to
+    replace them before Gate 1;
+  - S22 needs a negligible range only when the top claims absence or
+    agreement, as SKILL.md already said;
+  - T2 and T3 apply to the OLD row, T6 to the HARM row;
+  - the glossary defines qualifier and [ASSUMED], and station 1 is
+    "1 Framing" there too;
+  - station 1, step 6 ends with a hand-over block (top, kill leaf,
+    unchecked rows, assumed values, files to bring).
+- Two station-1 rules get a clarifying sentence, wording only, after a
+  recovery run on ten papers (each was met in seven or more papers, with
+  different choices and no consistent cost):
+  - a one-sided or direction-only leaf is inconclusive when its interval
+    contains the threshold or zero; precision is sized against the
+    distance to the threshold, with no invented band width;
+  - when the author names one procedure inside a family, NEW is pinned
+    to it; when they name only the idea, the family stays.
+- Recovery check: on the same ten papers, 7.1.0 matched 6.1.0's
+  station 1 (tree recovery -2.4 points, within run noise; kill leaf,
+  sub-claims holding and risk hits level or better). A candidate rule
+  for unnamed baselines was tested on ten new papers and not adopted.
+- mentor-coldread 0.2.1: points "can I submit?" to mentor-testing.
+- Release builds seven zips.
+
 ## 7.0.1 (2026-12-03)
 - mentor-voice 0.1.0, new: the voice part of mentor-writing as its own
   skill. Modes: build a profile from the author's texts, calibrate it over

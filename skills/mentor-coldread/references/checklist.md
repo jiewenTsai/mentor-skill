@@ -2,7 +2,7 @@
 
 Run in order. Each pass says what to read, what to check, what to watch
 for most, and what to look up outside the text. The test codes in brackets
-are the matching tests in mentor 7.0.0 `references/tests.md`, for authors who
+are the matching tests in mentor-testing `references/tests.md`, for authors who
 use mentor. A code marked "exp" exists only in the mentor-exp test bed so far.
 
 ## Pass 1. Rebuild the claim from the abstract alone

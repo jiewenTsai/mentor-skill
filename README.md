@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 7.0.1.
+The same files work in **Claude, ChatGPT and Gemini**. Version 7.1.0.
 
 ## What it does
 
@@ -14,27 +14,34 @@ parent paper + diff  →  hypothesis tree (riskiest test first)  →  frozen rep
        Gate 1                          Gate 2                                  Gate 3            Gate 4         Gate 5
 ```
 
+0. **Framing** (only when you bring an idea and no parent): mentor-framing proposes two or three of ten framings, after Zuckerman. Each says what readers believe now and what they will believe after your paper, with a draft diff and a draft top. Station 1 is now called framing.
 1. **Diff**: "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM."
 2. **Read the parent first**: does its design already cover your conditions? No diff, no paper.
 3. **Hypothesis tree**: one arguable top claim, two to four sub-claims, and the riskiest cheap test run first. Thresholds are optional notes in the log, kept to stop a near miss being read as a pass. Two rules hold whatever the order of work: report every run, and never write a result found afterwards as predicted.
-4. **Gates**: every test is pass/fail from your files; only blocking tests stop you.
+4. **Gates**: run by mentor-testing; every test is pass/fail from your files; only blocking tests stop you.
 5. **Writing**: handed to mentor-writing (below).
 
-Things to say: "I have a paper idea", "I want to fork this paper", "status", "run the gates", "straw-man check", "can I submit?", "draft this section", "edit this".
+Things to say: "I have a paper idea", "help me frame this", "I want to fork this paper", "status", "run the gates", "straw-man check", "can I submit?", "draft this section", "edit this".
+
+**mentor-framing** (0.1.0, new) frames an idea before station 1: it checks the idea against three pseudo-framings, then proposes framings, each with the reader's belief before and after (a draft top), a draft diff and a draft rule. It can also name the framing of an existing paper. It needs no project files. Say "I have an idea", "is this a paper?", "what is the framing of this paper?".
+
+**mentor-testing** (0.1.0, new) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
 
 **mentor-writing** (0.2.0) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
 
 **mentor-voice** (0.1.0, new) builds that profile. It measures three to five texts the author wrote, then calibrates the profile over a few rounds in which the author edits short samples, and checks whether a passage sounds like the author. The full profile stays private with the author; `examples/voice-profile-example.md` is one author's profile after four rounds, rules only. Say "write like me", "build my voice profile", "does this sound like me".
 
-**mentor-coldread** (0.2.0) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor's Gate 5.
+**mentor-coldread** (0.2.1) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor-testing's Gate 5.
 
 ## Install
 
-Download two files from [Releases](../../releases):
+Download the files you need from [Releases](../../releases):
 
 | File | For |
 |------|-----|
 | `mentor-skill.zip` | Claude.ai, Claude Desktop |
+| `mentor-framing-skill.zip` | Claude.ai, Claude Desktop (framing an idea, uploaded the same way) |
+| `mentor-testing-skill.zip` | Claude.ai, Claude Desktop (the gates; needed to run them, uploaded the same way) |
 | `mentor-writing-skill.zip` | Claude.ai, Claude Desktop (writing companion, uploaded the same way) |
 | `mentor-voice-skill.zip` | Claude.ai, Claude Desktop (voice companion, uploaded the same way) |
 | `mentor-coldread-skill.zip` | Claude.ai, Claude Desktop (optional companion, uploaded the same way) |
@@ -49,7 +56,7 @@ Settings → Capabilities → Skills → **Upload skill**, and choose `mentor-sk
 /plugin marketplace add jiewenTsai/mentor-skill
 /plugin install mentor@mentor-skill
 ```
-Or copy it: `cp -r skills/mentor skills/mentor-writing skills/mentor-voice skills/mentor-coldread ~/.claude/skills/`
+Or copy it: `cp -r skills/mentor skills/mentor-framing skills/mentor-testing skills/mentor-writing skills/mentor-voice skills/mentor-coldread ~/.claude/skills/`
 
 ### ChatGPT
 Create a GPT (Explore GPTs → Create → Configure) or a Project:
@@ -84,10 +91,15 @@ Gems → New Gem:
 skills/mentor/
   SKILL.md                     main procedure (read this first)
   references/intuition.md      intuition cards: patterns learned by recovering published papers
-  references/tests.md          all gate tests
   references/glossary.md       terms
   references/psychometrics.md  field pack for measurement
   templates/                   plan.md, log.md, tests.md, reviewer-notes.md
+skills/mentor-framing/
+  SKILL.md                     modes: frame an idea, name a paper's framing
+  references/framings.md       ten framings and three pseudo-framings, methods versions
+skills/mentor-testing/
+  SKILL.md                     how a gate runs, what it may write
+  references/tests.md          all gate tests
 skills/mentor-writing/
   SKILL.md                     modes: draft, polish, translate, cover letter, reviewer response
   references/writing.md        writing and translation rules
@@ -102,10 +114,10 @@ skills/mentor-coldread/
   references/qualifiers.md     ten qualifier types from 116 published papers
   references/evidence.md       where each rule came from and its first blind run
 prompts/instructions.md        short instructions for ChatGPT and Gemini (< 8000 characters)
-scripts/build.sh               builds the five zips in dist/
+scripts/build.sh               builds the seven zips in dist/
 ```
 
-Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all five zips.
+Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all seven zips.
 
 ## Keep personal data out
 
@@ -127,6 +139,6 @@ Protocols, scores and usage logs for the recovery experiments live in a separate
 
 v5.0 was simplified from mentor-verse 4.5 after one novice trial and one expert review. Later versions come from recovery experiments on published papers. Full history in `CHANGELOG.md`.
 
-**6.1.0 is the current version.** It changes station 1 only (plan and tree). On the same ten new papers, with the same author answers, a blind judge preferred its plan over 6.0.3's in 8 of 10 papers; tree recovery rose from 66 to 80 and the paper's own kill leaf was found in 12 of 20 points against 5. The gain comes from one question that keeps the kill leaf on NEW when the author's complaint is a user habit. Stations 2 to 4 are unchanged from 6.0.3, except the writing principles (plain words in both languages, short chains, inverted triangle, ABT, zero-based reading), which replace the old spoken-to-academic table. 7.0.0 drops the rule that thresholds must be fixed before any run: reviewers cannot see a private log, so the paper reports every run and writes results as found unless there is a public preregistration. 7.0.1 splits the voice profile out of mentor-writing into mentor-voice and publishes one calibrated profile as a rules-only example. 6.2.0 moves writing into mentor-writing, which adds the author's voice. 6.1.1 added one conversation rule: when the author drifts from the current gate, the mentor parks the idea in the next-fork list and restates the one next action.
+**6.1.0 is the current version.** It changes station 1 only (plan and tree). On the same ten new papers, with the same author answers, a blind judge preferred its plan over 6.0.3's in 8 of 10 papers; tree recovery rose from 66 to 80 and the paper's own kill leaf was found in 12 of 20 points against 5. The gain comes from one question that keeps the kill leaf on NEW when the author's complaint is a user habit. Stations 2 to 4 are unchanged from 6.0.3, except the writing principles (plain words in both languages, short chains, inverted triangle, ABT, zero-based reading), which replace the old spoken-to-academic table. 7.0.0 drops the rule that thresholds must be fixed before any run: reviewers cannot see a private log, so the paper reports every run and writes results as found unless there is a public preregistration. 7.1.0 renames station 1 to framing and adds an optional first step: when the author has only an idea, mentor-framing checks it against three pseudo-framings and proposes framings, each with the reader's belief before and after, a draft diff and a draft top. The gates move to mentor-testing. How steps 1 to 6 pick the tree is unchanged; nine contradictions between files are settled in wording, two rules (one-sided thresholds, which NEW to pin) get a clarifying sentence, and step 6 ends with a hand-over block. 7.0.1 splits the voice profile out of mentor-writing into mentor-voice and publishes one calibrated profile as a rules-only example. 6.2.0 moves writing into mentor-writing, which adds the author's voice. 6.1.1 added one conversation rule: when the author drifts from the current gate, the mentor parks the idea in the next-fork list and restates the one next action.
 
 **6.0.3, the previous stable version,** It was checked on 32 published papers it had never seen (batches 7 to 10). With the same author answers it gives the same plan (run-to-run spread below grader noise). About 80 to 90% of its plans' claims hold against the papers' actual results, and it places the main risk on a real trouble spot in most papers. Its weakest point is choosing the single test that would sink a methods paper: it finds a defensible one in most cases but the paper's own one in about half.

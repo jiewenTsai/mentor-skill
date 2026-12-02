@@ -10,7 +10,7 @@ Frozen: tree - / report - / pyramid -
 
 | Gate      | State   | Date |
 |-----------|---------|------|
-| 1 Plan    | not run |      |
+| 1 Framing | not run |      |
 | 2 Report  | not run |      |
 | 3 Pyramid | not run |      |
 | 4 Draft   | not run |      |
@@ -20,7 +20,7 @@ Blocking tests: 0 pass / 0 fail / 0 not run   tests.md v0
 
 ## Station 1
 
-### 0. Candidate trees (prior x evidence)
+### Candidate trees (prior x evidence)
 | Tree | Top (one line) | Kill leaf | P at T0 | Evidence that moved it | P now |
 |------|----------------|-----------|---------|------------------------|-------|
 | A    |                |           |         |                        |       |
@@ -63,7 +63,7 @@ Logic check:
      object:
 
 Quantities (name, definition, units):
-Negligible range per threshold: [in the reader's units]
+Negligible range (when the top claims absence or agreement): [in the reader's units]
 Precision: [replications or n] gives an interval or MC error of [x], against a range of [width]
 Order: [kill leaf first, then lowest confidence first]
 

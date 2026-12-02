@@ -12,10 +12,11 @@ old plan.md files. Read them as the term on their row.
 | Parent | The one published paper this paper forks | 母論文, fork |
 | Core papers | At most five other papers, each a dependency, an issue or the template | |
 | Template paper | A recent paper of the same type in the target journal, used to measure the budget | |
-| Diff | "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM." | |
+| Diff | "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM." When the parent recommends a rule: "[Author] recommend OLD-RULE for TASK. Under C, OLD-RULE leads to HARM. NEW-RULE avoids it." | |
 | TASK / OLD / NEW / HARM | What both papers do / the parent's way or rule / our way / the wrong decision or inference OLD causes | X / Y / Z / W |
 | Day One Answer | One arguable sentence written by the author: first a bet, then rewritten from the results if needed (REREAD). The top of the tree | Paper sentence |
 | Answer | The Day One Answer rewritten as a verdict after the report is frozen | 本文一句話 |
+| Framing | What the reader believes now and after reading: one of ten, after Zuckerman (mentor-framing). Chosen at station 1, step 0, only when the author has an idea but no parent. Logged as a DECISION, not a plan.md field; its drafts feed the diff, the top and the rule | Genre |
 | Paper type | Effect, description, method property (under C, does M have P), how-to | |
 | Paper shape | The form a type takes, which sets the evidence: comparison, new method, argument, review, reference table, tool/resource/procedure, case study, pooled data, instrument, secondary-data effect | |
 | Intuition card | A pattern from recovered papers: what to notice, what the real paper usually is, what to propose (`references/intuition.md`) | |
@@ -24,6 +25,7 @@ old plan.md files. Read them as the term on their row.
 | Purpose | What the paper delivers that the parent did not. The rule is the main one; at most two supporting | Aim |
 | Hidden reason | Why the author wants this paper. Never enters the text | |
 | Boundary | What the paper does not claim | Not claimed |
+| [ASSUMED] | A value the mentor chose because the author did not answer; logged with who = mentor. Gates count it as not filled for the author's decisions (top, thresholds, confidences, verdicts) | |
 | Hidden precondition | Replicating the parent. Checked and reported first, never a purpose | |
 
 ## The tree
@@ -31,6 +33,7 @@ old plan.md files. Read them as the term on their row.
 | Term | Meaning | Older word |
 |------|---------|-----------|
 | Hypothesis tree | Top (the Day One Answer), two to four sub-claims, a test per leaf | |
+| Qualifier | A condition in the top that limits where the claim holds and that the design can vary: "under C", "for short tests", "when n < 200", or a comparison ("not A but B"). A scope the design cannot vary (one test, one population) is the boundary, not a qualifier | |
 | Issue tree | A chat-only sketch of open questions, used when the author cannot yet write the top. Never in plan.md | |
 | Sub-claim | A statement that must be true for the top to hold | Branch |
 | Leaf | One test built to overturn its sub-claim, with one object and one kill threshold | |
@@ -70,7 +73,7 @@ old plan.md files. Read them as the term on their row.
 
 | Term | Meaning |
 |------|---------|
-| Station | A stretch of work with a timebox: 1 Plan, 2 Report, 3 Write, 4 Release |
+| Station | A stretch of work with a timebox: 1 Framing, 2 Report, 3 Write, 4 Release |
 | Gate | A set of blocking tests at the end of a station |
 | Blocking test | Right or wrong from a file. Can stop the work |
 | Advisory question | A judgment. Asked once, reply logged, never blocks |

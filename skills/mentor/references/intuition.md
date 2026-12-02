@@ -140,7 +140,9 @@ time and memory limit).
 **Bet:** the parent's *design* carries over (cells, generator, levels,
 nested blocks, model forms, analysis steps, headline metric), not its
 results. The parent's system is often one cell of a factorial on its own
-features. Do not replicate the parent's table unless the author asks.
+features. Redoing one parent table is a check, reported first (glossary:
+hidden precondition); it is never a leaf, a sub-claim or a purpose. Do
+not redo more of the parent's results unless the author asks.
 - Simulation cells become Study 1; the new condition is Study 2.
 - A two-stage check becomes nested models (background first, then the
   focal variables).

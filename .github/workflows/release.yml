@@ -14,6 +14,8 @@ jobs:
         with:
           files: |
             dist/mentor-skill.zip
+            dist/mentor-framing-skill.zip
+            dist/mentor-testing-skill.zip
             dist/mentor-coldread-skill.zip
             dist/mentor-writing-skill.zip
             dist/mentor-voice-skill.zip

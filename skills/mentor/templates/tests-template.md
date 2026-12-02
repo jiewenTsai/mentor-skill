@@ -8,6 +8,7 @@ Gate | ID  | Test | Object tested | Status | Evidence file
 1    | S5  | What the parent covers | parent tables [n] | not run |
 1    | S22 | Hypothesis tree | plan.md | not run |
 1    | F1  | Fit | target journal, template paper | not run |
-1    | T2, T3, T6 | Targets on OLD and HARM | targets table | not run |
+1    | T2, T3 | Targets: OLD row (HARM row too if it cites a published instance) | targets table | not run |
+1    | T6  | Targets: HARM documented or shown by a named leaf | targets table | not run |
 
-Add the rows of Gates 2 to 5 from references/tests.md when Gate 1 passes.
+Add the rows of Gates 2 to 5 from mentor-testing (references/tests.md) when Gate 1 passes.

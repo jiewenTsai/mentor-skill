@@ -7,11 +7,16 @@ the author decides.
 Status of a test: not run, pass, fail, or not applicable with a one-line
 reason (for example M1 in a paper that compares existing estimators).
 
+A value marked [ASSUMED] is one the mentor chose because the author did
+not answer. For the author's own decisions (the top, thresholds,
+confidences, verdicts) it counts as not filled. Elsewhere it counts as
+filled when it is marked and logged.
+
 ## Gate map
 
 | Gate | When | Blocking | Advisory, asked once |
 |------|------|----------|----------------------|
-| 1 Plan | Station 1 fields written | K1, S0, S1, S2, S5, S22, F1, T2, T3, T6 on the OLD and HARM rows | L3 |
+| 1 Framing | Station 1 fields written | K1, S0, S1, S2, S5, S22, F1, T2 and T3 on the OLD row, T6 on the HARM row | L3 |
 | 2 Report | Report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
 | 3 Pyramid | Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Outsider read of the pyramid |
 | 4 Draft | Each part, then the whole | D1, D2, D3, D11, D14, D18, D22, C3, C5, T1–T6 on new text | D4, L1 |
@@ -33,7 +38,7 @@ tests.md  v1  [date]  paper: [name]  parent: [Author, Year]
 Gate | ID | Test | Object tested | Status | Evidence file
 ```
 
-## Gate 1: plan
+## Gate 1: framing
 
 - **K1 Kill condition.** plan.md names the kill leaf (the cheapest test
   most likely to end the paper, run first) and what the paper becomes if
@@ -50,24 +55,27 @@ Gate | ID | Test | Object tested | Status | Evidence file
   and one result table, and lists what NEW adds. If the parent already
   covers it, fail: no diff.
 - **S22 Hypothesis tree.** The top is the Day One Answer. Two to four
-  sub-claims, each a statement with a confidence. Every qualifier and
+  sub-claims, each a statement with a confidence. Every qualifier (glossary) and
   comparison in the top is varied by a named leaf. Every leaf has a test,
   one object, a ghost row covering fail and inconclusive, and named
   checks. A threshold is optional; when there is one, it names the
-  quantity, units, cases and its source, and a negligible range is named. Every quantity a threshold uses
+  quantity, units, cases and its source. When the top claims absence or
+  agreement, a negligible range is named. Every quantity a threshold uses
   is defined in the Quantities line of plan.md. The design
   block is filled. Fail on: a branch written as a question, an undefined
   quantity, a threshold whose outcome is set by the author's choice of a
   condition level, or a threshold that cannot fire in some cell it covers
   (for example, one defined only where OLD can be computed), or a
   planned sample or replication count whose interval is wider than the
-  negligible range.
+  negligible range, when there is one.
 - **F1 Fit.** The target journal has published this paper type recently,
   and the template paper is named. For a proceedings venue, the venue type
-  and paper shape are named instead.
-- **T2, T3, T6** on the OLD and HARM rows (see Target tests). T2 and T3
-  apply to the HARM row only when HARM cites a published instance. At
-  Gate 1, T6 passes when HARM is "shown by us" and names its leaf.
+  and paper shape are named instead. When the template cannot be checked
+  at station 1, F1 passes if it is marked unchecked and log.md says it
+  will be checked before station 3 (S19 then needs it).
+- **T2, T3** on the OLD row, and on the HARM row only when HARM cites a
+  published instance. **T6** on the HARM row; at Gate 1 it passes when
+  HARM is "shown by us" and names its leaf. See Target tests.
 
 Advisory:
 - **L3 Reviewer.** The three strongest objections a reviewer from the

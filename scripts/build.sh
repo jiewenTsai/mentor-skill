@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Build the downloadable packages into dist/.
 #   dist/mentor-skill.zip           Claude.ai: Settings > Capabilities > Skills > Upload
+#   dist/mentor-framing-skill.zip   framing an idea before station 1
+#   dist/mentor-testing-skill.zip   the five gates
 #   dist/mentor-coldread-skill.zip  the cold-read companion, uploaded the same way
 #   dist/mentor-writing-skill.zip   the writing companion (writing rules)
 #   dist/mentor-voice-skill.zip     the voice companion (build, calibrate and check a voice profile)
@@ -13,6 +15,8 @@ rm -rf dist && mkdir -p dist/mentor-knowledge
 
 # 1. Claude skill zips: the skill folder at the zip root
 (cd skills && zip -qr -X ../dist/mentor-skill.zip mentor -x '*.DS_Store')
+(cd skills && zip -qr -X ../dist/mentor-framing-skill.zip mentor-framing -x '*.DS_Store')
+(cd skills && zip -qr -X ../dist/mentor-testing-skill.zip mentor-testing -x '*.DS_Store')
 (cd skills && zip -qr -X ../dist/mentor-coldread-skill.zip mentor-coldread -x '*.DS_Store')
 (cd skills && zip -qr -X ../dist/mentor-writing-skill.zip mentor-writing -x '*.DS_Store')
 (cd skills && zip -qr -X ../dist/mentor-voice-skill.zip mentor-voice -x '*.DS_Store')
@@ -22,6 +26,9 @@ K=dist/mentor-knowledge
 cp prompts/instructions.md            "$K/instructions.md"
 cp "$SKILL/SKILL.md"                  "$K/SKILL.md"
 cp "$SKILL"/references/*.md           "$K/"
+cp skills/mentor-testing/references/tests.md "$K/tests.md"
+# framings follow the field pack in the chat-app pack
+{ echo; sed '1s/^# Framings/## Framings (mentor-framing)/' skills/mentor-framing/references/framings.md; } >> "$K/psychometrics.md"
 cp skills/mentor-writing/references/writing.md "$K/writing.md"
 cp "$SKILL/templates/plan.md"         "$K/plan.md"
 cp "$SKILL/templates/log.md"          "$K/log.md"
@@ -36,11 +43,15 @@ n=$(ls "$K" | grep -vc instructions.md)
 [ "$n" -le 10 ] || { echo "$n knowledge files (> 10, the Gem limit)"; exit 1; }
 head -2 "$SKILL/SKILL.md" | grep -q '^name: mentor$' || { echo "SKILL.md name must be 'mentor'"; exit 1; }
 head -2 skills/mentor-writing/SKILL.md | grep -q '^name: mentor-writing$' || { echo "mentor-writing SKILL.md name must be 'mentor-writing'"; exit 1; }
+head -2 skills/mentor-framing/SKILL.md | grep -q '^name: mentor-framing$' || { echo "mentor-framing SKILL.md name must be 'mentor-framing'"; exit 1; }
+head -2 skills/mentor-testing/SKILL.md | grep -q '^name: mentor-testing$' || { echo "mentor-testing SKILL.md name must be 'mentor-testing'"; exit 1; }
 head -2 skills/mentor-voice/SKILL.md | grep -q '^name: mentor-voice$' || { echo "mentor-voice SKILL.md name must be 'mentor-voice'"; exit 1; }
 head -2 skills/mentor-coldread/SKILL.md | grep -q '^name: mentor-coldread$' || { echo "mentor-coldread SKILL.md name must be 'mentor-coldread'"; exit 1; }
 
 echo "mentor $VERSION"
 echo "  dist/mentor-skill.zip      $(wc -c < dist/mentor-skill.zip) bytes"
+echo "  dist/mentor-framing-skill.zip    $(wc -c < dist/mentor-framing-skill.zip) bytes"
+echo "  dist/mentor-testing-skill.zip    $(wc -c < dist/mentor-testing-skill.zip) bytes"
 echo "  dist/mentor-coldread-skill.zip  $(wc -c < dist/mentor-coldread-skill.zip) bytes"
 echo "  dist/mentor-writing-skill.zip   $(wc -c < dist/mentor-writing-skill.zip) bytes"
 echo "  dist/mentor-voice-skill.zip     $(wc -c < dist/mentor-voice-skill.zip) bytes"

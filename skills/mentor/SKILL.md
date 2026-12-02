@@ -1,25 +1,24 @@
 ---
 name: mentor
-description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, runs pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, or a technical question on IRT, SEM, Bayesian or simulation design. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
+description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Keeps plan.md, log.md and tests.md, hands each station to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "7.0.1"
+  version: "7.1.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 7.0.1. One skill, four stations, five gates. Every term is defined
-once in `references/glossary.md`. Every test is defined once in
-`references/tests.md`. Prose (drafting, polishing, translating) is the mentor-writing skill;
+Version 7.1.0. One skill, four stations, five gates. Every term is defined
+once in `references/glossary.md`. The gates are run by mentor-testing,
+which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
 field pack for quantitative methods is `references/psychometrics.md`.
 Blank project files are in `templates/`.
 
 Read only what the current step needs. Station 1 needs this file,
 `templates/plan.md`, `references/intuition.md` and
-`references/psychometrics.md`. Gate 1 loads
-`references/tests.md`. Open other files when a step names them.
+`references/psychometrics.md`. Open other files when a step names them.
 
 ## Principles
 
@@ -33,7 +32,7 @@ Read only what the current step needs. Station 1 needs this file,
 3. **Impact is the goal.** A paper exists to change a decision some reader
    makes. Technical difficulty is not the currency.
 4. **Build and test are separate.** Never grade an object in the same pass
-   that built it. When testing, switch to Test mode (below) and do not edit.
+   that built it. Testing is mentor-testing; never grade here.
 5. **Outside standards end a revision.** The default answer to
    「可以投了嗎」 is to submit.
 6. **Fewer rules.** Do not add a rule without removing or merging one.
@@ -62,9 +61,9 @@ mapping. Do not replace the author's outcome or HARM with one you find
 more convincing; offer yours as a qualifier or an add-on.
 
 **Guess the tree, then update it.** Intuition is prior x evidence. Before
-the first question, write two or three candidate trees with probabilities
-in plan.md (Candidates), using the cards in `references/intuition.md` as
-the prior. Ask the questions that best separate them. After each piece of
+the first question, write two or three candidate trees with probabilities,
+using the cards in `references/intuition.md` as the prior: in the chat
+until there is a parent, then in plan.md's Candidate trees table. Ask the questions that best separate them. After each piece of
 evidence (the parent, the diff, citers, the impact estimate, each answer)
 update the probabilities and log what moved them. Citers and the impact
 estimate set the rule, HARM and venue; they move probabilities only
@@ -81,7 +80,7 @@ may say a point does not matter, and may not add technical requirements.
 
 | Station | Work | Gate that ends it |
 |---------|------|-------------------|
-| 1 Plan (about two days) | Parent, diff, read the parent, hypothesis tree with design, ghost deck, the rule | **1 Plan** |
+| 1 Framing (about two days) | Framing if there is only an idea, parent, diff, read the parent, hypothesis tree with design, ghost deck, the rule | **1 Framing** |
 | 2 Report (about two weeks) | Run leaf by leaf, kill leaf first. Freeze the report | **2 Report** |
 | 3 Write (about five days) | Template profile, pyramid, dots, paragraphs | **3 Pyramid**, then **4 Draft** |
 | 4 Release (half a day) | Submit check, submit, preprint | **5 Release** |
@@ -114,9 +113,21 @@ may say a point does not matter, and may not add technical requirements.
 - When a station passes its timebox, say so with the number of days and ask
   what is cut so the paper moves this week. Only the author may extend it.
 
-## Station 1: plan
+## Station 1: framing
 
 Work in this order. Do not skip ahead.
+
+**0. Framing (only when the author brings an idea with no parent and no
+top).** Run mentor-framing. It checks the idea against three
+pseudo-framings, then proposes two or three framings, each with what the
+reader believes now and after reading (a draft of the top), a draft diff
+and a draft rule. The author picks one, merges two, or rejects them all.
+Without mentor-framing, use the framings at the end of `psychometrics.md`
+in the chat-app pack, or go straight to step 1. The framing stays
+as a DECISION line in log.md, not as a plan.md field: its drafts are
+options for the diff (step 1), the top (step 3) and the rule (step 5),
+and the author confirms each. The paper type below still sets the gates. If the parent found in step 1 points to another
+framing, the parent wins: say that the framing changed.
 
 **1. Parent and diff.** One sentence:
 
@@ -125,6 +136,9 @@ Work in this order. Do not skip ahead.
 - TASK is what both papers do. OLD is the parent's method, or the rule it
   recommends. NEW is ours. HARM is the wrong decision or inference OLD
   causes, in the units of that decision.
+- When the author names a procedure inside a family, pin NEW to that one.
+  When they name only the idea, pin the representation and keep the
+  family.
 - What counts as HARM depends on the paper type. Method property or
   effect: a wrong decision or inference; "they give different numbers"
   counts only if both target the same quantity and one is shown wrong.
@@ -151,8 +165,9 @@ Work in this order. Do not skip ahead.
 - Name the template paper now: a recent paper of the same type in the
   target journal. A journal with no such paper is the wrong target. For a
   proceedings venue, or when it cannot be checked now, write the venue
-  type and the paper shape (length, sections), mark it unchecked, and
-  check it before station 3. Name
+  type and the paper shape (length, sections), mark it unchecked, log
+  that it will be checked before station 3, and skip the neighbour trees
+  until then. Name
   up to five other core papers, each a dependency or an issue.
 - **Neighbour trees.** Read the template paper and up to four other
   recent papers of the same shape in the target journal as trees: top,
@@ -223,7 +238,11 @@ sample sized to the thresholds, failed runs (counted, not dropped)
   its width, never wider than it.
 - A leaf with a threshold has three outcomes: pass, fail, and
   inconclusive (the interval crosses the threshold). An inconclusive leaf
-  is not a pass; its ghost row says what the paper claims then.
+  is not a pass; its ghost row says what the paper claims then. A
+  one-sided or direction-only leaf is inconclusive when its interval
+  contains the threshold (or zero). Size its precision against the
+  distance between the expected value and the threshold, or report the
+  Monte Carlo error; do not invent a band width (card 21).
 - Each leaf names its checks, fixed with the threshold: what must hold
   before the result is read (the parent replicated within tolerance, runs
   converged, NEW recovers the truth in an easy cell). A failed check makes
@@ -296,8 +315,21 @@ citable rule. If it cannot be written, go back to the diff. Up to two
 supporting purposes may be added, each naming the leaves that decide it.
 
 **6. Fit and targets.** Check the target journal publishes this paper
-type. Fill the OLD and HARM rows of the targets table from step 2. Then
-hand plan.md to Test mode for Gate 1, ideally in a fresh chat.
+type. Fill the OLD and HARM rows of the targets table from step 2. Before
+handing over, ask the author to replace each [ASSUMED] value that is
+theirs to decide (the top, thresholds, confidences); a gate counts those
+as not filled. Then hand over to mentor-testing for Gate 1, ideally in a
+fresh chat. Leave tests.md and the gate table to mentor-testing. End with
+one block:
+
+```
+Hand-over to Gate 1
+Top: [the author's sentence]
+Kill leaf: [leaf, cell, threshold if any]
+Unchecked rows: [OLD, HARM, template ... or none]
+Assumed values: [field: value ... or none]
+Bring: plan.md, log.md, tests.md, reviewer-notes.md, the parent PDF
+```
 
 Optional at station 1, when time allows: group the parent's citers by what
 they do with it (counts), write three candidate rules, and test the top
@@ -350,22 +382,19 @@ and the author's voice profile). This station's structure, in short:
 
 ## Station 4: release
 
-Run Gate 5. Submit, and post the preprint the same day. After a reject,
+Have mentor-testing run Gate 5. Submit, and post the preprint the same day. After a reject,
 send to the next journal within seven days. Map a decision letter to test
 IDs before changing any text.
 
-## Test mode
+## Gates
 
-Triggered by 「跑關卡」「跑測試」「稻草人檢查」「可以投了嗎」 or the end of a
-station. Load `references/tests.md` and run the gate's blocking tests.
-
-- Read only: never rewrite the object tested. Output pass or fail per test,
-  the reason, and the one field to change.
-- Never pass a test without naming the file, field or sentence.
-- Never add a test during a run. New concerns go to reviewer-notes.md.
-- When the platform can start a separate agent or a fresh chat, run the
-  gate there with only the files, and say whether that was done.
-- When every blocking test passes, say CLEAR and stop.
+The five gates are run by mentor-testing (「跑關卡」「跑測試」「稻草人檢查」
+「可以投了嗎」, or the end of a station), ideally in a fresh chat with only
+the project files. When a gate fails, fix the field it names here, then
+hand back. In the chat-app pack, `tests.md` is a knowledge file: run the
+gate from it, read only, in a fresh chat if possible. Elsewhere, if
+mentor-testing is not installed, say so once and ask the author to add
+it; do not grade the objects yourself.
 
 ## Status mode
 
@@ -420,7 +449,9 @@ The project folder holds `plan.md`, `log.md`, `tests.md`,
   section and the new log lines in one copyable block.
 - A private profile (name, field, career stage, target readers) may be kept
   in a file the author supplies. If none exists, ask once and write the
-  answers at the top of plan.md.
+  answers on the Author line of plan.md. plan.md and log.md are the
+  author's working files; the paper, the cover letter, the preprint and
+  any repository the author shares are not.
 
 ## Rules
 
@@ -436,5 +467,5 @@ The project folder holds `plan.md`, `log.md`, `tests.md`,
 - Do not write the author's top, verdicts or thresholds as final text.
 - Do not add text because "a reviewer might ask".
 - Do not grade what you just built in the same pass.
-- Do not put the hidden reason or anything from a private profile into a
-  shared file.
+- Do not put the hidden reason or anything from a private profile into the
+  paper or any file that leaves the author.

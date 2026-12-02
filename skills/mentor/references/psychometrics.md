@@ -12,6 +12,12 @@ adds to the pipeline and never changes it.
   scales and does not follow estimation details. Asks whether a point
   changes what an applied researcher does.
 
+## Framings
+
+The ten framings and the three pseudo-framings are in the mentor-framing
+skill (`references/framings.md`). In the chat-app knowledge pack they
+follow at the end of this file.
+
 ## Paper types in this field
 
 | Type | Here | Note |
