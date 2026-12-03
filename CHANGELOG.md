@@ -1,5 +1,26 @@
 # Changelog
 
+## 8.2.0 (2026-12-03)
+- Phase 2 gets an adversarial pass between the files and the cold read
+  (mentor-writing 0.3.0, `references/adversarial.md`). Three readers who
+  did not write the draft test it, each in a new context with only its
+  files: a zero-based Reader restates every paragraph in one sentence and
+  marks LOST terms, JUMPs and DOUBTs; an Auditor marks every sentence with
+  a number, result or citation TRACED, MISMATCH, UNTRACED or INFERRED; an
+  Opponent gives the strongest objection to each verdict, with its kind
+  and a strength from 1 to 3. The writer answers every finding with a
+  status (fixed, kept, author, REOPEN) and changes only the text: no
+  hedges, no defensive sentences, objections are never written in by the
+  writer, and a missing analysis is REOPEN. At most two rounds; a round
+  that makes the changed paragraphs worse is reverted. The role prompts
+  are fixed, so two runs look for the same things. Saved as
+  `paper/adversarial-report.md`.
+- mentor-testing 0.3.0: Gate 4 adds D23 (read cold: the last isolated
+  Reader round matches every dot, no LOST or JUMP open) and D24 (traced:
+  no MISMATCH or UNTRACED open, every strength-3 objection has a status).
+- Chat-app pack: the pass is appended to `writing.md`; instructions.md
+  names it and stays under 8000 characters.
+
 ## 8.1.2 (2026-12-03)
 - New log type WITHDRAW: a wrong log line is taken back by appending a
   line (`withdraws YYYY-MM-DD "first words" ...`, same part), never by

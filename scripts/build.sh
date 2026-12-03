@@ -30,6 +30,8 @@ cp skills/mentor-testing/references/tests.md "$K/tests.md"
 # framings follow the field pack in the chat-app pack
 { echo; sed '1s/^# Framings/## Framings (mentor-framing)/' skills/mentor-framing/references/framings.md; } >> "$K/psychometrics.md"
 cp skills/mentor-writing/references/writing.md "$K/writing.md"
+# the adversarial pass follows the writing rules in the chat-app pack
+{ echo; sed '1s/^# Adversarial drafting/## Adversarial drafting (phase 2)/' skills/mentor-writing/references/adversarial.md; } >> "$K/writing.md"
 cp "$SKILL/templates/plan.md"         "$K/plan.md"
 cp "$SKILL/templates/log.md"          "$K/log.md"
 cp "$SKILL/templates/tests-template.md" "$K/tests-template.md"
