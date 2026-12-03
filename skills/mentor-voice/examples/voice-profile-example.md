@@ -18,12 +18,14 @@ default for other authors: build and calibrate your own with mentor-voice.
 | # | Rule | Lang | Evidence |
 |---|---|---|---|
 | C1 | A concrete example carries its number in the same sentence: a milestone with its scale value, a long item with its word count and reading time. If the number is not at hand, keep the example, put no placeholder in the text, and list the missing number under 「可能要改的地方」 in the reply. | ZH, EN | Round 1 ×3, and the author's published habit |
-| C2 | Say exactly what holds. A defined quantity keeps its meaning (an expected value is 「預期會」, not 「多半會」). A claim keeps its data scope (「在目前的資料中」). What the study did not do is not what does not exist (「本研究沒有用到 X 的資料」, not 「沒有 X 的資料」). Precision wins over plainness. | ZH, EN | Round 1 ×1, round 2 ×2 |
+| C2 | Say exactly what holds. A defined quantity keeps its meaning (an expected value is 「預期會」, not 「多半會」). A claim keeps its data scope (「在目前的資料中」). What the study did not do is not what does not exist (「本研究沒有用到 X 的資料」, not 「沒有 X 的資料」). Name what is estimated and which index is reported (「校準 20 題的題目參數，並估計 500 人的能力參數」, not 「校準 20 題的參數」; name the reliability coefficient, not just 「信度」). Precision wins over plainness. | ZH, EN | Round 1 ×1, round 2 ×2, applied edit ×2 |
 | C3 | English register: plain words the author already uses, "we" as the guide, one signpost sentence per section, short sentences. The author made no English edits in any round, so this register is settled. | EN | Rounds 1–4: 0 edits |
 | C4 | Zero-based names. Drop project-internal labels (release codes, internal version names) and internal check steps ("then checked against R1"). Say what was computed and by whom. Software gets a citation at first mention. | ZH, EN | Round 2 ×2 |
 | C5 | Before an equation, one sentence on what it defines and that it is one way of writing the model (「以下是這個模式的一種寫法，它把……定義在……之間」). After it, gloss every symbol, then give a plain numeric example. | ZH, EN | Round 2 ×1, plus warmth move W3 kept |
 | C6 | Chinese is written out in full: measure words (兩個世代、三個領域), an explicit subject, and the link words 表示、即. Write 「因此，」 before a recommendation that follows from the sentence before. Use connectives only where the logic really follows, never as decoration. Not spoken, not telegraphic: 圖表解讀 rather than 圖怎麼讀, 現有 rather than 已有. 「即」 is fine. | ZH | Round 1 ×2, round 2 ×4, cold session ×1 |
 | C7 | Warmth and chain moves the author kept. See section 4 for the list. | ZH, EN | Rounds 1–4, none deleted |
+| C8 | Chinese method sentences use 「採用」 as the main method verb (本研究採用某模式……; 參數採用某方法估計). A parallel second clause keeps the plain 「用」. | ZH | Applied edit ×2 |
+| C9 | A methods paragraph carries only what a reader needs to judge the analysis: sample size inside the first sentence rather than a separate data-layout sentence, no sentence on the unit system, one point per sentence. | ZH | Applied edit ×3 |
 
 ## 2. Chinese habits
 
@@ -163,3 +165,4 @@ written against an imagined critic; rhetorical questions in prose.
 | 3 | Invented study: ZH abstract, gap, results, discussion opening; EN abstract | ZH 0; EN 0 | C7 widened; stop rule met |
 | 4 | ZH and EN literature chain and derivation chain | ZH 0; EN 0 | Chain moves added |
 | Cold session | Two fresh sessions with only the profile: ZH discussion, EN abstract | ZH about 0.3; EN 0 | 「因此，」 added to C6; no placeholders in text |
+| Applied edit | A generated ZH methods paragraph the author edited for real use | ZH about 2.4 | C2 widened, C8–C9 |
