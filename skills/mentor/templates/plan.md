@@ -2,6 +2,7 @@
 Author: [name, field, career stage]      Target readers: [who]
 Working title:
 Target journal:
+Manuscript language: [zh-TW / en; set with the target journal]
 Status: active / paused / submitted / revising / accepted / closed
 Answer: [copied from TOP; after Gate 2, with its verdict]
 Phase: 1 explore   since [date]   day [N] of 21

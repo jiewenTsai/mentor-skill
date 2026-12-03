@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.3.2 (2026-12-03)
+- The manuscript language is decided in phase 1, step 6, with the target
+  journal, and kept in plan.md's new `Manuscript language:` line (`zh-TW`,
+  `en`). Phase 2 writes in it and sets it as `lang` in `paper/main.qmd`.
+  Before, nothing said which language the draft was in, and assembly took
+  whatever `main.qmd` had.
+
 ## 8.3.1 (2026-12-03)
 Three fixes found by a trial of 8.3.0 on a fictional form-phase draft
 (14 reader runs in separate contexts).
