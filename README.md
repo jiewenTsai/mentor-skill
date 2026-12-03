@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 8.4.1.
+The same files work in **Claude, ChatGPT and Gemini**. Version 8.5.0.
 
 ## What it does
 
@@ -28,7 +28,7 @@ Things to say: "I have a paper idea", "help me frame this", "I want to fork this
 
 **mentor-framing** (0.1.1) frames an idea before the plan (phase 1): it checks the idea against three pseudo-framings, then proposes framings, each with the reader's belief before and after (a draft top), a draft diff and a draft rule. It can also name the framing of an existing paper. It needs no project files. Say "I have an idea", "is this a paper?", "what is the framing of this paper?".
 
-**mentor-testing** (0.4.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
+**mentor-testing** (0.5.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
 
 **mentor-writing** (0.4.1) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
 

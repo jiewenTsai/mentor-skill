@@ -3,7 +3,7 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.4.1"
+  version: "8.5.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
@@ -493,9 +493,15 @@ IDs before changing any text.
 
 The five gates are run by mentor-testing (「跑關卡」「跑測試」「稻草人檢查」
 「可以投了嗎」, or the end of a phase), ideally in a fresh context with only
-the project files: a new chat, or in Claude Code a subagent given only
-those files. When a gate fails, fix the field it names here, then
-hand back. In the chat-app pack, `tests.md` is a knowledge file: run the
+the project files: a new chat, or in Claude Code a subagent on Sonnet
+given only those files. When a gate fails, fix the field it names here,
+then hand back with the list of files changed since the gate ran; only
+the open rows and the rows those files touch are rerun.
+
+Start each phase in a new chat. plan.md, log.md, tests.md and the report
+carry everything the next phase needs; a long chat costs more each turn
+and adds nothing the files do not hold. At the end of a phase, say so and
+give the one next action for the new chat. In the chat-app pack, `tests.md` is a knowledge file: run the
 gate from it, read only, in a fresh chat if possible. Elsewhere, if
 mentor-testing is not installed, say so once and ask the author to add
 it; do not grade the objects yourself.

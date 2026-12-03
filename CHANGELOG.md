@@ -1,5 +1,19 @@
 # Changelog
 
+## 8.5.0 (2026-12-03)
+Three changes that cut the cost of a paper without changing what is tested.
+- Gates run on Sonnet: in Claude Code, mentor-testing (0.5.0) starts its
+  agent on Sonnet unless the author asks for another model. The tests
+  check files against fixed rules; building the tree, the report and the
+  prose stays on the author's model.
+- A gate run again reruns only what is open: rows not passed, and passed
+  rows whose object changed since (a file in the caller's list of changed
+  files, or a later log line naming it). Every row reruns when tests.md
+  has a new version, when the author asks, and at Gate 5. Kept rows are
+  listed under `Carried` in the gate output.
+- Each phase starts in a new chat. plan.md, log.md, tests.md and the
+  report carry what the next phase needs.
+
 ## 8.4.1 (2026-12-03)
 - Report layout: the current version sits at the top of `report/`, and the
   first line of VERSION names it. Before a new version, the old files move

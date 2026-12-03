@@ -221,11 +221,27 @@ Journal ladder: [1st / 2nd / 3rd]
 
 If asked 「還有哪裡可以更好」, answer that the reviewers will say.
 
+## Running a gate again
+
+After a failed gate and a fix, the gate runs again. Rerun:
+
+- every row of the gate that is not pass;
+- every pass row whose object changed since that row passed: a file
+  named in the caller's list of changed files, or a later log.md line
+  (CHANGE, REOPEN, REREAD, a new run) that names the object;
+- every row, when tests.md has a new version, when the author asks, at
+  Gate 5, or when there is no list of changed files and the log cannot
+  tell what changed.
+
+Keep the other rows as they are and list them under Carried. When unsure
+whether an edit touches a row, rerun it.
+
 ## Output format of any gate
 
 ```
 Gate [n]: CLEAR / NOT CLEAR          tests.md v[N]
 Passed : [IDs]
+Carried: [IDs kept from the last run, or none]
 Failed : [ID] [reason]  -> change: [field], one question to answer
 Advisory: [ID] [author's one-line reply]
 Next   : [one action]

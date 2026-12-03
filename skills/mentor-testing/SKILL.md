@@ -3,13 +3,13 @@ name: mentor-testing
 description: "The testing half of the mentor family. Runs the five gates on a paper built with the mentor skill: reads plan.md, log.md, tests.md, the report and the draft, and returns pass or fail per test with the reason and the one field to change. Never rewrites what it tests. Use for: 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, run the gates, Gate 1, straw-man check, can I submit, and mapping a decision letter to tests. Building the plan, tree and report is mentor; a reviewer-style read of a finished manuscript (冷讀, 校稿) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   source: "Test mode and references/tests.md of mentor 7.1.0; the gates and tests are unchanged"
 ---
 
 # Mentor testing
 
-Version 0.4.0. mentor builds the objects of a paper; this skill tests
+Version 0.5.0. mentor builds the objects of a paper; this skill tests
 them. Keeping the two apart is mentor's fourth principle: never grade an
 object in the same pass that built it. Every test is defined once in
 `references/tests.md`. Terms follow mentor's `references/glossary.md`.
@@ -25,7 +25,10 @@ object in the same pass that built it. Every test is defined once in
 - When a decision letter arrives (review mapping in `references/tests.md`).
 
 Run in a fresh chat or a separate agent with only the project files when
-the platform allows, and say whether that was done.
+the platform allows, and say whether that was done. In Claude Code, start
+that agent on Sonnet (the Agent tool's model setting) unless the author
+asks for another model: the tests check files against fixed rules, and a
+smaller model does that well at a fraction of the cost.
 
 ## What it reads and writes
 
@@ -46,7 +49,9 @@ the platform allows, and say whether that was done.
 2. Bring tests.md to the version the gate needs (v1 at the first Gate 1,
    v2 after Gate 1 passes).
 3. Run the gate's blocking tests. Each gets pass, fail, or not applicable
-   with a one-line reason.
+   with a one-line reason. When the gate has run before on the same
+   tests.md version, rerun only what the last run leaves open (see
+   「Running a gate again」 in `references/tests.md`).
 4. Ask each advisory question once and log the reply as a NOTE.
 5. Report in the output format of `references/tests.md`, with one next
    action.
