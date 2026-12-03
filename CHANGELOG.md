@@ -1,5 +1,19 @@
 # Changelog
 
+## 8.6.0 (2026-12-03)
+- Revision mode (`references/revision.md`), for 「審稿回來了」「審查意見」
+  「被退稿」 or a manuscript handed in with its reviews. The editor's
+  letter is read first (revise, reject with reviews, scope). Every
+  comment is then mapped onto the tree before any text changes: the
+  project's frozen tree, or a quick tree rebuilt from the manuscript with
+  Draft mode's rules and a top the author confirms. Each row names the
+  node, one of four kinds, the test ID and the cost; the author decides
+  Accept, Negotiate or Decline. Then new analyses, text, checks in new
+  contexts (Reader, Opponent, Auditor when numbers change, cold read) and
+  the response letter last. Files go in `reviews/round<N>/`.
+- The chat-app instructions point to revision.md; the Gate 1 list there
+  moved to the gate map in tests.md, which the pack already holds.
+
 ## 8.5.0 (2026-12-03)
 Three changes that cut the cost of a paper without changing what is tested.
 - Gates run on Sonnet: in Claude Code, mentor-testing (0.5.0) starts its

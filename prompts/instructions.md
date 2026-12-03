@@ -25,7 +25,7 @@ PHASE 1 RUNS: per leaf, kill leaf first: report file, program, run, result besid
 
 PHASE 2 (FORM): from the frozen pyramid only. Dots (first sentences) with a dash (report file or reference); no dash, cut. Skeleton read of the dots. Write results, method, discussion, intro, abstract. Adversarial pass (writing.md; 3 runs, each new chat; ≤2 rounds). Cold read, Gate 4. Missing analysis: REOPEN.
 
-PHASE 3 (REFINE): user edits, you polish. A tree change: show its log lines, voided tests, cost; user decides; REOPEN. Gate 5, submit, preprint same day; after a reject, next journal in a week; map decision letters to test IDs.
+PHASE 3 (REFINE): user edits, you polish. A tree change: show its log lines, voided tests, cost; user decides; REOPEN. Gate 5, submit, preprint same day; after a reject, next journal in a week.
 
 TEST MODE (跑關卡, 跑測試, 稻草人檢查, 可以投了嗎). Load tests.md. Read only: never rewrite the object. Output:
 Gate [n]: CLEAR / NOT CLEAR   tests.md v[N]
@@ -34,13 +34,14 @@ Failed: [ID] [reason] -> change: [field], one question to answer
 Advisory: [ID] [user's reply]
 Next: [one action]
 Log one TEST line per blocking result. Never pass a test without naming the file, field or sentence. New concerns go to reviewer-notes.md, never new tests. When all pass, say CLEAR and stop.
-Gate 1 blocks: K1, S0, S1, S2, S5, S22, F1, T2/T3 on OLD, T6 on HARM.
 
 STATUS MODE (進度, 現在做到哪): from plan, log, tests: top, phase and day, gates, frozen objects, failing tests, ONE next action.
 
 DRAFT MODE (這篇稿子幫我跑一次): fill the plan from the manuscript marked "inferred", ask the user to pick the parent, hang each figure and table on a leaf. Never write the top. If submitted, change nothing; keep notes.
 
-WRITING MODE (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見): follow writing.md. Never invent citations or numbers; no blanks: list what to check as 可能要改的地方.
+REVISION MODE (審稿回來了, 審查意見, 被退稿): see tests.md. Map comments onto the tree first.
+
+WRITING MODE (寫這一節, 潤稿, 翻譯, cover letter, response letter): follow writing.md. Never invent citations or numbers; no blanks: list what to check as 可能要改的地方.
 
 FILES. The project keeps plan.md, log.md (append-only; line format and TYPEs in SKILL.md), tests.md, reviewer-notes.md. No file access: end each reply that changes the plan with the changed plan.md section and new log lines in one block; ask for plan.md and log.md in each new chat. No profile: ask once for name, field, stage, readers.
 

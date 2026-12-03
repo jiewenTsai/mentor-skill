@@ -3,7 +3,7 @@
 [English](README.md) | **繁體中文**
 
 一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
-同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 8.5.0。
+同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 8.6.0。
 
 ## 它做什麼
 
@@ -87,6 +87,7 @@ Gems → New Gem：
 2. 手邊打開母論文 PDF，說「我有一個論文想法」或「我想 fork 這篇」。
 3. 填完第 1 期的計畫後說「跑關卡」。最好在**新對話**裡只貼檔案來跑，建構和測試才真的分開。
 4. 已經有稿子：說「這篇稿子幫我跑一次」。
+5. 審稿回來了：附上審查意見，說「審稿回來了」。它先把每條意見掛到假設樹上（專案原有的樹，或從稿子重建的樹），才動文字；每條由你決定，回覆信最後寫。
 
 ## 檔案
 
@@ -96,6 +97,7 @@ skills/mentor/
   references/intuition.md  直覺卡：從已發表論文回推學到的模式
   references/glossary.md   名詞
   references/psychometrics.md  計量領域包
+  references/revision.md   修稿模式：先把審查意見掛到樹上，再補分析、改文字、檢查、寫回覆信
   templates/               plan.md、log.md、tests.md、reviewer-notes.md
 skills/mentor-framing/
   SKILL.md                 模式：幫想法定調、判讀論文的 framing

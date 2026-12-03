@@ -254,4 +254,6 @@ Log one TEST line per blocking result in log.md, with who = test.
 When a decision letter arrives, map each point to a test ID. Sort the
 points: factual correction, framing clarification, new analysis,
 disagreement to defend. A point that maps to nothing is answered in the
-response letter and changes no text unless the editor asks.
+response letter and changes no text unless the editor asks. The full
+map (node, kind, test, cost, the author's decision) is drawn by mentor's
+Revision mode, `references/revision.md`.

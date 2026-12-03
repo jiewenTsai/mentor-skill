@@ -27,6 +27,9 @@ cp prompts/instructions.md            "$K/instructions.md"
 cp "$SKILL/SKILL.md"                  "$K/SKILL.md"
 cp "$SKILL"/references/*.md           "$K/"
 cp skills/mentor-testing/references/tests.md "$K/tests.md"
+# revision mode follows the tests (its review mapping) in the chat-app pack
+rm -f "$K/revision.md"
+{ echo; sed '1s/^# Revision/## Revision mode (審稿回來了)/' "$SKILL/references/revision.md"; } >> "$K/tests.md"
 # framings follow the field pack in the chat-app pack
 { echo; sed '1s/^# Framings/## Framings (mentor-framing)/' skills/mentor-framing/references/framings.md; } >> "$K/psychometrics.md"
 cp skills/mentor-writing/references/writing.md "$K/writing.md"

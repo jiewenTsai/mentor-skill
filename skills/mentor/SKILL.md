@@ -1,9 +1,9 @@
 ---
 name: mentor
-description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
+description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.5.0"
+  version: "8.6.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
@@ -486,8 +486,8 @@ rest is merged and polished. If a translation exists, update it after the
 merge, and list the terms the author should check.
 
 Have mentor-testing run Gate 5. Submit, and post the preprint the same day. After a reject,
-send to the next journal within seven days. Map a decision letter to test
-IDs before changing any text.
+send to the next journal within seven days. When the reviews come back,
+use Revision mode.
 
 ## Gates
 
@@ -519,12 +519,23 @@ action. Change nothing.
 
 Triggered by 「這篇稿子幫我跑一次」 or a pasted manuscript with no plan.
 A reviewer-style read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is
-mentor-coldread, not this mode.
+mentor-coldread, not this mode; a manuscript with reviews is Revision mode.
 Fill the phase 1 plan fields from the text, each marked "inferred". Ask the
 author to choose the parent. Draft the tree and hang every existing figure
 and table on a leaf. Leaves with no object are the missing verification.
 Never write the top for the author. If already submitted, change nothing
 and keep notes for the revision.
+
+## Revision mode
+
+Triggered by 「審稿回來了」「審查意見」「被退稿」, a decision letter, R&R,
+or a manuscript handed in with its reviews. Follow `references/revision.md`:
+read the editor's letter, map every comment onto the tree (the project's
+frozen tree, or a quick tree rebuilt from the manuscript with Draft mode's
+rules and a top the author confirms), stop for the author's decision on
+each row, then run the new analyses, change the text, check it in new
+contexts and write the response letter last. Files go in
+`reviews/round<N>/`.
 
 ## Writing
 
@@ -543,7 +554,8 @@ file exists.
 ## Files
 
 The project folder holds `plan.md`, `log.md`, `tests.md`,
-`reviewer-notes.md`, `status.yaml`, `report/` and `paper/`, and
+`reviewer-notes.md`, `status.yaml`, `report/` and `paper/`, `reviews/`
+after a decision letter, and
 `figures/` with `report/figdata/` once the first figure is made (the draft, with
 `adversarial-report.md`, `coldread-report.md` and `gates-report.md` from phase 2). Copy the four .md files and `status.yaml` from
 `templates/` (`tests-template.md` becomes `tests.md`). Create `report/` and

@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 8.5.0.
+The same files work in **Claude, ChatGPT and Gemini**. Version 8.6.0.
 
 ## What it does
 
@@ -87,6 +87,7 @@ Gems → New Gem:
 2. Have the parent paper's PDF at hand and say "I have a paper idea" or "I want to fork this paper".
 3. When the phase 1 plan is filled in, say "run the gates". Best done in a **new chat** with only your files pasted, so building and testing stay separate.
 4. Already have a draft? Say "run the gates on this draft".
+5. Reviews came back? Say "the reviews are back" with the letter. Every comment is mapped onto the tree (the project's, or one rebuilt from the manuscript) before any text changes; you decide each, and the response letter comes last.
 
 ## Files
 
@@ -96,6 +97,7 @@ skills/mentor/
   references/intuition.md      intuition cards: patterns learned by recovering published papers
   references/glossary.md       terms
   references/psychometrics.md  field pack for measurement
+  references/revision.md       revision mode: map the reviews onto the tree, then analyses, text, checks, response letter
   templates/                   plan.md, log.md, tests.md, reviewer-notes.md
 skills/mentor-framing/
   SKILL.md                     modes: frame an idea, name a paper's framing
