@@ -31,13 +31,18 @@ them changed goes to the author, and a missing analysis is REOPEN.
 | Writer | the pyramid, dots, frozen report, terms table, voice profile, the findings | | changed text and a status per finding |
 | Skeleton reader | the title, headings and dots in reading order | plan.md, log.md, the report, the paragraphs, the conversation | the paper's main answer in one sentence, each section's point in one sentence, LOST and JUMP marks between dots |
 | Reader | the manuscript text in reading order (title, abstract, introduction ... discussion) | plan.md, log.md, the report, the conversation, earlier findings | per paragraph: its claim in one sentence, and LOST, JUMP, DOUBT marks |
-| Auditor | one section, the frozen report, the .bib, the terms table, and the full text of the sources it cites | plan.md, log.md, the conversation | per sentence that holds a number, result or citation: a trace mark; per citation, a support mark |
+| Auditor | one section, the frozen report, the .bib, the terms table, the claims table of plan.md (verified source rows), and the full text of the sources it cites | the rest of plan.md, log.md, the conversation | per sentence that holds a number, result or citation: a trace mark; per citation, a support mark |
 | Opponent | the whole draft and the frozen report | log.md, the conversation, the findings of the other roles | per verdict: the strongest objection a reviewer in the field would raise |
 
 ## How each role is run
 
 **A new context every run.** Each run of a role starts with only the
-files in its "Sees" column and the role prompt below, word for word:
+files in its "Sees" column and the role prompt below, word for word.
+Readers get the text as a reader of the paper would see it: rendered, or
+converted to plain text with figure and table numbers in place of
+cross-reference keys (`@fig-…`, `@tbl-…`), citation keys as author and
+year, and comments and planning notes removed. Raw source makes the
+readers report the markup.
 - Claude Code: one subagent per run, given the file paths and the role
   prompt, nothing else.
 - Chat apps: a new chat per run with only those files attached.
@@ -92,7 +97,8 @@ Reader, per paragraph:
 
 Auditor, trace mark per sentence:
 - **TRACED:** the number, result or citation matches a file and field of
-  the report or a .bib entry. Name it.
+  the report, a verified row of the claims table, or a .bib entry. Name
+  it.
 - **MISMATCH:** it points to a source that says something else.
 - **UNTRACED:** no source found.
 - **INFERRED:** follows from sources but is stated in none (a comparison,
@@ -152,6 +158,12 @@ sentence), **kept** (one-line reason), **author** (the author decides), or
 **REOPEN** (logged, back to phase 1). Single findings get a status only
 when the Writer acts on them.
 
+- **Skeleton LOST or JUMP that a paragraph will close:** a dot carries
+  one sentence, so details its paragraph gives (sample sizes, conditions,
+  the outcome) can look missing. **kept** when the dash of the dot before
+  the gap names where the paragraph gives it; the Reader then checks it
+  in the written text. A missing claim or question is never closed this
+  way.
 - **Main answer or section point does not match:** change the dots until
   a reader takes the top and the verdicts from them. If the reader's
   version is truer to the evidence, the pyramid is wrong: **author**.
@@ -230,7 +242,7 @@ rewrites. Do not judge the style."
 
 **Auditor.** "Check this section against its sources. For every sentence
 that holds a number, a result or a citation, give one mark: TRACED with
-the file and field or .bib key; MISMATCH with what the source says;
+the file and field, the claims-table row or the .bib key; MISMATCH with what the source says;
 UNTRACED; or INFERRED with the sources it follows from. A number rounded
 differently from its source is MISMATCH. Then, for every citation, open
 the cited work's full text and find the passage the sentence relies on:

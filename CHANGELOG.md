@@ -1,5 +1,21 @@
 # Changelog
 
+## 8.3.1 (2026-12-03)
+Three fixes found by a trial of 8.3.0 on a fictional form-phase draft
+(14 reader runs in separate contexts).
+- The Auditor also gets the claims table of plan.md (its verified source
+  rows), not the rest of plan.md. Without it, claims about the parent that
+  were verified in phase 1 came back UNTRACED.
+- Readers get the text as a reader of the paper sees it: rendered, or
+  plain text with figure and table numbers, author-year citations, and no
+  comments or planning notes. Raw cross-reference keys were reported as
+  LOST by every run.
+- A skeleton LOST or JUMP that the paragraph under the earlier dot will
+  close (sample sizes, conditions, the outcome) is kept when that dot's
+  dash names where; the Reader checks it later. A missing claim or
+  question is never closed this way.
+- mentor-writing 0.4.1.
+
 ## 8.3.0 (2026-12-03)
 Four changes to the adversarial method, after a look at how current
 paper-writing agents, automated reviewers, self-correction and debate
