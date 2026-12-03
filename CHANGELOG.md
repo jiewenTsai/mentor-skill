@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.4.1 (2026-12-03)
+- Report layout: the current version sits at the top of `report/`, and the
+  first line of VERSION names it. Before a new version, the old files move
+  into `report/old/v<old>/`; no run is deleted. Before, each version could
+  sit in its own folder (`report/v1.2/`), and tools reading the report could
+  not tell which one was current.
+
 ## 8.4.0 (2026-12-03)
 - plan.md's `Manuscript language:` becomes `Writing language:`: the
   language the draft is written in, which may differ from the journal's.

@@ -56,7 +56,7 @@ old plan.md files. Read them as the term on their row.
 | Term | Meaning |
 |------|---------|
 | Report | The folder of frozen results: VERSION, estimates, tables, derived values, CHECKS, figure data (`figdata/`) and figure scripts; each figure's image sits in `figures/`, a diagram with its editable .pptx, Mermaid or DiagrammeR source |
-| Freeze | The report version the paper reads from. A changed analysis is a new version |
+| Freeze | The report version the paper reads from. A changed analysis is a new version; the current one sits at the top of `report/`, older ones in `report/old/` |
 | Reproduction package | Data, one script that reproduces every number, figure scripts |
 | Template profile | Measured from the template paper: section order, heading style, paragraphs and words per section, figures and tables, abstract form, reference count |
 | Pyramid | The Answer, the headings, and the objects under them, each with a label and a verdict |

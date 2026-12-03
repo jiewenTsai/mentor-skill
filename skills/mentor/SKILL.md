@@ -3,7 +3,7 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.4.0"
+  version: "8.4.1"
   source: "mentor-verse 4.5, simplified"
 ---
 
@@ -389,7 +389,9 @@ For each leaf, kill leaf first, then lowest confidence first:
 - The report opens with the design table and the replication of the parent.
   Every other analysis maps to a leaf or to the rule.
 - The report folder holds VERSION, estimates, tables, derived values
-  with formulas, and CHECKS. Every figure in the paper
+  with formulas, and CHECKS. The current version sits at the top of
+  `report/`, and the first line of VERSION names it; before a new version,
+  move the old files into `report/old/v<old>/` (never delete a run). Every figure in the paper
   exists as an image in the project's `figures/` folder, with what makes
   it. A data
   figure (a plot of results): its data file in `report/figdata/` and the
