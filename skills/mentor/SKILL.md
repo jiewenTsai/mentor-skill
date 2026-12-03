@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.3.2"
+  version: "8.4.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.3.2. One skill, three phases, five gates. Every term is defined
+Version 8.4.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -324,10 +324,13 @@ citable rule. If it cannot be written, go back to the diff. Up to two
 supporting purposes may be added, each naming the leaves that decide it.
 
 **6. Fit and targets.** Check the target journal publishes this paper
-type. Ask the author which language the manuscript is written in (the
-journal decides it more often than the author) and write it in plan.md's
-`Manuscript language:` line (`zh-TW`, `en`); phase 2 writes in it and sets
-it as `lang` in `paper/main.qmd`. Fill the OLD and HARM rows of the targets table from step 2. Before
+type. Ask the author which language they will write the draft in and
+write it in plan.md's `Writing language:` line (`zh-TW`, `en`). It may
+differ from the journal's language: the output language is chosen when the
+Word file is assembled, and another language is a translation beside the
+draft (`paper/main.<code>.qmd` and `<part>.<code>.qmd`, same numbers,
+citations and labels), made with mentor-writing. Phase 2 writes in the
+writing language and sets it as `lang` in `paper/main.qmd`. Fill the OLD and HARM rows of the targets table from step 2. Before
 handing over, ask the author to replace each [ASSUMED] value that is
 theirs to decide (the top, thresholds, confidences); a gate counts those
 as not filled. Then hand over to mentor-testing for Gate 1, ideally in a
@@ -420,7 +423,7 @@ Phase 2 only assembles, so everything it needs is fixed here:
   heading and every figure or table has a label (what is printed) and a
   verdict (the answer sentence, printed first in its section or where the
   object is first cited);
-- the manuscript language in plan.md, set in step 6 (ask now if empty);
+- the writing language in plan.md, set in step 6 (ask now if empty);
 - the terms table (one name per object);
 - the claims table, each row with a source and a status (only verified
   rows enter the paper), and the core references.
@@ -448,7 +451,7 @@ not a polished one.
 4. **Files.** With mentor-apaquarto, if installed: four parts (setup,
    theory, report, so-what), one figure-and-table file, Word output.
    Otherwise one manuscript file in `paper/`. `lang` in `main.qmd` is
-   plan.md's manuscript language; dots and paragraphs are written in it.
+   plan.md's writing language; dots and paragraphs are written in it.
 5. **Adversarial pass** with the same file: an Auditor per section as it
    is written (numbers and citations, each citation checked against the
    cited work's full text), then a zero-based Reader and an Opponent on
@@ -473,6 +476,13 @@ would void, and the cost (which phase reopens, what reruns). The author
 decides. If they go ahead, log REOPEN and return to that phase; never
 make it as a polish.
 
+The author may edit the Word file and hand it back (treehouse saves it in
+`paper/returned/` with a text version that keeps tracked changes). Merge
+the edits into the qmd files. Stop and list each edit that changes a
+claim, a number, a citation or the tree; the author decides, as above. The
+rest is merged and polished. If a translation exists, update it after the
+merge, and list the terms the author should check.
+
 Have mentor-testing run Gate 5. Submit, and post the preprint the same day. After a reject,
 send to the next journal within seven days. Map a decision letter to test
 IDs before changing any text.
@@ -480,8 +490,9 @@ IDs before changing any text.
 ## Gates
 
 The five gates are run by mentor-testing (「跑關卡」「跑測試」「稻草人檢查」
-「可以投了嗎」, or the end of a phase), ideally in a fresh chat with only
-the project files. When a gate fails, fix the field it names here, then
+「可以投了嗎」, or the end of a phase), ideally in a fresh context with only
+the project files: a new chat, or in Claude Code a subagent given only
+those files. When a gate fails, fix the field it names here, then
 hand back. In the chat-app pack, `tests.md` is a knowledge file: run the
 gate from it, read only, in a fresh chat if possible. Elsewhere, if
 mentor-testing is not installed, say so once and ask the author to add

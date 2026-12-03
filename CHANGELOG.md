@@ -1,5 +1,20 @@
 # Changelog
 
+## 8.4.0 (2026-12-03)
+- plan.md's `Manuscript language:` becomes `Writing language:`: the
+  language the draft is written in, which may differ from the journal's.
+  The output language is chosen when the Word file is assembled; another
+  language is a translation beside the draft (`paper/main.<code>.qmd` and
+  `<part>.<code>.qmd`), made with mentor-writing. An English paper can
+  then keep a Chinese version, and a Chinese draft can go out in English.
+- Phase 3: the author can hand back the edited Word file (treehouse saves
+  it in `paper/returned/` with a text version that keeps tracked changes).
+  The mentor merges the edits, stops on any edit that changes a claim, a
+  number, a citation or the tree, and updates the translation if one
+  exists.
+- Gates run in a fresh context: a new chat, or in Claude Code a subagent
+  given only the project files.
+
 ## 8.3.2 (2026-12-03)
 - The manuscript language is decided in phase 1, step 6, with the target
   journal, and kept in plan.md's new `Manuscript language:` line (`zh-TW`,
