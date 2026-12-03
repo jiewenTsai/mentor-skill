@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 8.2.0.
+The same files work in **Claude, ChatGPT and Gemini**. Version 8.3.0.
 
 ## What it does
 
@@ -15,7 +15,7 @@ parent + diff → tree → kill leaf → decide → other leaves → report, pyr
               Gate 1              GO / NARROW / PIVOT / STOP       Gates 2, 3    Gate 4 + cold read     Gate 5
 ```
 
-Explore is the sprint: the riskiest test runs first, and after it the author decides to go on, narrow, pivot to the paper the failure points to, or stop; only stop ends a topic. Form only assembles what explore froze, so the draft comes in a day, with an adversarial report, a cold-read report and a gate report. In the adversarial pass, three readers who did not write the draft, each in a new context, test it: a zero-based Reader restates every paragraph and marks lost terms and missing steps, an Auditor traces every number and citation to the report, and an Opponent raises the strongest objection to each verdict. The writer changes only the text, never a frozen decision, in at most two rounds. Refine is the author's: the mentor polishes, and before any change to the tree it shows the log, the tests the change would void and its cost.
+Explore is the sprint: the riskiest test runs first, and after it the author decides to go on, narrow, pivot to the paper the failure points to, or stop; only stop ends a topic. Form only assembles what explore froze, so the draft comes in a day, with an adversarial report, a cold-read report and a gate report. Readers who did not write the text test it twice, each in a new context: before any paragraph is written, a skeleton read of the dots alone checks that they lead to the top and the verdicts; once the draft exists, a zero-based Reader restates every paragraph and marks lost terms and missing steps, an Auditor traces every number to the report and checks every citation against the cited work's full text, and an Opponent raises the strongest objection to each verdict. Each judging reader runs three times, a finding is kept when two runs make it, and the readers run on a different model from the writer when possible. The writer changes only the text, never a frozen decision, in at most two rounds. Refine is the author's: the mentor polishes, and before any change to the tree it shows the log, the tests the change would void and its cost.
 
 0. **Framing** (only when you bring an idea and no parent): mentor-framing proposes two or three of ten framings, after Zuckerman. Each says what readers believe now and what they will believe after your paper, with a draft diff and a draft top.
 1. **Diff**: "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM."
@@ -28,9 +28,9 @@ Things to say: "I have a paper idea", "help me frame this", "I want to fork this
 
 **mentor-framing** (0.1.1) frames an idea before the plan (phase 1): it checks the idea against three pseudo-framings, then proposes framings, each with the reader's belief before and after (a draft top), a draft diff and a draft rule. It can also name the framing of an existing paper. It needs no project files. Say "I have an idea", "is this a paper?", "what is the framing of this paper?".
 
-**mentor-testing** (0.3.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
+**mentor-testing** (0.4.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
 
-**mentor-writing** (0.3.0) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
+**mentor-writing** (0.4.0) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
 
 **mentor-voice** (0.1.0, new) builds that profile. It measures three to five texts the author wrote, then calibrates the profile over a few rounds in which the author edits short samples, and checks whether a passage sounds like the author. The full profile stays private with the author; `examples/voice-profile-example.md` is one author's profile after four rounds, rules only. Say "write like me", "build my voice profile", "does this sound like me".
 
@@ -106,7 +106,7 @@ skills/mentor-testing/
 skills/mentor-writing/
   SKILL.md                     modes: draft, polish, translate, cover letter, reviewer response
   references/writing.md        writing and translation rules
-  references/adversarial.md    the adversarial pass of phase 2: roles, marks, rounds, prompts
+  references/adversarial.md    skeleton read and adversarial pass of phase 2: roles, runs, marks, rounds, prompts
 skills/mentor-voice/
   SKILL.md                     modes: build, calibrate, check, publish rules
   references/voice.md          what a voice profile measures, six warmth moves, calibration

@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, 回覆審稿意見) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.2.0"
+  version: "8.3.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.2.0. One skill, three phases, five gates. Every term is defined
+Version 8.3.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -84,7 +84,7 @@ borrowed: phase 1 is the sprint, and the draft phase 2 makes is the MVP.
 | Phase | Work | Gates |
 |-------|------|-------|
 | 1 Explore (at most 21 days) | Plan the tree (steps 0 to 6), run the kill leaf, decide, run the other leaves, freeze the report, build the pyramid | **1 Framing** before the kill leaf runs; the decision point after it; **2 Report** and **3 Pyramid** to leave |
-| 2 Form (one day) | Assemble the draft from the frozen pyramid: dots, paragraphs, files, adversarial pass, cold read | **4 Draft**, with the cold-read and gate reports |
+| 2 Form (one day) | Assemble the draft from the frozen pyramid: dots, skeleton read, paragraphs, files, adversarial pass, cold read | **4 Draft**, with the cold-read and gate reports |
 | 3 Refine (about a week) | The author edits; the mentor polishes and guards the tree. Submit | **5 Release** |
 
 - Only blocking tests stop the work. Advisory questions are asked once and
@@ -433,21 +433,28 @@ not a polished one.
 1. **Dots.** Under each heading, list the opening sentence of every
    paragraph, each with its dash (a report file and field, or a
    reference). A dot with no dash is cut.
-2. **Paragraphs** with mentor-writing (its `references/writing.md` and the
+2. **Skeleton read** with mentor-writing's `references/adversarial.md`:
+   readers in new contexts see only the title, headings and dots, and say
+   what the paper and each section will claim; the dots change until it
+   matches the top and the verdicts. Structure is fixed here, before any
+   paragraph exists.
+3. **Paragraphs** with mentor-writing (its `references/writing.md` and the
    author's voice profile), one per dot, in this order: results, method
    and theory, discussion, introduction, abstract last.
-3. **Files.** With mentor-apaquarto, if installed: four parts (setup,
+4. **Files.** With mentor-apaquarto, if installed: four parts (setup,
    theory, report, so-what), one figure-and-table file, Word output.
    Otherwise one manuscript file in `paper/`.
-4. **Adversarial pass** with mentor-writing's `references/adversarial.md`:
-   an Auditor per section as it is written, then a zero-based Reader and
-   an Opponent on the whole draft, each in a new context with only its
-   files; the writer answers every finding; at most two rounds. Saved as
-   `paper/adversarial-report.md`.
-5. **Cold read** with mentor-coldread, saved as `paper/coldread-report.md`.
-6. **Gate 4** and the target tests with mentor-testing, saved as
+5. **Adversarial pass** with the same file: an Auditor per section as it
+   is written (numbers and citations, each citation checked against the
+   cited work's full text), then a zero-based Reader and an Opponent on
+   the whole draft, three independent runs each, in new contexts, on a
+   different model from the writer when possible; findings are kept when
+   two of three runs make them. The writer answers every kept finding; at
+   most two rounds. Saved as `paper/adversarial-report.md`.
+6. **Cold read** with mentor-coldread, saved as `paper/coldread-report.md`.
+7. **Gate 4** and the target tests with mentor-testing, saved as
    `paper/gates-report.md`.
-7. Fix text problems and rerun 5 and 6. A missing analysis or missing
+8. Fix text problems and rerun 6 and 7. A missing analysis or missing
    evidence is not fixed here: log REOPEN and go back to phase 1.
 
 ## Phase 3: refine

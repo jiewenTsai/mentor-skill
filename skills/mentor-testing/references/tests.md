@@ -19,7 +19,7 @@ filled when it is marked and logged.
 | 1 Framing | Phase 1 plan written, before the kill leaf runs | K1, S0, S1, S2, S5, S22, F1, T2 and T3 on the OLD row, T6 on the HARM row | L3 |
 | 2 Report | Leaving phase 1: report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
 | 3 Pyramid | Leaving phase 1. Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Outsider read of the pyramid |
-| 4 Draft | Phase 2: each part, then the whole; saved as paper/gates-report.md with the target tests | D1, D2, D3, D11, D14, D18, D22, D23, D24, C3, C5, T1–T6 on new text | D4, L1 |
+| 4 Draft | Phase 2: each part, then the whole; saved as paper/gates-report.md with the target tests | D1, D2, D3, D11, D14, D18, D22, D23, D24, D25, C3, C5, T1–T6 on new text | D4, L1 |
 | 5 Release | End of phase 3, 「可以投了嗎」 | The four submit items, every row of tests.md passing | — |
 
 How-to (software or tutorial) paper: run only S0, S1, M2, D1–D3 and one
@@ -156,12 +156,20 @@ starts with details or caveats. Do not help reword a not-met purpose.
   than their verdicts. Discussion promises nothing beyond the purpose
   verdicts.
 - **D23 Read cold.** In `paper/adversarial-report.md`, the last Reader
-  round ran in a separate context, its claim matches the dot for every
-  paragraph, and no LOST or JUMP is open (status author counts as closed
-  only with the author's reply logged). Not applicable, with the reason,
-  when no separate context could be had.
+  round ran in separate contexts, its claim matches the dot for every
+  paragraph (in at least two of three runs, or in the one run when
+  `runs: 1`), and no kept LOST or JUMP is open (status author counts as
+  closed only with the author's reply logged). Not applicable, with the
+  reason, when no separate context could be had.
 - **D24 Traced.** In the same report, the last Auditor round has no
-  MISMATCH or UNTRACED open, and every strength-3 objection has a status.
+  MISMATCH, UNTRACED, PARTIAL or NOT FOUND open; every NO ACCESS citation
+  is listed for the author and closed only with the author's reply
+  logged; and every kept strength-3 objection has a status.
+- **D25 Skeleton read.** In the same report, the last skeleton round ran
+  in separate contexts before the paragraphs were written, the main
+  answer matches the top, each section point matches its verdict, and no
+  kept LOST or JUMP between dots is open. Not applicable, with the
+  reason, when no separate context could be had.
 - **C3** No unverified claim in the manuscript.
 - **C5** Every reference matches its Crossref record.
 

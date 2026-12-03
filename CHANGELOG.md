@@ -1,5 +1,34 @@
 # Changelog
 
+## 8.3.0 (2026-12-03)
+Four changes to the adversarial method, after a look at how current
+paper-writing agents, automated reviewers, self-correction and debate
+studies, writing centres and proposal reviews test a draft.
+- **Three runs, keep what recurs.** The Skeleton reader, the Reader and
+  the Opponent each run three times per round, independently. A finding is
+  kept when two of three runs make it at the same place; one-run findings
+  are listed as single and do not block (a strength-3 objection is kept
+  from one run). The Auditor runs once and its marks are checked against
+  the source instead of voted. Repeated independent reads are steadier
+  than one read or a writer-critic debate.
+- **A different model for the readers** when the tool allows it, written
+  in the report header. Same model is allowed and noted.
+- **Citations checked against the cited work.** The Auditor opens each
+  cited work's full text and marks the citation SUPPORTED (page or
+  section), PARTIAL, NOT FOUND or NO ACCESS; it never judges from a title
+  or an abstract. PARTIAL brings the sentence down to the source;
+  NOT FOUND and NO ACCESS go to the author.
+- **Skeleton read before the paragraphs.** Phase 2 gets a new step 2:
+  readers see only the title, headings and dots, and state what the paper
+  and each section will claim; the dots change until that matches the top
+  and the verdicts. Structure is fixed before any paragraph exists, so the
+  late pass does not have to catch everything.
+- Readers are not asked which problem matters most; the author ranks the
+  kept findings.
+- mentor-testing 0.4.0: D23 counts matches across runs; D24 adds PARTIAL,
+  NOT FOUND and NO ACCESS; new D25 (skeleton read) in Gate 4.
+  mentor-writing 0.4.0. instructions.md stays at 8000 characters.
+
 ## 8.2.0 (2026-12-03)
 - Phase 2 gets an adversarial pass between the files and the cold read
   (mentor-writing 0.3.0, `references/adversarial.md`). Three readers who

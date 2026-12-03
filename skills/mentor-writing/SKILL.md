@@ -3,17 +3,18 @@ name: mentor-writing
 description: "The writing half of the mentor family. Drafts, polishes and translates academic prose (Chinese and English) for quantitative papers, in the author's own voice when a voice profile exists: plain words, short chains, inverted triangle, then the author's calibrated habits. Use for: 寫這一節, 幫我寫, 潤稿, 翻譯, 中翻英, 英翻中, cover letter, 回覆審稿意見, draft, polish, translate. Building or checking the voice profile (寫得像我, 文風, 這段像不像我) is mentor-voice. Not for planning, gates or status (mentor) or for finding problems in a finished manuscript (mentor-coldread)."
 license: CC-BY-4.0
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   source: "mentor writing rules (6.1.0 references/writing.md); the voice part moved to mentor-voice in 0.2.0"
 ---
 
 # Mentor writing
 
-Version 0.3.0. The aim is prose that sounds like the author, a little
+Version 0.4.0. The aim is prose that sounds like the author, a little
 warmer than a typical methods paper. Avoiding the marks of machine text
 is a final check, not the aim. Writing rules are in
-`references/writing.md`. In mentor's phase 2 the draft is then tested by
-readers who did not write it, following `references/adversarial.md`. The author's voice profile is built and
+`references/writing.md`. In mentor's phase 2 the dots and then the draft are
+tested by readers who did not write them, following
+`references/adversarial.md`. The author's voice profile is built and
 calibrated by mentor-voice; this skill reads it.
 
 ## Before writing
