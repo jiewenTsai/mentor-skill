@@ -13,6 +13,7 @@ Moving an old project).
 <project>/
   plan.md  log.md  tests.md  reviewer-notes.md  status.yaml
   author-notes.md             notes from the author to every skill
+  placement.yaml              where the author puts each object (see Objects)
   framings.md                 mentor-framing: the ten lines and the candidates
   report/                     the current report version, at the top
     VERSION                   first line: the version, e.g. v1.2
@@ -116,6 +117,26 @@ The author's text, one or more lines.
 - Never change or delete the author's text or a reply; never renumber.
   New notes from a session's own talk with the author are not written
   here; they go to log.md as usual.
+
+## placement.yaml
+
+Where the author wants each figure, table and formula, one line per
+object (a tool such as treehouse writes it):
+
+```
+fig-steps: main         # in the body
+tbl-items: appendix     # in the appendix
+eq-score: off           # left out of the paper; stays in report/
+```
+
+- Keys are object labels, or a figure's file stem. An object not listed
+  is placed by the skill, as before.
+- The author's choice wins. Whenever the paper is written, revised or
+  assembled, make it match: move the object, and its citations in the
+  text, to the body or the appendix; drop an off object and every
+  reference to it. Log each move as a CHANGE (part: paper).
+- Never write this file; ask the author when a choice breaks a claim
+  (an off figure that the takeaway rests on).
 
 ## status.yaml
 

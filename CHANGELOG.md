@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.9.0 (2026-12-04)
+- Placement: `placement.yaml` holds the author's choice for each figure,
+  table and formula: main (the body), appendix, or off (left out of the
+  paper, kept in report/). treehouse writes it; skills make the paper
+  match and never write it (files.md; mentor-writing 0.4.5).
+
 ## 8.8.0 (2026-12-04)
 - Author notes: `author-notes.md` holds short notes from the author
   (treehouse has a tab for them). Every skill reads it at the start of a

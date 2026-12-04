@@ -3,7 +3,7 @@
 [English](README.md) | **繁體中文**
 
 一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
-同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 8.8.0。
+同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 8.9.0。
 
 ## 它做什麼
 
