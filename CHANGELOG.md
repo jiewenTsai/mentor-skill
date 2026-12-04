@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.11.2 (2026-12-05)
+- placement.yaml (files.md, mentor-writing): algorithms and code listings
+  are placed too, like figures, tables and formulas. Only a labelled
+  object can be placed, so every table, algorithm and code listing in the
+  draft gets a label (`::: {#tbl-x}`, `::: {#alg-x}`, `::: {#lst-x}`).
+  mentor-writing 0.4.6.
+
 ## 8.11.1 (2026-12-05)
 - Tidy (files.md): the 300-line mark counts lines outside tables, and a
   table row is never a long line. A long test table is current content.

@@ -156,17 +156,20 @@ The author's text, one or more lines.
 
 ## placement.yaml
 
-Where the author wants each figure, table and formula, one line per
-object (a tool such as treehouse writes it):
+Where the author wants each figure, table, formula, algorithm and code
+listing, one line per object (a tool such as treehouse writes it):
 
 ```
 fig-steps: main         # in the body
 tbl-items: appendix     # in the appendix
 eq-score: off           # left out of the paper; stays in report/
+lst-fit: appendix       # code shown in the paper
 ```
 
-- Keys are object labels, or a figure's file stem. An object not listed
-  is placed by the skill, as before.
+- Keys are object labels, or a figure's file stem. Only a labelled
+  object can be placed: give every table, algorithm and code listing in
+  the draft a label (`::: {#tbl-x}`, `::: {#alg-x}`, `::: {#lst-x}`
+  around it). An object not listed is placed by the skill, as before.
 - The author's choice wins. Whenever the paper is written, revised or
   assembled, make it match: move the object, and its citations in the
   text, to the body or the appendix; drop an off object and every
