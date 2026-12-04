@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 8.9.0.
+The same files work in **Claude, ChatGPT and Gemini**. Version 8.10.0.
 
 ## What it does
 
@@ -20,7 +20,7 @@ Explore is the sprint: the riskiest test runs first, and after it the author dec
 0. **Framing** (only when you bring an idea and no parent): mentor-framing proposes two or three of ten framings, after Zuckerman. Each says what readers believe now and what they will believe after your paper, with a draft diff and a draft top.
 1. **Diff**: "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM."
 2. **Read the parent first**: does its design already cover your conditions? No diff, no paper.
-3. **Hypothesis tree**: one arguable top claim, two to four sub-claims, and the riskiest cheap test run first. Thresholds are optional notes in the log, kept to stop a near miss being read as a pass. Two rules hold whatever the order of work: report every run, and never write a result found afterwards as predicted.
+3. **Hypothesis tree**: one arguable top claim, two to four sub-claims, and the riskiest cheap test run first. Each leaf fixes before it runs what fails it: a threshold, a direction, or nothing (describe only, which supports no claim). Its verdict is read by a pass that did not run it. Two rules hold whatever the order of work: report every run, and never write a result found afterwards as predicted.
 4. **Gates**: run by mentor-testing; every test is pass/fail from your files; only blocking tests stop you.
 5. **Writing**: handed to mentor-writing (below).
 

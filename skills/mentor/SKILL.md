@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.9.0"
+  version: "8.10.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.9.0. One skill, three phases, five gates. Every term is defined
+Version 8.10.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -261,7 +261,12 @@ sample sized to the thresholds, failed runs (counted, not dropped)
 - Every qualifier and comparison in the top ("not A but B", "under C",
   "otherwise") is varied by some leaf. One cheap leaf at a single level is
   enough only for a qualifier the author did not name.
-- A threshold is optional. When the author has one, it names what is
+- Every leaf's `kill if:` takes one of three forms, fixed before it runs:
+  a threshold; a direction (which way, in which cells, fails the leaf);
+  or `none (describe only)`. Only a threshold or a direction leaf can
+  support the top or a sub-claim; a describe-only leaf is background and
+  its result is never written as a finding. When the author has no
+  number, offer a direction; never invent a number. A threshold names what is
   measured, in the reader's units, and over
   which cases (every cell, or a named subset). When the top claims absence
   or agreement, name a negligible range in the reader's practical unit,
@@ -272,7 +277,7 @@ sample sized to the thresholds, failed runs (counted, not dropped)
   named as such. Size the replications or sample so the interval (or
   Monte Carlo error) is narrow against that range, about a quarter of
   its width, never wider than it.
-- A leaf with a threshold has three outcomes: pass, fail, and
+- A threshold or direction leaf has three outcomes: pass, fail, and
   inconclusive (the interval crosses the threshold). An inconclusive leaf
   is not a pass; its ghost row says what the paper claims then. A
   one-sided or direction-only leaf is inconclusive when its interval
@@ -342,7 +347,7 @@ sample sized to the thresholds, failed runs (counted, not dropped)
 Usual sub-claims by paper type: `references/psychometrics.md`.
 
 **4. Ghost deck.** One row per leaf: the caption with numbers blank, the
-threshold, and what the paper becomes if the leaf fails (a technical note,
+`kill if:`, and what the paper becomes if the leaf fails (a technical note,
 a narrower claim, or nothing) or is inconclusive.
 
 **5. The rule.** One sentence: who does what differently, written as a rule
@@ -367,7 +372,7 @@ one block:
 ```
 Hand-over to Gate 1
 Top: [the author's sentence]
-Kill leaf: [leaf, cell, threshold if any]
+Kill leaf: [leaf, cell, kill if]
 Unchecked rows: [OLD, HARM, template ... or none]
 Assumed values: [field: value ... or none]
 Bring: plan.md, log.md, tests.md, reviewer-notes.md, the parent PDF
@@ -402,12 +407,16 @@ early, and a line in the hidden reason.
 For each leaf, kill leaf first, then lowest confidence first:
 1. Name the report file and its columns.
 2. Write the analysis program. One program may feed several leaves.
-3. Run it (log a NOTE when a long run starts). Read the leaf's checks
-   first; if one fails, the run is void.
-4. Put the result beside the threshold: passed, failed or inconclusive.
-   Log a NOTE. A leaf with no threshold is read and described, not
-   graded. A condition or criterion added after seeing the result is
-   logged as REREAD and named as such in the report.
+3. Run it (log a NOTE when a long run starts) and write the numbers to
+   the report. The run's log line names the file and columns, never a
+   verdict.
+4. The verdict is read in another pass: the author, mentor-testing, or a
+   fresh subagent given only the leaf's `kill if:` and `checks:` lines
+   and the named report columns, not the run or its reasoning. It reads
+   the checks first (a failed check voids the run), then writes passed,
+   failed or inconclusive, or described for a describe-only leaf, in a
+   NOTE whose who is that reader. A condition or criterion added after
+   seeing the result is logged as REREAD and named as such in the report.
 5. If it failed or is inconclusive, do what its ghost row says. Narrowing
    the claim after the run is fine and often the better paper; the paper
    then claims the narrower thing, as found, not as a pass of the
@@ -657,6 +666,7 @@ after a decision letter, and
 - Do not let an unverified claim into the manuscript.
 - Do not write the author's top, verdicts or thresholds as final text.
 - Do not add text because "a reviewer might ask".
-- Do not grade what you just built in the same pass.
+- Do not grade what you just built, or read the verdict of a run you just
+  made, in the same pass.
 - Do not put the hidden reason or anything from a private profile into the
   paper or any file that leaves the author.

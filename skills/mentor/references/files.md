@@ -82,7 +82,9 @@ The tree sits under a heading `### 3. Hypothesis tree`, as in the
 template: `TOP: ...`; a sub-claim line starts with its number (`1 ...
 confidence: low`); a leaf line is indented and starts with its id and
 `test:` (`  1a test: ...   KILL LEAF`); its `kill if:`, `checks:` and
-`object:` lines follow, indented. Notes in a field go after it in
+`object:` lines follow, indented. `kill if:` holds a threshold, a
+direction (`direction: ...`), or `none (describe only)`; it is never
+left empty. Notes in a field go after it in
 parentheses; never put a second value on the line.
 
 ## log.md

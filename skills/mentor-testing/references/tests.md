@@ -59,7 +59,7 @@ Gate | ID | Test | Object tested | Status | Evidence file
 
 - **K1 Kill condition.** plan.md names the kill leaf (the cheapest test
   most likely to end the paper, run first) and what the paper becomes if
-  it fails. A threshold is optional and, when there is one, is logged.
+  it fails. Its `kill if:` is filled and logged.
 - **S0 Day One Answer.** One sentence, written by the author, stating both
   the claim and the question it answers. A reader could say "I disagree".
 - **S1 Parent.** Exactly one parent. Other core papers (five at most) each
@@ -75,8 +75,9 @@ Gate | ID | Test | Object tested | Status | Evidence file
   sub-claims, each a statement with a confidence. Every qualifier (glossary) and
   comparison in the top is varied by a named leaf. Every leaf has a test,
   one object, a ghost row covering fail and inconclusive, and named
-  checks. A threshold is optional; when there is one, it names the
-  quantity, units, cases and its source. When the top claims absence or
+  checks. Every leaf's `kill if:` is a threshold, a direction or none
+  (describe only); a threshold names the quantity, units, cases and its
+  source. A sub-claim held up only by describe-only leaves fails. When the top claims absence or
   agreement, a negligible range is named. Every quantity a threshold uses
   is defined in the Quantities line of plan.md. The design
   block is filled. Fail on: a branch written as a question, an undefined
@@ -106,8 +107,9 @@ test matters.
 ## Gate 2: report
 
 - **K2 Kill leaf first.** The frozen report has the kill leaf's result
-  (beside its threshold, if one was logged), and log.md shows it ran
-  first. Every run in log.md appears in the report, and every REREAD is
+  beside its `kill if:`, and log.md shows it ran first. Each verdict
+  line's who is not the pass that ran the leaf (the author,
+  mentor-testing or a fresh reader). Every run in log.md appears in the report, and every REREAD is
   named there.
 - **K3 Real data.** One real dataset run with OLD and NEW, showing which
   decision differs. Which one is right is shown where the truth is known

@@ -1,5 +1,19 @@
 # Changelog
 
+## 8.10.0 (2026-12-05)
+- Every leaf's `kill if:` is required, in one of three forms fixed before
+  the run: a threshold, a direction, or `none (describe only)`. Only a
+  threshold or direction leaf can support the top or a sub-claim; a
+  describe-only leaf is background. Never invent a number when the author
+  has none; offer a direction.
+- Verdicts are read in another pass: the run writes numbers to the
+  report and names the file and columns; the author, mentor-testing or a
+  fresh subagent given only the leaf's `kill if:`, `checks:` and those
+  columns writes passed, failed or inconclusive. mentor-testing 0.8.0:
+  K1 and S22 need a filled `kill if:`, S22 fails a sub-claim held up only
+  by describe-only leaves, K2 fails a verdict written by the pass that
+  ran the leaf.
+
 ## 8.9.0 (2026-12-04)
 - Placement: `placement.yaml` holds the author's choice for each figure,
   table and formula: main (the body), appendix, or off (left out of the

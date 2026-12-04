@@ -36,9 +36,9 @@ old plan.md files. Read them as the term on their row.
 | Qualifier | A condition in the top that limits where the claim holds and that the design can vary: "under C", "for short tests", "when n < 200", or a comparison ("not A but B"). A scope the design cannot vary (one test, one population) is the boundary, not a qualifier | |
 | Issue tree | A chat-only sketch of open questions, used when the author cannot yet write the top. Never in plan.md | |
 | Sub-claim | A statement that must be true for the top to hold | Branch |
-| Leaf | One test built to overturn its sub-claim, with one object and one kill threshold | |
+| Leaf | One test built to overturn its sub-claim, with one object and one `kill if:` | |
 | Confidence | The author's guess that a sub-claim holds: low, medium, high | |
-| Kill threshold | Optional. Logged before the run when the author has one: the quantity, in the reader's units, over which cases, that fails the leaf. An internal record, not evidence for reviewers | Kill criterion |
+| Kill threshold | One of the three forms of a leaf's `kill if:`, fixed before the run: the quantity, in the reader's units, over which cases, that fails the leaf. The others are a direction, or none (describe only). An internal record, not evidence for reviewers | Kill criterion |
 | Negligible range | An interval in the reader's units no user would act on. A result inside it is evidence of no difference | |
 | Threshold source | Why a threshold sits where it does: the smallest change a reader would act on, a precision target, or a named convention | |
 | Inconclusive | The third outcome of a leaf: the interval crosses the threshold. Not a pass. Its ghost row says what the paper claims then | |
