@@ -6,6 +6,9 @@
   a note. A display formula the text refers to is labelled
   `$$ ... $$ {#eq-label}` and has a card of that label. D20 checks both
   (mentor-testing 0.6.1).
+- Inline math: every symbol in the text is `$...$` LaTeX, never plain
+  text or Unicode such as `c_ik` or a Greek letter with `_i`
+  (mentor-writing 0.4.3, files.md).
 
 ## 8.7.0 (2026-12-04)
 - Rigor: plan.md's Rigor line (strict, standard, light) says how strict

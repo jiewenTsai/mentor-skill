@@ -143,6 +143,8 @@ The derivation in LaTeX ($$ ... $$), or the algorithm in numbered steps.
   `: Caption {#tbl-label apa-note="..."}`, or code chunks with
   `#| label:` and `#| apa-note:`. Images: `![Caption](../figures/x.png){#fig-x apa-note="..."}`.
 - Math is LaTeX: `$...$` inline, `$$...$$` on its own lines for display.
+  Every symbol in the text is inline math (`$\lambda_i$`, `$c_{ik}$`),
+  never plain text or Unicode (`λ_i`, `c_ik`).
   A display formula that the text refers to has a label after it,
   `$$ ... $$ {#eq-label}`, and a card of the same label with its symbols.
 
