@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.8.0 (2026-12-04)
+- Author notes: `author-notes.md` holds short notes from the author
+  (treehouse has a tab for them). Every skill reads it at the start of a
+  session, answers each open note under it (`> Claude date: ...`) and
+  sets it done, cannot or kept; a kept note is a standing rule for all
+  later work. mentor-testing 0.7.0 adds F1: open notes are reported, and
+  block at Gates 4 and 5 with any kept note the draft breaks
+  (mentor-writing 0.4.4, mentor-framing 0.2.1).
+
 ## 8.7.1 (2026-12-04)
 - Objects: an equation card lists what each symbol means (`symbols:`, one
   `symbol: meaning` line each); every figure and table has a caption and

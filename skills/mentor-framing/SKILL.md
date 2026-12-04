@@ -3,13 +3,13 @@ name: mentor-framing
 description: "The framing part of the mentor family. Turns a research idea into a framing: what readers believe now and what they will believe after the paper. Uses ten framings after Zuckerman, adapted to quantitative methods and psychometrics, and first checks the idea against three pseudo-framings (literature has overlooked, open the black box, literature-based puzzle). Each candidate comes with a draft takeaway (the top of the hypothesis tree), a draft diff and a draft rule. Also names the framing of an existing paper. Use for: framing, 我有一個想法, 這算一篇論文嗎, 這個想法值得寫嗎, 貢獻是什麼, 怎麼定調, 讀者會帶走什麼, takeaway, is this a paper, what is the contribution, what is the framing of this paper. Building the plan from the chosen framing is mentor (phase 1)."
 license: CC-BY-4.0
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   source: "station 1, step 0 of mentor 7.1.0; framings after Zuckerman, On genre (2015, revised 2017)"
 ---
 
 # Mentor framing
 
-Version 0.2.0. A framing says what the reader believes now and what they
+Version 0.2.1. A framing says what the reader believes now and what they
 will believe after reading. It decides whether a paper is worth reading.
 The ten framings, the three pseudo-framings and their methods versions
 are in `references/framings.md`.
@@ -71,6 +71,9 @@ framing, the parent wins: say that the framing changed.
 
 - Write project files only where mentor's `references/files.md` puts
   them, in its form; a tool that shows the project reads nothing else.
+- Read `author-notes.md` first. Kept notes are the author's standing
+  rules for this work; answer an open note about the text as files.md
+  says.
 - The author writes the top. Offer options; never write it as final.
 - Every framing needs a HARM: a decision or reading that the reader's
   current belief gets wrong. "Not studied yet" is never one.

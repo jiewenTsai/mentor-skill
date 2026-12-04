@@ -24,6 +24,10 @@ filled when it is marked and logged.
   lines, the current report at the top of `report/` with VERSION, object
   cards, the draft in `paper/`. A file kept elsewhere fails with where it
   should go; the gate's other tests still run on the file found.
+- **F1 Author notes** (every gate). Every note in `author-notes.md` has a
+  status other than open, and what the gate tests keeps every kept note.
+  An open note is reported at Gates 1 to 3; at Gates 4 and 5 it blocks,
+  and so does a kept note the draft breaks (quote the note and the line).
 
 ## Gate map
 

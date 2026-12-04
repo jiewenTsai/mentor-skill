@@ -3,13 +3,13 @@ name: mentor-testing
 description: "The testing half of the mentor family. Runs the five gates on a paper built with the mentor skill: reads plan.md, log.md, tests.md, the report and the draft, and returns pass or fail per test with the reason and the one field to change. Never rewrites what it tests. Use for: 跑關卡, 跑測試, 稻草人檢查, 可以投了嗎, run the gates, Gate 1, straw-man check, can I submit, and mapping a decision letter to tests. Building the plan, tree and report is mentor; a reviewer-style read of a finished manuscript (冷讀, 校稿) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "0.6.1"
+  version: "0.7.0"
   source: "Test mode and references/tests.md of mentor 7.1.0; the gates and tests are unchanged"
 ---
 
 # Mentor testing
 
-Version 0.6.1. mentor builds the objects of a paper; this skill tests
+Version 0.7.0. mentor builds the objects of a paper; this skill tests
 them. Keeping the two apart is mentor's fourth principle: never grade an
 object in the same pass that built it. Every test is defined once in
 `references/tests.md`. Terms follow mentor's `references/glossary.md`.
@@ -32,7 +32,7 @@ smaller model does that well at a fraction of the cost.
 
 ## What it reads and writes
 
-- Reads plan.md, log.md, tests.md, reviewer-notes.md, `report/`,
+- Reads plan.md, log.md, tests.md, reviewer-notes.md, author-notes.md, `report/`,
   `paper/` and the parent PDF, at the places mentor's
   `references/files.md` gives; F0 checks that they are there.
 - Writes only: TEST and NOTE lines in log.md (who = test); in tests.md,

@@ -12,6 +12,7 @@ Moving an old project).
 ```
 <project>/
   plan.md  log.md  tests.md  reviewer-notes.md  status.yaml
+  author-notes.md             notes from the author to every skill
   framings.md                 mentor-framing: the ten lines and the candidates
   report/                     the current report version, at the top
     VERSION                   first line: the version, e.g. v1.2
@@ -91,6 +92,30 @@ DECISION, CHANGE, FREEZE, REOPEN, REREAD, TEST, NOTE, STATUS, SKIP,
 WITHDRAW. A pipe inside a field is written `\|`. Parts used by tools:
 `leaf 2a` (a leaf), `plan.framing`, `plan.rigor`, `step.<id>` (SKIP). A
 wrong line is taken back by a WITHDRAW line, never edited.
+
+## author-notes.md
+
+Short notes the author writes for whoever works on the project next (a
+tool such as treehouse adds them). Each note:
+
+```
+## A3 | 2026-12-04 | open
+The author's text, one or more lines.
+
+> Claude 2026-12-04: what was done, or why it cannot be.
+> author 2026-12-05: a follow-up; the note is open again.
+```
+
+- Status is one of open, done, cannot, kept. kept is a standing rule
+  (「以後都…」): it binds every later step, writing above all.
+- Read this file at the start of every session, before any other step.
+  Answer every open note in that session: do it, or say why not, in one
+  `> Claude YYYY-MM-DD:` line under it (more lines start with `>`), and
+  set the status. A note that would change a claim, a number or the tree
+  is asked about first and stays open until the author answers.
+- Never change or delete the author's text or a reply; never renumber.
+  New notes from a session's own talk with the author are not written
+  here; they go to log.md as usual.
 
 ## status.yaml
 

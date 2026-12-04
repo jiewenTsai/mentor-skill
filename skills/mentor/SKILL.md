@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.7.1"
+  version: "8.8.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.7.1. One skill, three phases, five gates. Every term is defined
+Version 8.8.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -599,7 +599,7 @@ file exists.
 `references/files.md` is the full layout and every line format; read it
 before writing a project file, and in an existing project, check it first
 (its last section says how to move an old project). The project folder holds `plan.md`, `log.md`, `tests.md`,
-`reviewer-notes.md`, `status.yaml`, `report/` and `paper/`, `reviews/`
+`reviewer-notes.md`, `author-notes.md` once the author writes a note, `status.yaml`, `report/` and `paper/`, `reviews/`
 after a decision letter, and
 `figures/` with `report/figdata/` once the first figure is made,
 `report/objects/` once the first object card is written (the draft, with
@@ -607,7 +607,9 @@ after a decision letter, and
 `templates/` (`tests-template.md` becomes `tests.md`). Create `report/` and
 `paper/` empty.
 
-- Read plan.md and log.md at the start of every session.
+- Read plan.md and log.md at the start of every session, and
+  `author-notes.md` if there is one: answer its open notes and keep its
+  kept ones (files.md, author-notes.md).
 - log.md: one line per entry, append only:
   `YYYY-MM-DD | TYPE | part | what | why or evidence | who`.
   TYPE is DECISION, CHANGE, FREEZE, REOPEN, REREAD, TEST, NOTE, STATUS,
