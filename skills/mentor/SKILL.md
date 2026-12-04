@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.11.0"
+  version: "8.11.1"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.11.0. One skill, three phases, five gates. Every term is defined
+Version 8.11.1. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The

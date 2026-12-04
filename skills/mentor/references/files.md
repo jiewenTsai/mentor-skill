@@ -112,7 +112,8 @@ path that led there is history and lives elsewhere.
 - log.md is never shortened, but each line stays short (about 200
   characters); detail goes in a file the line names.
 - **Tidy** (整理檔案). When plan.md or tests.md passes about 300 lines
-  or holds a line of over 1000 characters,
+  outside its tables, or holds a line of over 1000 characters that is not
+  a table row,
   when a dated copy or a backup folder sits in the project, or when the
   author asks: list each move (from, to, why), ask the author once, then
   move. Replaced plan or test text goes to the two archives; dated

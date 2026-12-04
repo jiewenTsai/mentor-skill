@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.11.1 (2026-12-05)
+- Tidy (files.md): the 300-line mark counts lines outside tables, and a
+  table row is never a long line. A long test table is current content.
+
 ## 8.11.0 (2026-12-05)
 - Current and history (files.md): plan.md and tests.md hold only what
   holds now. Replaced plan text moves to `plan-archive.md`; a rerun
