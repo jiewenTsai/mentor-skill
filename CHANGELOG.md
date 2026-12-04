@@ -1,5 +1,10 @@
 # Changelog
 
+## 8.11.3 (2026-12-05)
+- placement.yaml (files.md): a table right after another table is
+  labelled by an anchor line `[]{#x}`, not a div, so Word keeps the two
+  apart; a label that must not be numbered avoids `tbl-` and `lst-`.
+
 ## 8.11.2 (2026-12-05)
 - placement.yaml (files.md, mentor-writing): algorithms and code listings
   are placed too, like figures, tables and formulas. Only a labelled

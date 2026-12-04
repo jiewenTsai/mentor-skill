@@ -169,7 +169,12 @@ lst-fit: appendix       # code shown in the paper
 - Keys are object labels, or a figure's file stem. Only a labelled
   object can be placed: give every table, algorithm and code listing in
   the draft a label (`::: {#tbl-x}`, `::: {#alg-x}`, `::: {#lst-x}`
-  around it). An object not listed is placed by the skill, as before.
+  around it). A table that directly follows another table takes an
+  anchor line, `[]{#x}`, just before it instead: a div would remove the
+  paragraph that keeps the two apart in Word. A label that must not be
+  numbered (an appendix table, a part of another table) avoids Quarto's
+  `tbl-`, `lst-` prefixes: `apptbl-A4`, `code-A4`. An object not listed
+  is placed by the skill, as before.
 - The author's choice wins. Whenever the paper is written, revised or
   assembled, make it match: move the object, and its citations in the
   text, to the body or the appendix; drop an off object and every
