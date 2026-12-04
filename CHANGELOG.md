@@ -5,9 +5,12 @@
   holds now. Replaced plan text moves to `plan-archive.md`; a rerun
   changes rows of tests.md in place and a new version moves the old table
   to `tests-archive.md`; gate, cold-read and adversarial reports are
-  overwritten each run. log.md lines stay short (about 200 characters).
+  overwritten each run. A field (Gate notes, `next` in status.yaml)
+  holds its current value only. log.md lines stay short (about 200
+  characters).
   No backup copies: treehouse keeps each file as it was before every turn.
-- Tidy (整理檔案): past about 300 lines, or with dated copies or backup
+- Tidy (整理檔案): past about 300 lines or a line of over 1000
+  characters, or with dated copies or backup
   folders in the project, list the moves, ask once, then move into the
   archives or `archive/<date>/`; never delete. Moving an old project now
   moves instead of copying.

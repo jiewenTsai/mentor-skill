@@ -105,9 +105,14 @@ path that led there is history and lives elsewhere.
   in `paper/gates-report.md`, which each run overwrites, as each cold read
   and adversarial pass overwrites its own report. A new tests.md version
   moves the old table to `tests-archive.md`.
+- A field holds its current value only: the Gate notes in plan.md and
+  `next` in status.yaml are rewritten, not extended with "the old note
+  was ...". The old value moves to `plan-archive.md`; log.md already
+  records when it changed.
 - log.md is never shortened, but each line stays short (about 200
   characters); detail goes in a file the line names.
-- **Tidy** (整理檔案). When plan.md or tests.md passes about 300 lines,
+- **Tidy** (整理檔案). When plan.md or tests.md passes about 300 lines
+  or holds a line of over 1000 characters,
   when a dated copy or a backup folder sits in the project, or when the
   author asks: list each move (from, to, why), ask the author once, then
   move. Replaced plan or test text goes to the two archives; dated
