@@ -163,7 +163,13 @@ starts with details or caveats. Do not help reword a not-met purpose.
   card or in the draft (apa-note).
 - **D21 Labels and verdicts.** Every heading and object has a label and a
   verdict. Each verdict matches the frozen report. A verdict that differs
-  from its ghost row has a log entry.
+  from its ghost row has a log entry. The headings follow the tree
+  (mentor-writing, writing.md, Headings follow the tree): each sub-claim
+  has its `##` with `{#claim-N}`, each leaf its `###` with `{#leaf-Na}`
+  when its sub-claim shows two or more, in tree order; no Theory or
+  Results heading without an id; a label is a topic, not a verdict; at
+  most one body figure or table per lowest heading. treehouse lists what
+  does not match.
 
 ## Gate 4: draft
 

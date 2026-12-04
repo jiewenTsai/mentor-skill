@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.11.3"
+  version: "8.12.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.11.3. One skill, three phases, five gates. Every term is defined
+Version 8.12.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -473,10 +473,13 @@ Phase 2 only assembles, so everything it needs is fixed here:
 - the pyramid, built from the tree: the top with its verdict becomes the
   Answer; each empirical sub-claim becomes a Results heading; the design
   block becomes Method; HARM becomes the complication of the
-  introduction; failed or inconclusive leaves become Limitations. Every
-  heading and every figure or table has a label (what is printed) and a
-  verdict (the answer sentence, printed first in its section or where the
-  object is first cited);
+  introduction; failed or inconclusive leaves become Limitations. The
+  headings follow the tree one level per tree level: `##` per sub-claim
+  (`{#claim-N}`), `###` per leaf when a sub-claim has several
+  (`{#leaf-Na}`), in tree order (mentor-writing, writing.md). Every
+  heading and every figure or table has a label (a short topic, printed)
+  and a verdict (the answer sentence, printed first in its section or
+  where the object is first cited);
 - the writing language in plan.md, set in step 6 (ask now if empty);
 - the terms table (one name per object);
 - the claims table, each row with a source and a status (only verified

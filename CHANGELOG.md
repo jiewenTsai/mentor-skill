@@ -1,5 +1,17 @@
 # Changelog
 
+## 8.12.0 (2026-12-05)
+- Headings follow the tree (mentor-writing writing.md, mentor SKILL.md,
+  D21): `#` is a template section; under Theory and Results one `##` per
+  sub-claim (`{#claim-N}`) and one `###` per leaf when a sub-claim shows
+  several (`{#leaf-Na}`), in tree order; Method has a `##` per study;
+  Discussion's conclusion, recommendation and limitations carry `{#top}`,
+  `{#rule}`, `{#limits}`. A label is a short topic and the verdict is the
+  first sentence, never the heading. At most one body figure or table per
+  lowest heading; appendix objects do not count. A `#` section with no
+  lead paragraph has 「—」 as its verdict. The pyramid table's last column
+  is Node. mentor-writing 0.5.0, mentor-testing 0.8.2.
+
 ## 8.11.3 (2026-12-05)
 - placement.yaml (files.md): a table right after another table is
   labelled by an anchor line `[]{#x}`, not a div, so Word keeps the two

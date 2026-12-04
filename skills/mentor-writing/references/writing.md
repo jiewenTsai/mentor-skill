@@ -83,9 +83,43 @@ Infer the mode from the input language and goal.
 | The rule and supporting purposes | Discussion headings |
 | Failed or inconclusive leaves | Limitations |
 
+### Headings follow the tree
+
+One heading level per tree level, so a reader who knows the tree knows
+the headings, and the other way round.
+
+| Level | What it is | Id (not printed) |
+|-------|------------|------------------|
+| `#` | A section of the template, in its order (Introduction, Theory, Method, Results, Discussion, Appendix). Not a tree node | none |
+| `##` under Theory or Results | One per sub-claim, in tree order: logical ones under Theory, empirical ones under Results | `{#claim-2}` |
+| `###` under a sub-claim | One per leaf, in tree order, only when the sub-claim shows two or more leaves in the body. A sub-claim with one leaf has no `###` | `{#leaf-2a}` |
+| `##` under Method | One per study or design block | none |
+| `##` under Discussion | Conclusion (the top), recommendation (the rule), limitations | `{#top}`, `{#rule}`, `{#limits}` |
+
+- Several studies: Method has one heading per study. Results still follow
+  the sub-claims; a leaf heading names its study when that helps
+  (「研究一：…」).
+- No heading under Theory or Results without an id. What no leaf needs
+  goes to the appendix.
+- A dropped leaf has no Results heading. It is reported under
+  Limitations or in an appendix section that keeps its `{#leaf-1b}`.
+- The label is the topic: a short noun phrase, at most about 20 Chinese
+  characters or 8 English words, with no comma clause. The verdict is the
+  first sentence under it, never the heading. No two headings share a
+  phrase.
+- Numbering (壹、一、（一）, 1, 1.1) is the template's; it is not part
+  of the label.
+- Each lowest heading carries at most one figure or table of the body.
+  Appendix objects do not count.
+- A `#` section with no paragraph before its first `##` has no verdict of
+  its own: write「—」in the pyramid table, never a copy of the first
+  `##`'s sentence.
+- The pyramid table has one row per heading and one per object. Level is
+  1, 2, 3, para or object. The last column holds one node: TOP, a
+  sub-claim number, a leaf id, design, rule, limits or HARM. treehouse
+  checks the draft's headings against the tree and this table.
 - Theory is derived backwards from the leaves. What no leaf needs goes to
   a handout or appendix.
-- Each lowest heading carries at most one figure or table.
 - Check: the Results verdicts alone say whether the top holds.
 - The citable rule appears in the same words in the title or subtitle, the
   last sentence of the abstract, the first paragraph of the discussion and

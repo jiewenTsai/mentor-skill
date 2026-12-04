@@ -99,8 +99,8 @@ Citable rule (final wording):
 Template profile: [section order, heading style, paragraphs and words per section, figures and tables, abstract form, references]
 
 ### Pyramid
-| Section | Level | Label (printed) | Verdict (first sentence) | Object | Leaf or purpose |
-|---------|-------|-----------------|--------------------------|--------|-----------------|
+| Section | Level | Label (printed) | Verdict (first sentence) | Object | Node |
+|---------|-------|-----------------|--------------------------|--------|------|
 
 ### Terms
 | Object | Name | Symbol |
