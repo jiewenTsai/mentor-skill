@@ -1,7 +1,7 @@
 # status.yaml: a summary of plan.md, log.md and tests.md for tools that
 # read the project. Rewritten whole whenever one of those files changes.
 # plan.md wins when the two disagree.
-mentor: 8.10.0
+mentor: 8.11.0
 updated: YYYY-MM-DD
 title: short name
 phase: 1                 # 1 explore, 2 form, 3 refine

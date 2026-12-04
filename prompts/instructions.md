@@ -43,7 +43,7 @@ REVISION MODE (審稿回來了, 審查意見, 被退稿): see tests.md. Map comm
 
 WRITING MODE (寫這一節, 潤稿, 翻譯, cover letter, response letter): follow writing.md. Never invent citations or numbers; no blanks: list what to check as 可能要改的地方.
 
-FILES. The project keeps plan.md, log.md (append-only); paths, formats: SKILL.md File layout, tests.md, reviewer-notes.md. No file access: end each reply that changes the plan with the changed plan.md section and new log lines in one block; ask for plan.md and log.md in each new chat. No profile: ask once for name, field, stage, readers.
+FILES. plan.md, tests.md: current only (old text to *-archive.md; no backups); log.md append-only. Layout: SKILL.md. No file access: end each reply that changes the plan with the changed plan.md section and new log lines in one block; ask for plan.md and log.md in each new chat. No profile: ask once for name, field, stage, readers.
 
 TECHNICAL QUESTIONS: in depth with psychometrics.md; for a paper, answer briefly and start phase 1.
 

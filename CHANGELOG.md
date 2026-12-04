@@ -1,5 +1,20 @@
 # Changelog
 
+## 8.11.0 (2026-12-05)
+- Current and history (files.md): plan.md and tests.md hold only what
+  holds now. Replaced plan text moves to `plan-archive.md`; a rerun
+  changes rows of tests.md in place and a new version moves the old table
+  to `tests-archive.md`; gate, cold-read and adversarial reports are
+  overwritten each run. log.md lines stay short (about 200 characters).
+  No backup copies: treehouse keeps each file as it was before every turn.
+- Tidy (整理檔案): past about 300 lines, or with dated copies or backup
+  folders in the project, list the moves, ask once, then move into the
+  archives or `archive/<date>/`; never delete. Moving an old project now
+  moves instead of copying.
+- A session starts from status.yaml, plan.md and the last 30 lines of
+  log.md, not the whole log. mentor-testing 0.8.1 writes tests.md rows in
+  place, with no run sections.
+
 ## 8.10.0 (2026-12-05)
 - Every leaf's `kill if:` is required, in one of three forms fixed before
   the run: a threshold, a direction, or `none (describe only)`. Only a

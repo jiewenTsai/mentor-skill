@@ -14,6 +14,8 @@ Moving an old project).
   plan.md  log.md  tests.md  reviewer-notes.md  status.yaml
   author-notes.md             notes from the author to every skill
   placement.yaml              where the author puts each object (see Objects)
+  plan-archive.md  tests-archive.md   replaced text, dated (see Current and history)
+  archive/<YYYY-MM-DD>/       what a tidy moved out of the way, never deleted
   framings.md                 mentor-framing: the ten lines and the candidates
   report/                     the current report version, at the top
     VERSION                   first line: the version, e.g. v1.2
@@ -40,6 +42,9 @@ Moving an old project).
   beside these files. A gate's report is `paper/gates-report.md` in phase
   2 and 3; in phase 1 the gate's result is the gate table and the TEST
   lines. Keep history in log.md and in `report/old/`, not in copies.
+  Never copy a file to keep its old version: treehouse keeps a version of
+  every working file before each turn (`.treehouse/versions/`); without
+  treehouse, replaced text goes to the archives below.
 - Analysis programs live where the project keeps code (`R/`, `analysis/`,
   or `report/` beside the output); the report names them.
 - Working notes that fit nowhere above go to `notes/`. Nothing a gate
@@ -87,9 +92,32 @@ direction (`direction: ...`), or `none (describe only)`; it is never
 left empty. Notes in a field go after it in
 parentheses; never put a second value on the line.
 
+## Current and history
+
+What a skill reads at the start of work holds only what is true now; the
+path that led there is history and lives elsewhere.
+
+- plan.md holds only what holds now: no superseded, old-version or
+  history sections. Text that is replaced moves, in the same turn, to
+  `plan-archive.md` under a dated heading.
+- tests.md is the test table, one row per test with its latest status; a
+  rerun changes rows in place. What a run found goes in its TEST lines and
+  in `paper/gates-report.md`, which each run overwrites, as each cold read
+  and adversarial pass overwrites its own report. A new tests.md version
+  moves the old table to `tests-archive.md`.
+- log.md is never shortened, but each line stays short (about 200
+  characters); detail goes in a file the line names.
+- **Tidy** (整理檔案). When plan.md or tests.md passes about 300 lines,
+  when a dated copy or a backup folder sits in the project, or when the
+  author asks: list each move (from, to, why), ask the author once, then
+  move. Replaced plan or test text goes to the two archives; dated
+  copies, backup folders, per-round change notes and folders of an older
+  layout go to `archive/<YYYY-MM-DD>/` with their paths kept. Never
+  delete. Log one CHANGE line with part `files`.
+
 ## log.md
 
-One line per entry, append only:
+One line per entry, append only, each about 200 characters at most:
 `YYYY-MM-DD | TYPE | part | what | why or evidence | who`. TYPE is one of
 DECISION, CHANGE, FREEZE, REOPEN, REREAD, TEST, NOTE, STATUS, SKIP,
 WITHDRAW. A pipe inside a field is written `\|`. Parts used by tools:
@@ -202,5 +230,6 @@ A project from an older mentor version may keep files elsewhere (a report
 under `02_inputs/report/`, gate reports in a drafts folder, dated plan
 copies). Before other work in such a project, list each file that is not
 where this file says, with where it should go, and ask the author once.
-Then copy (never move or delete) each into place, keep the old folders as
-they are, and log one CHANGE line per folder with part `files`.
+Then move each into place, and what has no place into
+`archive/<YYYY-MM-DD>/`; delete nothing. Log one CHANGE line per folder
+with part `files`.
