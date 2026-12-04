@@ -113,7 +113,9 @@ tests.md changes. Keys and value words as in the template; plan.md wins.
 ## Objects
 
 Every object other than a figure has a card, `report/objects/<label>.md`;
-a figure may have one for its caption, note and leaf. Labels start with
+a figure may have one for its caption, note and leaf. Every figure and
+table has a caption and a note (on its card or in the draft); every
+equation names what each of its symbols means. Labels start with
 `fig-`, `tbl-`, `eq-`, `alg-` or `code-`, and are the labels the draft
 uses.
 
@@ -126,6 +128,9 @@ leaf: 2a
 source: report/bias.csv # table: its CSV; algorithm: the program that runs
                         # it; code: file and lines, R/sim.R:40-62
 script: report/check-eq1.R  # table: what writes it; equation: what checks it
+symbols:                # equation: what each symbol means, one per line
+  \theta_j: ability of person j
+  a_i: slope of item i
 ---
 The derivation in LaTeX ($$ ... $$), or the algorithm in numbered steps.
 ```
@@ -138,6 +143,8 @@ The derivation in LaTeX ($$ ... $$), or the algorithm in numbered steps.
   `: Caption {#tbl-label apa-note="..."}`, or code chunks with
   `#| label:` and `#| apa-note:`. Images: `![Caption](../figures/x.png){#fig-x apa-note="..."}`.
 - Math is LaTeX: `$...$` inline, `$$...$$` on its own lines for display.
+  A display formula that the text refers to has a label after it,
+  `$$ ... $$ {#eq-label}`, and a card of the same label with its symbols.
 
 ## Moving an old project
 

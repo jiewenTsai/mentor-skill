@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.7.1 (2026-12-04)
+- Objects: an equation card lists what each symbol means (`symbols:`, one
+  `symbol: meaning` line each); every figure and table has a caption and
+  a note. A display formula the text refers to is labelled
+  `$$ ... $$ {#eq-label}` and has a card of that label. D20 checks both
+  (mentor-testing 0.6.1).
+
 ## 8.7.0 (2026-12-04)
 - Rigor: plan.md's Rigor line (strict, standard, light) says how strict
   the paper is. Each level leaves some steps optional; the author may

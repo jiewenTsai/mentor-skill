@@ -150,9 +150,11 @@ starts with details or caveats. Do not help reword a not-met purpose.
   from it; a diagram has an editable source beside its image (.pptx,
   Mermaid or DiagrammeR). Every other object has its card in
   `report/objects/`: a table its CSV and the program that writes it; an
-  equation its steps and a program that checks the result; an algorithm
+  equation its steps, what each symbol means (symbols) and a program that
+  checks the result; an algorithm
   its steps and the program that runs it; a code listing a file and lines
-  that exist.
+  that exist. Every figure and table has a caption and a note, on its
+  card or in the draft (apa-note).
 - **D21 Labels and verdicts.** Every heading and object has a label and a
   verdict. Each verdict matches the frozen report. A verdict that differs
   from its ghost row has a log entry.
