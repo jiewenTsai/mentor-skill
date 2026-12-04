@@ -1,5 +1,24 @@
 # Changelog
 
+## 8.7.0 (2026-12-04)
+- Rigor: plan.md's Rigor line (strict, standard, light) says how strict
+  the paper is. Each level leaves some steps optional; the author may
+  skip one with a reason, logged as SKIP (a new log type) with part
+  `step.<id>`, and a skipped gate is marked skipped. Gate 1 and the kill
+  leaf stay required at every level.
+- Objects: besides figures and tables, an equation (a derivation), an
+  algorithm or a code listing can show a leaf, and a derivation can be a
+  leaf. Each object other than a figure has a card in `report/objects/`
+  with its caption, note, leaf, source and script; D20 checks them.
+- `references/files.md`: one layout for every skill of the family and
+  for the tools that show a project (treehouse): every path, file name
+  and line format, object cards, and how to move an old project (copy
+  into place, ask once, log it). mentor-testing 0.6.0 adds F0 (files in
+  place) to every gate; mentor-writing and mentor-framing point to it.
+- mentor-framing 0.2.0: goes through all ten framings, one draft topic
+  each, before proposing two or three; writes them to `framings.md` and
+  logs the pick as a DECISION on `plan.framing`.
+
 ## 8.6.0 (2026-12-03)
 - Revision mode (`references/revision.md`), for 「審稿回來了」「審查意見」
   「被退稿」 or a manuscript handed in with its reviews. The editor's

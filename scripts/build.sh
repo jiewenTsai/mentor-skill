@@ -27,6 +27,9 @@ cp prompts/instructions.md            "$K/instructions.md"
 cp "$SKILL/SKILL.md"                  "$K/SKILL.md"
 cp "$SKILL"/references/*.md           "$K/"
 cp skills/mentor-testing/references/tests.md "$K/tests.md"
+# the file layout follows SKILL.md in the chat-app pack (the Gem limit is 10 files)
+rm -f "$K/files.md"
+{ echo; sed '1s/^# Files/## File layout (references\/files.md)/' "$SKILL/references/files.md"; } >> "$K/SKILL.md"
 # revision mode follows the tests (its review mapping) in the chat-app pack
 rm -f "$K/revision.md"
 { echo; sed '1s/^# Revision/## Revision mode (審稿回來了)/' "$SKILL/references/revision.md"; } >> "$K/tests.md"

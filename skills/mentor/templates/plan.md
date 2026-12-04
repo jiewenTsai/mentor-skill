@@ -3,6 +3,7 @@ Author: [name, field, career stage]      Target readers: [who]
 Working title:
 Target journal:
 Writing language: [zh-TW / en; the draft's language; the output language is chosen at assembly]
+Rigor: [strict / standard / light; standard when empty]
 Status: active / paused / submitted / revising / accepted / closed
 Answer: [copied from TOP; after Gate 2, with its verdict]
 Phase: 1 explore   since [date]   day [N] of 21

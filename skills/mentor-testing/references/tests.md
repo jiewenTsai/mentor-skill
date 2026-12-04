@@ -6,11 +6,24 @@ the author decides.
 
 Status of a test: not run, pass, fail, or not applicable with a one-line
 reason (for example M1 in a paper that compares existing estimators).
+A gate the author skipped (optional at the paper's Rigor in plan.md, with
+a SKIP line in log.md) is not run: mark it skipped in the gate table and
+its tests not applicable, reason "skipped". A required gate is never
+skipped; if a SKIP line names one, report it as fail.
 
 A value marked [ASSUMED] is one the mentor chose because the author did
 not answer. For the author's own decisions (the top, thresholds,
 confidences, verdicts) it counts as not filled. Elsewhere it counts as
 filled when it is marked and logged.
+
+## Every gate: F0
+
+- **F0 Files in place** (blocking, every gate, run first). The files the
+  gate reads are where mentor's `references/files.md` puts them and in
+  its form: plan.md's header fields and gate table, the tree heading, log
+  lines, the current report at the top of `report/` with VERSION, object
+  cards, the draft in `paper/`. A file kept elsewhere fails with where it
+  should go; the gate's other tests still run on the file found.
 
 ## Gate map
 
@@ -135,7 +148,11 @@ starts with details or caveats. Do not help reword a not-met purpose.
   appendix. Every figure has an image in `figures/`; a data figure has
   its data file in `report/figdata/` and a script that redraws the image
   from it; a diagram has an editable source beside its image (.pptx,
-  Mermaid or DiagrammeR).
+  Mermaid or DiagrammeR). Every other object has its card in
+  `report/objects/`: a table its CSV and the program that writes it; an
+  equation its steps and a program that checks the result; an algorithm
+  its steps and the program that runs it; a code listing a file and lines
+  that exist.
 - **D21 Labels and verdicts.** Every heading and object has a label and a
   verdict. Each verdict matches the frozen report. A verdict that differs
   from its ghost row has a log entry.

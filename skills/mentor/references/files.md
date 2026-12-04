@@ -1,0 +1,149 @@
+# Files
+
+Where every mentor skill writes, and in what form. Tools that show a
+project (treehouse) read these places and forms and nothing else: a file
+written anywhere else, or a line in another form, is not seen. Every skill
+of the mentor family follows this file. When a rule here and an older
+habit of a project disagree, this file wins; move the old files (see
+Moving an old project).
+
+## The folder
+
+```
+<project>/
+  plan.md  log.md  tests.md  reviewer-notes.md  status.yaml
+  framings.md                 mentor-framing: the ten lines and the candidates
+  report/                     the current report version, at the top
+    VERSION                   first line: the version, e.g. v1.2
+    derived.md  CHECKS.md     derived values with formulas; the checks
+    *.csv                     result tables (small; one row per cell or item)
+    estimates/  data/         raw output, not shown
+    figdata/                  the data of each data figure
+    objects/                  one card per object (see Objects)
+    old/v<old>/               earlier versions, never deleted
+  figures/                    every figure's image, and a diagram's source
+  paper/
+    main.qmd                  the draft; parts it includes sit beside it
+    main.en.qmd ...           translations: <name>.<lang>.qmd
+    figures-tables.qmd        figures and tables of the draft
+    dots.md                   phase 2 dots (first sentences with dashes)
+    adversarial-report.md  coldread-report.md  gates-report.md
+    returned/                 Word files the author handed back, with .md
+  source/                     a manuscript written elsewhere
+  reviews/round<N>/           decision letter and reviews; revision-map.md
+                              and response.md once written
+```
+
+- Names are fixed: no dated copies (`plan.md.bak_…`, `GATES_20261204.md`)
+  beside these files. A gate's report is `paper/gates-report.md` in phase
+  2 and 3; in phase 1 the gate's result is the gate table and the TEST
+  lines. Keep history in log.md and in `report/old/`, not in copies.
+- Analysis programs live where the project keeps code (`R/`, `analysis/`,
+  or `report/` beside the output); the report names them.
+- Working notes that fit nowhere above go to `notes/`. Nothing a gate
+  reads lives there.
+
+## plan.md
+
+The header, one field per line, `Key: value`, before the first `## `
+heading:
+
+```
+# plan: <short name>
+Working title: ...
+Target journal: ...
+Writing language: zh-TW | en
+Rigor: strict | standard | light
+Status: active | paused | submitted | revising | accepted | closed
+Answer: ...
+Phase: <1|2|3> <explore|form|refine>   since YYYY-MM-DD   day N of 21
+Decision point: <GO|NARROW|PIVOT|STOP> on YYYY-MM-DD
+Plan version: vN on YYYY-MM-DD   mentor <version>
+Frozen: tree <date|-> / report <date|-> / pyramid <date|->
+```
+
+The gate table, rows in this order and this form (state: not run, pass,
+fail, skipped; Decision holds its exit):
+
+```
+| Gate      | State   | Date       |
+|-----------|---------|------------|
+| 1 Framing | pass    | 2026-11-12 |
+| Decision  | GO      | 2026-11-15 |
+| 2 Report  | not run |            |
+| 3 Pyramid | not run |            |
+| 4 Draft   | not run |            |
+| 5 Release | not run |            |
+```
+
+The tree sits under a heading `### 3. Hypothesis tree`, as in the
+template: `TOP: ...`; a sub-claim line starts with its number (`1 ...
+confidence: low`); a leaf line is indented and starts with its id and
+`test:` (`  1a test: ...   KILL LEAF`); its `kill if:`, `checks:` and
+`object:` lines follow, indented. Notes in a field go after it in
+parentheses; never put a second value on the line.
+
+## log.md
+
+One line per entry, append only:
+`YYYY-MM-DD | TYPE | part | what | why or evidence | who`. TYPE is one of
+DECISION, CHANGE, FREEZE, REOPEN, REREAD, TEST, NOTE, STATUS, SKIP,
+WITHDRAW. A pipe inside a field is written `\|`. Parts used by tools:
+`leaf 2a` (a leaf), `plan.framing`, `plan.rigor`, `step.<id>` (SKIP). A
+wrong line is taken back by a WITHDRAW line, never edited.
+
+## status.yaml
+
+From `templates/status.yaml`, rewritten whole whenever plan.md, log.md or
+tests.md changes. Keys and value words as in the template; plan.md wins.
+
+## Report
+
+- The current version is at the top of `report/`; VERSION's first line
+  names it. Before a new version, move the old files into
+  `report/old/v<old>/`. (A project may instead keep each version in its
+  own folder, `report/v1.2/` with its VERSION; the newest wins.)
+- Result tables are CSV with a header row, at most a few hundred rows.
+  Raw output goes in `estimates/` or `data/`.
+- Figures: the image in `figures/` (PNG, and a vector PDF beside it),
+  named by its label (`fig-bias.png`). A data figure has its data in
+  `report/figdata/` with the same stem and a script that names that stem;
+  a diagram has its source beside the image (`.pptx`, `.mmd`, `.dot`).
+
+## Objects
+
+Every object other than a figure has a card, `report/objects/<label>.md`;
+a figure may have one for its caption, note and leaf. Labels start with
+`fig-`, `tbl-`, `eq-`, `alg-` or `code-`, and are the labels the draft
+uses.
+
+```
+---
+kind: equation          # figure, table, equation, algorithm, code
+caption: The verdict, as printed
+note: The APA note under it
+leaf: 2a
+source: report/bias.csv # table: its CSV; algorithm: the program that runs
+                        # it; code: file and lines, R/sim.R:40-62
+script: report/check-eq1.R  # table: what writes it; equation: what checks it
+---
+The derivation in LaTeX ($$ ... $$), or the algorithm in numbered steps.
+```
+
+## Paper
+
+- `paper/main.qmd` with `lang:` set to the writing language; parts are
+  included with `{{< include part.qmd >}}`.
+- Tables of the draft are pipe tables followed by a caption line
+  `: Caption {#tbl-label apa-note="..."}`, or code chunks with
+  `#| label:` and `#| apa-note:`. Images: `![Caption](../figures/x.png){#fig-x apa-note="..."}`.
+- Math is LaTeX: `$...$` inline, `$$...$$` on its own lines for display.
+
+## Moving an old project
+
+A project from an older mentor version may keep files elsewhere (a report
+under `02_inputs/report/`, gate reports in a drafts folder, dated plan
+copies). Before other work in such a project, list each file that is not
+where this file says, with where it should go, and ask the author once.
+Then copy (never move or delete) each into place, keep the old folders as
+they are, and log one CHANGE line per folder with part `files`.
