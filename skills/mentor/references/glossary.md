@@ -1,6 +1,6 @@
 # Glossary
 
-One vocabulary. When another file disagrees, this file wins. Words in the
+One vocabulary. For the meaning of a word this file wins; for a rule, the skill file does. Words in the
 last column come from older versions (mentor-verse 4.x) and may appear in
 old plan.md files. Read them as the term on their row.
 
@@ -21,7 +21,7 @@ old plan.md files. Read them as the term on their row.
 | Paper shape | The form a type takes, which sets the evidence: comparison, new method, argument, review, reference table, tool/resource/procedure, case study, pooled data, instrument, secondary-data effect | |
 | Intuition card | A pattern from recovered papers: what to notice, what the real paper usually is, what to propose (`references/intuition.md`) | |
 | The rule | Who does what differently, as "if C, use NEW". The selling point; its final wording is the citable rule | Selling point, so-what, decision rule |
-| Citable rule | The rule's final wording, repeated in title, abstract, discussion and conclusion | |
+| Citable rule | The rule's final wording, word for word in the abstract and the conclusion, in a short form in the title | |
 | Purpose | What the paper delivers that the parent did not. The rule is the main one; at most two supporting | Aim |
 | Hidden reason | Why the author wants this paper. Never enters the text | |
 | Boundary | What the paper does not claim | Not claimed |
@@ -43,7 +43,7 @@ old plan.md files. Read them as the term on their row.
 | Threshold source | Why a threshold sits where it does: the smallest change a reader would act on, a precision target, or a named convention | |
 | Inconclusive | The third outcome of a leaf: the interval crosses the threshold. Not a pass. Its ghost row says what the paper claims then | |
 | Checks | What must hold before a leaf is read (parent replicated, runs converged, truth recovered in an easy cell). Fixed with the threshold. A failed check voids the run; it is not a kill | |
-| Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a reading or a pilot. For a comparison, by default every method in the hardest cell | |
+| Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a reading or a pilot. By shape: SKILL.md, step 3 | |
 | Kill condition | The kill leaf, its threshold, and what the paper becomes if it fails | 認賠條件 |
 | Design block | Factors and levels with real-data source, methods incl. a baseline, outcomes, replications, failed runs | |
 | Ghost deck | One row per leaf: caption with numbers blank, threshold, what the paper becomes if it fails or is inconclusive | |
@@ -59,10 +59,11 @@ old plan.md files. Read them as the term on their row.
 | Freeze | The report version the paper reads from. A changed analysis is a new version; the current one sits at the top of `report/`, older ones in `report/old/` |
 | Reproduction package | Data, one script that reproduces every number, figure scripts |
 | Template profile | Measured from the template paper: section order, heading style, paragraphs and words per section, figures and tables, abstract form, reference count |
-| Pyramid | The Answer, the headings, and the objects under them, each with a label and a verdict |
+| Pack (濃縮包) | The paper's whole argument on a few pages: setup, two to four studies, remark, each part a claim, its support and its so-what. At most 4,000 Chinese characters or 2,000 English words, about a quarter of the target length, figures and formulas not counted. The author approves each version; the draft is decoded from it. Called pyramid before 9.0.0; tools keep that name for its gate |
+| Map | `paper/dots.md`: the pack laid out in the journal's sections, one line per paragraph |
 | Label | What is printed: "Table 2. Posterior summaries" |
 | Verdict | The answer sentence, printed first in its section or where the object is first cited |
-| Dot | The opening sentence of a paragraph |
+| Dot | The claim a paragraph opens with. The draft keeps its meaning, scope and strength, not its wording |
 | Dash | The evidence under a dot: a report file and field, or a reference |
 | Hinge sentences | The author's own: the diff, the complication, each verdict, the limitations |
 | Zones | Theory states no result; Results interpret no further than their verdicts; Discussion promises nothing beyond the purposes |
@@ -73,7 +74,7 @@ old plan.md files. Read them as the term on their row.
 
 | Term | Meaning |
 |------|---------|
-| Phase | A stretch of work with a timebox: 1 Explore (at most 21 days: the plan, the runs, the frozen report and pyramid), 2 Form (one day: the draft, the MVP), 3 Refine (about a week: author edits, release). Called station before 8.0.0 (station 1 and 2 are phase 1, station 3 is phase 2, station 4 is phase 3; Gate 3 and the pyramid moved from station 3 to the end of phase 1) |
+| Phase | A stretch of work with a timebox: 1 Explore (at most 21 days: the plan, the runs, the frozen report and the approved pack), 2 Form (one day: the draft, the MVP), 3 Refine (about a week: author edits, release). Called station before 8.0.0 (station 1 and 2 are phase 1, station 3 is phase 2, station 4 is phase 3; Gate 3 and the pyramid, now the pack, moved from station 3 to the end of phase 1) |
 | Decision point | After the kill leaf's verdict, a DECISION with one of four exits: GO, NARROW (qualify the top), PIVOT (rewrite the top from the failed leaf's ghost row), STOP (no ghost row changes a reader's decision). Only STOP ends the topic |
 | Gate | A set of blocking tests at a fixed point in a phase |
 | Blocking test | Right or wrong from a file. Can stop the work |

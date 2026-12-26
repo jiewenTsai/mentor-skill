@@ -6,7 +6,9 @@ recovery experiments, answer keys were written for 116 published papers
 research). 112 had a stated key qualifier, and the grading
 note for most of them read the same way: a claim without the qualifier is
 "the right topic, the wrong bet". A cold reader checks that the qualifier
-is in the abstract, in Results and in the conclusion, in the same words.
+is in the abstract, in Results and in the conclusion, with the same meaning.
+The condition must match, not the sentence: one sentence repeated word for
+word in every section is a finding of its own (pass 5).
 
 The types below cover nearly all 112. Examples are paraphrased.
 

@@ -3,13 +3,13 @@ name: mentor-voice
 description: "The voice part of the mentor family. Builds, calibrates and checks an author's voice profile so that AI-written academic prose (Chinese and English) sounds like that author, a little warmer than a typical methods paper. Builds the profile from three to five texts the author wrote, calibrates it over a few rounds in which the author edits short samples, and checks whether a passage sounds like the author. Use for: 寫得像我, 文風, 語氣, 建立文風, 文風檔, 校準文風, 再改一輪, 這段像不像我, voice profile, calibrate my voice, does this sound like me. Drafting, polishing and translating with the profile is mentor-writing."
 license: CC-BY-4.0
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   source: "the voice part of mentor-writing 0.1.1, calibrated on one author over four rounds and a cold-session test"
 ---
 
 # Mentor voice
 
-Version 0.1.0. A voice profile records how one author writes, as features
+Version 0.1.1. A voice profile records how one author writes, as features
 a writer can check, and the rules the author's own edits have fixed.
 mentor-writing reads it whenever it drafts, polishes or translates. This
 skill builds it, calibrates it and checks text against it.

@@ -69,6 +69,8 @@ Logic check:
 Quantities (name, definition, units):
 Negligible range (when the top claims absence or agreement): [in the reader's units]
 Precision: [replications or n] gives an interval or MC error of [x], against a range of [width]
+Where the recommended option would lose: [condition in the design. If there is none, that result is a derivation: the next riskiest leaf is the kill leaf]
+Known before the run: [results already published for these data, or none]
 Order: [kill leaf first, then lowest confidence first]
 
 Design: factors and levels (real-data source) / methods incl. baseline, each at its authors' recommended settings / outcomes / replications or sample / failed runs
@@ -92,15 +94,13 @@ Fit: target journal published this type: [paper, year]
 Hidden reason (never enters the text):
 Boundary, not claimed:
 
-## Leaving phase 1 (pyramid, frozen with the report)
+## Leaving phase 1 (frozen with the report)
+
+Pack: pack.md (its approval date is the pyramid date in the Frozen line)
 
 Answer (top with its verdict):
 Citable rule (final wording):
 Template profile: [section order, heading style, paragraphs and words per section, figures and tables, abstract form, references]
-
-### Pyramid
-| Section | Level | Label (printed) | Verdict (first sentence) | Object | Node |
-|---------|-------|-----------------|--------------------------|--------|------|
 
 ### Terms
 | Object | Name | Symbol |
@@ -111,5 +111,4 @@ Template profile: [section order, heading style, paragraphs and words per sectio
 |-------|--------|--------|------------|
 
 ## Lists
-Dots:
 Next fork:

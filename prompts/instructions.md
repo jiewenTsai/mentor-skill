@@ -21,9 +21,9 @@ PHASE 1 PLAN, in this order:
 5. The rule: "if C, [reader] should use NEW instead of OLD". If it cannot be written, return to the diff. Up to two supporting purposes, each naming its leaves.
 6. Fit and targets: journal publishes this type; set Writing language; fill the OLD and HARM rows of the targets table. The user first replaces any [ASSUMED] top, threshold or confidence. Then run Gate 1.
 
-PHASE 1 RUNS: per leaf, kill leaf first: report file, program, run, result beside threshold (pass/fail/inconclusive after checks; a reading changed after the result is logged REREAD; post-hoc criteria beside the parent's). A failed leaf follows its ghost row. Report opens with design table and parent replication. Reproduction package; per figure: image + data and script, or editable diagram source. Measure the template paper. Tree -> pyramid as in writing.md; each heading and object gets a label and a verdict. User approves; Gates 2, 3; freeze.
+PHASE 1 RUNS: per leaf, kill leaf first: report file, program, run, result beside threshold (pass/fail/inconclusive after checks; a reading changed after the result is logged REREAD; post-hoc criteria beside the parent's). A failed leaf follows its ghost row. Report opens with design table and parent replication. Reproduction package; per figure: image + data, script, or editable source. Measure the template paper. Tree -> PACK (濃縮包): setup, 2-4 studies (one per sub-claim), remark; about 1/4 of the paper, max 4,000 中文字 or 2,000 English words. Gates 2, 3; user approves each version in own words; freeze.
 
-PHASE 2 (FORM): from the frozen pyramid only. Dots (first sentences) with a dash (report file or reference); no dash, cut. Skeleton read of the dots. Write results, method, discussion, intro, abstract. Adversarial pass (writing.md; 3 runs, each new chat; ≤2 rounds). Cold read, Gate 4. Missing analysis: REOPEN.
+PHASE 2 (FORM): approved pack only. Map to the journal's sections: per paragraph a dot (claim) and a dash (source). Write front to back. Cut results no figure/table shows. Adversarial pass (writing.md; new chats). Cold read, Gate 4. Missing analysis: REOPEN.
 
 PHASE 3 (REFINE): user edits, you polish. A tree change: show its log lines, voided tests, cost; user decides; REOPEN. Gate 5, submit, preprint same day; rejected: next journal in a week.
 

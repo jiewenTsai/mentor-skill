@@ -79,16 +79,20 @@ In this order, so text is written once:
    the threshold in revision-map.md before running, then put the program
    and its output in `reviews/round<N>/analysis/`. A result that goes
    against the paper is reported to the author before any text changes.
-2. **Text** with mentor-writing, in the author's voice: factual
+2. **Pack.** With a project, collect every decision that changes a claim,
+   its evidence or the order in one new version of pack.md, old beside
+   new, and get one approval. The text follows it.
+3. **Text** with mentor-writing, in the author's voice: factual
    corrections, framing clarifications, the sentence each Negotiate and
    Decline adds so a reader can see the reasoning. Keep the author's
    words; change only what a row asks for.
-3. **Checks** on the changed text, in new contexts: the Reader and the
+4. **Checks** on the changed text, in new contexts: the Reader and the
    Opponent of mentor-writing's `references/adversarial.md` on the
    changed sections, and the Auditor when an analysis or a number
    changed; then a cold read with mentor-coldread. With a project, rerun
    the touched Gate 4 rows and Gate 5.
-4. **Response letter** with mentor-writing (Response to reviewers), one
+5. **Word**: release the next numbered version (files.md, Paper).
+6. **Response letter** with mentor-writing (Response to reviewers), one
    block per row of the map, in the revised manuscript's numbering,
    saved as `response.md`. A shared concern is answered once and pointed
    to.

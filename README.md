@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 8.12.0.
+The same files work in **Claude, ChatGPT and Gemini**. Version 9.2.0.
 
 ## What it does
 
@@ -11,11 +11,11 @@ It builds a paper as a verification report, in three phases around the hypothesi
 
 ```
 1 Explore (at most 21 days)                                                 2 Form (one day)       3 Refine (about a week)
-parent + diff → tree → kill leaf → decide → other leaves → report, pyramid   dots → draft (MVP)     author edits → submit
+parent + diff → tree → kill leaf → decide → other leaves → report, pack      pack → draft (MVP)     author edits → submit
               Gate 1              GO / NARROW / PIVOT / STOP       Gates 2, 3    Gate 4 + cold read     Gate 5
 ```
 
-Explore is the sprint: the riskiest test runs first, and after it the author decides to go on, narrow, pivot to the paper the failure points to, or stop; only stop ends a topic. Form only assembles what explore froze, so the draft comes in a day, with an adversarial report, a cold-read report and a gate report. Readers who did not write the text test it twice, each in a new context: before any paragraph is written, a skeleton read of the dots alone checks that they lead to the top and the verdicts; once the draft exists, a zero-based Reader restates every paragraph and marks lost terms and missing steps, an Auditor traces every number to the report and checks every citation against the cited work's full text, and an Opponent raises the strongest objection to each verdict. Each judging reader runs three times, a finding is kept when two runs make it, and the readers run on a different model from the writer when possible. The writer changes only the text, never a frozen decision, in at most two rounds. Refine is the author's: the mentor polishes, and before any change to the tree it shows the log, the tests the change would void and its cost.
+Explore is the sprint: the riskiest test runs first, and after it the author decides to go on, narrow, pivot to the paper the failure points to, or stop; only stop ends a topic. Explore ends with the pack (濃縮包): the whole argument as setup, two to four studies and a remark, about a quarter of the target length and never over 4,000 Chinese characters or 2,000 English words, which the author approves in their own words. Form only decodes that pack into the journal's sections, front to back, so the draft comes in a day, with an adversarial report, a cold-read report and a gate report. Readers who did not write the text test it twice, each in a new context: before the author approves the pack, a skeleton read of its claims alone checks that they lead to the top and the verdicts; once the draft exists, a zero-based Reader restates every paragraph and marks lost terms and missing steps, an Auditor traces every number to the report and checks every citation against the cited work's full text, and an Opponent raises the strongest objection to each verdict. Each judging reader runs three times, a finding is kept when two runs make it, and the readers run on a different model from the writer when possible. The writer changes only the text, never a frozen decision, in at most two rounds. Refine is the author's: the mentor polishes, and before any change to the tree it shows the log, the tests the change would void and its cost.
 
 0. **Framing** (only when you bring an idea and no parent): mentor-framing proposes two or three of ten framings, after Zuckerman. Each says what readers believe now and what they will believe after your paper, with a draft diff and a draft top.
 1. **Diff**: "[Author] did TASK with OLD. We do TASK with NEW, because OLD causes HARM."
@@ -26,15 +26,15 @@ Explore is the sprint: the riskiest test runs first, and after it the author dec
 
 Things to say: "I have a paper idea", "help me frame this", "I want to fork this paper", "status", "run the gates", "straw-man check", "can I submit?", "draft this section", "edit this".
 
-**mentor-framing** (0.1.1) frames an idea before the plan (phase 1): it checks the idea against three pseudo-framings, then proposes framings, each with the reader's belief before and after (a draft top), a draft diff and a draft rule. It can also name the framing of an existing paper. It needs no project files. Say "I have an idea", "is this a paper?", "what is the framing of this paper?".
+**mentor-framing** (0.2.1) frames an idea before the plan (phase 1): it checks the idea against three pseudo-framings, then proposes framings, each with the reader's belief before and after (a draft top), a draft diff and a draft rule. It can also name the framing of an existing paper. It needs no project files. Say "I have an idea", "is this a paper?", "what is the framing of this paper?".
 
-**mentor-testing** (0.5.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
+**mentor-testing** (0.10.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
 
-**mentor-writing** (0.4.1) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
+**mentor-writing** (0.8.1) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
 
-**mentor-voice** (0.1.0, new) builds that profile. It measures three to five texts the author wrote, then calibrates the profile over a few rounds in which the author edits short samples, and checks whether a passage sounds like the author. The full profile stays private with the author; `examples/voice-profile-example.md` is one author's profile after four rounds, rules only. Say "write like me", "build my voice profile", "does this sound like me".
+**mentor-voice** (0.1.1) builds that profile. It measures three to five texts the author wrote, then calibrates the profile over a few rounds in which the author edits short samples, and checks whether a passage sounds like the author. The full profile stays private with the author; `examples/voice-profile-example.md` is one author's profile after four rounds, rules only. Say "write like me", "build my voice profile", "does this sound like me".
 
-**mentor-coldread** (0.2.2) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor-testing's Gate 5.
+**mentor-coldread** (0.4.0) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor-testing's Gate 5.
 
 ## Install
 
@@ -82,11 +82,11 @@ Gems → New Gem:
 
 ## Getting started
 
-1. Make a project folder and copy `plan.md`, `log.md`, `tests-template.md` (as `tests.md`) and `reviewer-notes.md` from `skills/mentor/templates/`.
+1. Make a project folder and copy `plan.md`, `log.md`, `tests-template.md` (as `tests.md`), `reviewer-notes.md` and `status.yaml` from `skills/mentor/templates/`. `pack.md` comes at the end of phase 1.
    Web chat has no file access: at the end of each reply the mentor gives you the plan.md sections and log lines to update; paste them into your files. In a new chat, paste plan.md and log.md first.
 2. Have the parent paper's PDF at hand and say "I have a paper idea" or "I want to fork this paper".
 3. When the phase 1 plan is filled in, say "run the gates". Best done in a **new chat** with only your files pasted, so building and testing stay separate.
-4. Already have a draft? Say "run the gates on this draft".
+4. Already have a draft? Say "build the tree from this manuscript".
 5. Reviews came back? Say "the reviews are back" with the letter. Every comment is mapped onto the tree (the project's, or one rebuilt from the manuscript) before any text changes; you decide each, and the response letter comes last.
 
 ## Files
@@ -98,7 +98,9 @@ skills/mentor/
   references/glossary.md       terms
   references/psychometrics.md  field pack for measurement
   references/revision.md       revision mode: map the reviews onto the tree, then analyses, text, checks, response letter
-  templates/                   plan.md, log.md, tests.md, reviewer-notes.md
+  references/files.md          where every file goes and in what form
+  templates/                   plan.md, pack.md, log.md, tests-template.md, reviewer-notes.md, status.yaml
+  scripts/check_pack.py        checks the pack: approval, length, studies, objects
 skills/mentor-framing/
   SKILL.md                     modes: frame an idea, name a paper's framing
   references/framings.md       ten framings and three pseudo-framings, methods versions
@@ -108,7 +110,8 @@ skills/mentor-testing/
 skills/mentor-writing/
   SKILL.md                     modes: draft, polish, translate, cover letter, reviewer response
   references/writing.md        writing and translation rules
-  references/adversarial.md    skeleton read and adversarial pass of phase 2: roles, runs, marks, rounds, prompts
+  references/adversarial.md    skeleton read of the pack and adversarial pass on the draft: roles, runs, marks, rounds, prompts
+  scripts/                     check_text.py (length, objects, words, size words), check_scope.py (what an edit changed)
 skills/mentor-voice/
   SKILL.md                     modes: build, calibrate, check, publish rules
   references/voice.md          what a voice profile measures, six warmth moves, calibration

@@ -24,19 +24,21 @@ filled when it is marked and logged.
   lines, the current report at the top of `report/` with VERSION, object
   cards, the draft in `paper/`. A file kept elsewhere fails with where it
   should go; the gate's other tests still run on the file found.
-- **F1 Author notes** (every gate). Every note in `author-notes.md` has a
+- **N1 Author notes** (every gate). Every note in `author-notes.md` has a
   status other than open, and what the gate tests keeps every kept note.
   An open note is reported at Gates 1 to 3; at Gates 4 and 5 it blocks,
   and so does a kept note the draft breaks (quote the note and the line).
 
 ## Gate map
 
+F0 and N1 run at every gate; the table lists the rest.
+
 | Gate | When | Blocking | Advisory, asked once |
 |------|------|----------|----------------------|
 | 1 Framing | Phase 1 plan written, before the kill leaf runs | K1, S0, S1, S2, S5, S22, F1, T2 and T3 on the OLD row, T6 on the HARM row | L3 |
 | 2 Report | Leaving phase 1: report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
-| 3 Pyramid | Leaving phase 1. Before the pyramid is drafted: S19. Before it is frozen: D20, D21 | S19, D20, D21 | Outsider read of the pyramid |
-| 4 Draft | Phase 2: each part, then the whole; saved as paper/gates-report.md with the target tests | D1, D2, D3, D11, D14, D18, D22, D23, D24, D25, C3, C5, T1–T6 on new text | D4, L1 |
+| 3 Pyramid (the pack) | Leaving phase 1. Before the pack is drafted: S19. Before the author approves it: D20, D21, D25, D26 | S19, D20, D21, D25, D26 | Outsider read of the pack |
+| 4 Draft | Phase 2: each part, then the whole; saved as paper/gates-report.md with the target tests | D1, D2, D3, D11, D14, D18, D21, D22, D23, D24, D26, C3, C5, T1–T6 on new text | D4, L1 |
 | 5 Release | End of phase 3, 「可以投了嗎」 | The four submit items, every row of tests.md passing | — |
 
 How-to (software or tutorial) paper: run only S0, S1, M2, D1–D3 and one
@@ -65,8 +67,10 @@ Gate | ID | Test | Object tested | Status | Evidence file
 - **S1 Parent.** Exactly one parent. Other core papers (five at most) each
   have a role: dependency, issue or template.
 - **S2 Diff.** The diff sentence is in one of the two allowed forms, with
-  every slot filled. HARM is a wrong decision or inference, not a gap,
-  "not yet studied" or "slow". If HARM is a difference between OLD and
+  every slot filled. HARM is of the kind its paper type asks for (mentor
+  SKILL.md, step 1): a wrong decision or inference, or for a how-to or
+  instrument a cost that stops the work, or for a description or review a
+  question readers cannot answer now, with the decision it blocks. Never a gap or "not yet studied". If HARM is a difference between OLD and
   NEW, both target the same quantity.
 - **S5 What the parent covers.** plan.md names the parent's design table
   and one result table, and lists what NEW adds. If the parent already
@@ -85,7 +89,8 @@ Gate | ID | Test | Object tested | Status | Evidence file
   condition level, or a threshold that cannot fire in some cell it covers
   (for example, one defined only where OLD can be computed), or a
   planned sample or replication count whose interval is wider than the
-  negligible range, when there is one.
+  negligible range, when there is one, or a kill leaf with no condition in
+  the design under which the recommended option would lose.
 - **F1 Fit.** The target journal has published this paper type recently,
   and the template paper is named. For a proceedings venue, the venue type
   and paper shape are named instead. When the template cannot be checked
@@ -141,13 +146,13 @@ then one sentence)? Which file and field shows it? Is it what you expected
 when the plan was written? Can the named reader act on it today? Accept no answer that
 starts with details or caveats. Do not help reword a not-met purpose.
 
-## Gate 3: pyramid
+## Gate 3: the pack
 
 - **S19 Template profile.** plan.md has the profile of a named same-type
   paper (or the logged fallback): section order, heading style, paragraphs
   and words per section (with the counting unit: words, or Chinese
   characters with or without punctuation), figure and table count,
-  abstract form, reference count. No profile, no pyramid.
+  abstract form, reference count. No profile, no pack.
 - **D20 Tree and objects.** Every leaf has a report file and one object.
   Every figure or table is a leaf's object, a use object of the rule, the
   design table, or the replication table. Anything else goes to the
@@ -161,25 +166,50 @@ starts with details or caveats. Do not help reword a not-met purpose.
   its steps and the program that runs it; a code listing a file and lines
   that exist. Every figure and table has a caption and a note, on its
   card or in the draft (apa-note).
-- **D21 Labels and verdicts.** Every heading and object has a label and a
-  verdict. Each verdict matches the frozen report. A verdict that differs
-  from its ghost row has a log entry. The headings follow the tree
+- **D21 Claims follow the tree.** Each study of pack.md is one sub-claim
+  (`{#claim-N}`), in tree order, and its claim is the verdict in the
+  frozen report. A verdict that differs from its ghost row has a log
+  entry. At Gate 4 the draft's headings follow the tree too
   (mentor-writing, writing.md, Headings follow the tree): each sub-claim
   has its `##` with `{#claim-N}`, each leaf its `###` with `{#leaf-Na}`
-  when its sub-claim shows two or more, in tree order; no Theory or
+  when its sub-claim shows two or more, in tree order; no
   Results heading without an id; a label is a topic, not a verdict; at
   most one body figure or table per lowest heading. treehouse lists what
   does not match.
+- **D25 Skeleton read.** In `paper/adversarial-report.md`, an Auditor
+  checked the pack's numbers and limits against the report, the last
+  skeleton round read the skeleton file in separate contexts, the main
+  answer matches the top, each part's point matches its claim, and no
+  kept LOST, JUMP, CLASH or STUCK is open. Not applicable, with the reason, when no
+  separate context could be had, or when the step was skipped.
+- **D26 Pack.** `check_pack.py` passes: two to four studies between setup
+  and remark; never over 4,000 Chinese characters or 2,000 English words
+  (a quarter of the target length is a guide, not a test); the object limit
+  filled and kept; every object named in the text listed as a leaf. Read
+  the But cell of the setup and the cost cell of the remark: each troubles
+  the claim. The advice says what to conclude when results disagree. At
+  Gate 4, run it with `--decode`: the first line holds the author's
+  approval of the current version. A provisional line leaves D26 open.
+  Where no script can run, check the same points by reading.
 
 ## Gate 4: draft
 
 - **D1 Numbers.** Every number in the text matches a file and field of the
-  frozen report.
+  frozen report, and a reader can see it, or read it off, in a figure or
+  table of the paper or its appendix. Size words count (twice, most, close to). Exempt: fit
+  indices, the reliability used, coverage and type I error when the main
+  claim does not rest on them, facts of the design, and a worked example
+  whose inputs are on the page.
 - **D2 Consistency.** A number matches across abstract, tables and text.
 - **D3 One name per object**, matching the terms table.
-- **D11 Length.** Each section within 20 percent of the template budget.
+- **D11 Length.** No section more than 20 percent over its budget (10
+  percent when an existing text is rewritten); shorter passes. The whole
+  within the word, page and
+  object limits in the header of pack.md.
 - **D14 Evidence distance.** Each core claim and its evidence sit in the
-  same or the next paragraph. Core evidence only in an appendix fails.
+  same or the next paragraph. Core evidence only in an appendix fails;
+  a robustness check passes when the body states its result and names the
+  appendix table.
 - **D18 No text-location references.** No 「如前所述」「上述」「第 X 節」,
   "as noted above", "see Section X". References to tables, figures,
   equations and appendix code pass. The roadmap paragraph is exempt.
@@ -191,22 +221,20 @@ starts with details or caveats. Do not help reword a not-met purpose.
   paragraph (in at least two of three runs, or in the one run when
   `runs: 1`), and no kept LOST or JUMP is open (status author counts as
   closed only with the author's reply logged). Not applicable, with the
-  reason, when no separate context could be had.
+  reason, when no separate context could be had or log.md has a SKIP line
+  for the pass (part `step.adversarial`).
 - **D24 Traced.** In the same report, the last Auditor round has no
-  MISMATCH, UNTRACED, PARTIAL or NOT FOUND open; every NO ACCESS citation
-  is listed for the author and closed only with the author's reply
-  logged; and every kept strength-3 objection has a status.
-- **D25 Skeleton read.** In the same report, the last skeleton round ran
-  in separate contexts before the paragraphs were written, the main
-  answer matches the top, each section point matches its verdict, and no
-  kept LOST or JUMP between dots is open. Not applicable, with the
-  reason, when no separate context could be had.
+  MISMATCH, OVERREACH, ADDED, UNTRACED, HIDDEN, PARTIAL or NOT FOUND open
+  (`part` counts as open), it read every sentence changed since, every
+  NO ACCESS citation is listed for the author and closed only with the author's reply
+  logged; and every kept strength-3 objection has a status. Not
+  applicable when the pass was skipped, as in D23; D1 still runs.
 - **C3** No unverified claim in the manuscript.
 - **C5** Every reference matches its Crossref record.
 
 Advisory:
-- **D4 Dots.** Each paragraph's first sentence is its dot; the dots under
-  one heading, read alone, tell that section.
+- **D4 Dots.** Each paragraph's first sentence says its dot's claim; read
+  alone, those sentences tell their section.
 - **L1 Outsider read.** A reader from outside the specialty reads the abstract
   and introduction and writes the questions the discussion should answer.
   If they differ from the purposes, name the sentence that set the wrong

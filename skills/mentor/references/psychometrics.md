@@ -113,7 +113,7 @@ outcome.
 
 | File part | Printed section |
 |-----------|-----------------|
-| Introduction | Introduction: situation, complication (HARM), the question. Parent named in the first paragraph |
+| Introduction | Introduction: the claim, what is known, the complication, the question (writing.md, ABT). HARM is the complication, or what is known when the claim is advice |
 | Theory | Background and model: the model ladder, identification, estimator |
 | Report, first heading | Method: design table, data-generating model, outcomes |
 | Report, the rest | Results: replication of the parent, simulation, real-data demonstration |

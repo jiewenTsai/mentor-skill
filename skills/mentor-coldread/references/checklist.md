@@ -11,12 +11,17 @@ Read only the title and the abstract (and the English abstract as a second,
 separate text). Write down:
 - **Claim**: the one sentence a reader could disagree with.
 - **Qualifier**: the condition under which the claim holds (see
-  `qualifiers.md`). In the recovery experiments, every one of 116
+  `qualifiers.md`). In the recovery experiments, 112 of 116
   published papers had one, and a claim stated without it was the most
   common way to get the paper wrong.
 - **Sub-claims**: two to four.
 - **Deciding evidence**: the one result that, had it come out the other
   way, would sink the paper.
+
+Check the title in each language: it states what the paper answers; no
+abbreviation in brackets the reader does not need; no term that means
+something else in the field; the translation reads as a title, not word
+for word. 小, or 重要 when the title misleads.
 
 Then read the body and compare.
 
@@ -24,17 +29,22 @@ Findings:
 - No claim a reader could disagree with (only "we examined", "we
   explored"). 阻擋.
 - No qualifier in the abstract, or the abstract's qualifier differs from
-  the one in Results or Discussion. 重要.
+  the one in Results or Discussion. 重要. Ask also for a second one: does
+  the body show that the claim rests on another choice (a baseline, a cut,
+  a model) that the abstract leaves out?
+- Something the design implies but nobody ran is listed among the results.
+  重要.
 - The body's main result is not the abstract's main result. 阻擋.
 - The deciding evidence is missing, or sits only in an appendix or the
   Discussion. 阻擋.
+- The abstract's main number belongs to an option the paper advises
+  against, or the numbers for the advice are missing. 重要.
 - Chinese and English abstracts make different claims, numbers or
   qualifiers. 重要.
 - The problem the paper answers is only a gap ("not yet examined",
   "no one has compared"), with no reading or decision that goes wrong
   without this paper. Worse when an earlier source already gives readers
-  part of the answer. 重要. (Missed by the first blind cold read; found by
-  the gate review as T6.)
+  part of the answer. 重要.
 
 ## Pass 2. Qualifier, scope and verbs  [D22]
 
@@ -42,7 +52,9 @@ Read the title, the abstract, the first sentence of each Discussion
 paragraph, the conclusion and any practice or policy paragraph. For each
 sentence that states a result:
 - Is the qualifier still there? A headline that drops it is the commonest
-  overreach.
+  overreach. A condition stated at the head of the section counts; the
+  abstract, the first discussion sentence and the conclusion carry their
+  own. 重要 when a main claim lost it, otherwise 小.
 - Is the scope within the design? Ages, groups, conditions, item sets,
   sample sizes, estimators that were actually studied. A practice example
   taken from outside the checked range is a finding.
@@ -71,7 +83,23 @@ sentence that states a result:
 Watch most: the abstract's last sentence, the conclusion and practice
 paragraphs. They are written last and drift furthest.
 
+**照著做 Follow the advice.** As the target reader, take one ordinary case
+whose numbers are not in the tables and do what the advice says, step by
+step, with only what the paper gives (its tables, formulas, code). Note
+where you stop, get a wrong answer, or end with two results and no
+decision. 重要; 阻擋 when the advice is the paper's main product.
+
 ## Pass 3. Numbers  [D1, D2]
+
+**Visible on the page.** For every result sentence, point to the figure or
+table cell where a reader can see it. Size words count (兩倍, 大多, 接近,
+twice, most). Nowhere on the page, or only in a note under a table: a
+finding, 重要 when a claim rests on it. Exempt: fit indices, the
+reliability used, coverage, type I error (not when the main claim rests on
+them), facts of the design, a worked example whose inputs are on the page.
+Suggest cutting or narrowing the sentence, not adding a number; when a
+main claim or the advice needs the number, make it a question for the
+author.
 
 Make a table of every number that appears in more than one place
 (abstract, text, tables, figures, notes) and check they agree. Then:
@@ -90,7 +118,7 @@ Watch most: numbers in the abstract, which are often from an older run.
 Look up: nothing outside; when the text cannot settle a number, it is a
 question for the author.
 
-## Pass 4. Zero-based read  [exp: D23]
+## Pass 4. Zero-based read  [D23]
 
 Read the abstract as its own text, then the body from the title on. List
 every term, symbol, abbreviation, code name, version name or object that
@@ -98,20 +126,26 @@ is used with no explanation earlier in the text, or before it is defined.
 Quote the first use. Count each abstract separately: a term defined in the
 body is still undefined in the abstract.
 
+**Forward flow.** Also list every place that leans on something the text
+has only later: a result used before its section, a later study named as
+known, a decision explained by its outcome. Exempt: the claim and main
+result that open the introduction, the roadmap that ends it, and a
+one-sentence signpost that opens a section.
+
 Not listed: APA standard statistical symbols (M, SD, SE, r, d, p, z, n,
 CI, df, percentiles such as P10); named standard tests and corrections
 (Spearman, Kendall, Holm, bootstrap); a term defined in the very next
 sentence.
 
 Watch most:
-- Project-internal names: data release names (「官方釋出版」, "release 1"),
+- Project-internal names: data release names (「第二版資料」, "release 1"),
   internal study labels (Study 1 of someone else's paper), software
   function names, version keys, item code schemes in tables.
 - Symbols in equations that the text never names (X, P, the index set).
 - One letter used for two things (a booklet D and the D score; a step
   parameter and a cumulative threshold).
-- Terms the author uses daily that the field does not (「發展階梯」,
-  「月齡線」, 「連結式」).
+- Terms the author uses daily that the field does not (a nickname for a
+  figure, a line or a formula).
 
 Each item gets one of: define at first use (with the meaning taken only
 from the manuscript), move the later definition up, cut it (abstract), or
@@ -129,6 +163,9 @@ text does not give it, it is 需要作者回答.
   finding; give the list.
 - **No text-location references.** 「如前所述」, 「第 X 節」, "as noted
   above". Tables, figures, equations and appendices are fine.
+- **Repetition.** The same sentence, or nearly, in more than two places;
+  the same so-what closing several paragraphs; one condition written into
+  sentence after sentence. Name the places and which one to keep.
 - **Point first.** Each paragraph's first sentence is its point; read the
   first sentences alone under each heading and see if they tell the
   section.
@@ -163,7 +200,10 @@ not answer it, it is a finding.
 - **Simulation papers.** Truth known and used (bias, RMSE, coverage
   against the Monte Carlo truth), replications enough for the differences
   claimed, failed runs counted, Monte Carlo SE reported, conditions that
-  span where the method should fail.
+  span where the method should fail. Is the deciding result already known
+  from theory, or fixed by what the data generation leaves out? Then it
+  could not have come out otherwise: name the condition in which the
+  recommended method would lose. 重要, 阻擋 when it is the whole case.
 - **Missing data and attrition.** Mechanism stated, handling stated,
   sensitivity check when the claim depends on it.
 
@@ -180,9 +220,13 @@ method chain end to end.
   (such as Airiti) are checked by hand.
 - **Citation stretch.** A citation used to support a specific statement:
   does the source cover that population, measure and condition? A source
-  on six motor milestones does not support a claim about cognition or
-  parent report. Read the passage when the paper is open to you (Zotero);
-  otherwise mark it 需要作者確認.
+  on children's reading does not support a claim about mathematics or
+  about parents' reports. Read the passage when the paper is open to you (Zotero);
+  otherwise read its published abstract (OpenAlex, Crossref), say so, and
+  mark it 需要作者確認.
+- **What the source itself advises.** Does a cited work recommend
+  something else than this paper, or find a better method than the one
+  used here? If so, does the text say it and give a reason? 重要.
 - **Targets.** Sentences that say others assume, ignore, fail to, or that
   something "has not been examined": the source is cited and the claim is
   bounded ("in the studies we found"). An unbounded absence claim is a
@@ -193,9 +237,7 @@ method chain end to end.
   data release, a package, a key version) have a reference entry with
   version. List every named source the text takes numbers from ("the
   official release", "the 2023 key") and look each up in the
-  reference list; a name with no entry is a finding (重要). The first
-  blind cold read missed an official release that supplied the linking
-  equation and reliabilities but had no entry.
+  reference list; a name with no entry is a finding (重要).
 - **Blind review.** Self-citations phrased so the author is identifiable;
   author names, acknowledgements or file properties left in.
 - APA 7 details the journal will flag: group authors spelled out at first
@@ -211,8 +253,12 @@ method chain end to end.
 - Statements: conflict of interest, funding, data availability, AI use.
 - Placeholders left: [YOU: …], [CHECK: …], ＿＿＿＿, XX, TODO, highlighted
   text, comments.
-- Word count, abstract length, keywords, heading levels, table and figure
-  notes, figure resolution against the journal's instructions.
+- Look up the journal's current author guidelines and give their date or
+  address. Check against them: words or pages, abstract length, number of
+  figures and tables, fonts and spacing, title-page order, heading
+  numbering, keywords and their order, table and figure notes, figure
+  resolution. Report the journal's number beside the manuscript's; never
+  from memory. A guideline you cannot open goes under 沒有檢查到的.
 
 ## Pass 9. Language (last)
 

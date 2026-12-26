@@ -39,11 +39,16 @@ zero-based reading and the inverted triangle still hold.
    release code, a project's name for a reference scale) is introduced in
    the text before or at its first use, in the abstract and again in the
    body. Write each sentence as if those files did not exist.
+   **由前往後 Forward.** Use only what the text has given so far. A later
+   study, result or decision is not leaned on before it appears. Exempt:
+   the roadmap that ends the introduction, and a one-sentence signpost
+   that opens a section (「以下先看……，再看……」).
 3. **倒三角 Inverted triangle.** Point first, then evidence, then detail
    and limits, at every level: section, paragraph, sentence. A reader who
    stops after the first sentence has the point.
-4. **ABT.** Introduction and Discussion run AND, BUT, THEREFORE. Method
-   and Results run AND, AND, AND (see Generating a paragraph).
+4. **Yes, ABT.** Introduction, Theory and Discussion state their claim
+   first (YES), then run AND, BUT, THEREFORE. Method and Results run AND,
+   AND, AND (see Generating a paragraph).
 
 ## Modes
 
@@ -63,24 +68,38 @@ Infer the mode from the input language and goal.
   breaks a Principle: a long chain, a buried point, an unclear or overlong
   sentence, an error. Words you add follow 中文淺語. Keep the meaning, add
   no interpretation, delete no clause.
-- **Draft.** From plan.md dots, a report, a YES/AND/BUT/THEREFORE scaffold
-  or bullets. If plan.md exists, read its template profile and pyramid
-  first and stay within 20 percent of each section's budget. Each paragraph
-  opens with its dot word for word and uses only its dash as evidence. Do
-  not change a pyramid node. If one seems wrong, say which and why, and
-  keep writing under it.
+- **Draft.** From the pack and its map, a report, a YES/AND/BUT/THEREFORE
+  scaffold or bullets. Write front to back, the abstract last. Each
+  paragraph opens with its dot's claim, in finished prose: the pack is
+  shorthand, so keep the claim, its scope and its strength, not its
+  wording. A paragraph is made of three things only: its pack cell, that
+  cell's figure, table, formula or source, and what the text already said.
+  A pack cell may become several paragraphs; none adds a claim. The extra
+  words explain figures, formulas and terms and link the steps. The target
+  length is a ceiling: a text that explains every cell and comes out
+  shorter is done. Over a section's budget by 20 percent, cut before going
+  on: repetition first, then detail, never a step, count or example a
+  reader needs to follow the main claim. Do not change a claim of the pack. If one seems wrong, say which and
+  why, and keep writing under it.
 - **Cover letter** and **Response to reviewers**: see below.
 
-## Pyramid (built at the end of phase 1)
+## From the pack to the journal's sections
 
-| Hypothesis tree | Paper |
-|-----------------|-------|
-| Top with its verdict | Answer (abstract's last sentence, first paragraph of the discussion) |
-| HARM | Complication of the introduction |
-| Design block, replication of the parent | Method, opening Results |
-| Empirical sub-claim | A Results heading, one sub-heading per leaf when it has several |
-| Logical sub-claim | A theory or model heading |
-| The rule and supporting purposes | Discussion headings |
+The pack (mentor's `templates/pack.md`) is setup, two to four studies and
+a remark. That is its shape, never the paper's headings: the map puts each
+cell where the journal's papers put it.
+
+| Pack and tree | Paper |
+|---------------|-------|
+| Yes of the setup: the top with its verdict | Answer (abstract, the present-study paragraph of the introduction, first paragraph of the discussion) |
+| And of the setup, with its works | What is known: the introduction, and the background sections |
+| But of the setup | Complication of the introduction |
+| Theory cell of the setup | Theory section |
+| Data and method of each study, replication of the parent | Method, or the opening of each study when the journal has no Method section |
+| Study on an empirical sub-claim | A Results heading, one sub-heading per leaf when it has several |
+| Study on a logical sub-claim | A theory or model heading |
+| Remark: findings, cost, the rule | Discussion |
+| Remark: relation to earlier work | Spread over the discussion paragraphs of the findings it concerns |
 | Failed or inconclusive leaves | Limitations |
 
 ### Headings follow the tree
@@ -90,7 +109,7 @@ the headings, and the other way round.
 
 | Level | What it is | Id (not printed) |
 |-------|------------|------------------|
-| `#` | A section of the template, in its order (Introduction, Theory, Method, Results, Discussion, Appendix). Not a tree node | none |
+| `#` | A section of the template, in its order (Introduction, Theory, Method, Results, Discussion, Appendix). Not a tree node | none; an appendix has `{#apx-…}` |
 | `##` under Theory or Results | One per sub-claim, in tree order: logical ones under Theory, empirical ones under Results | `{#claim-2}` |
 | `###` under a sub-claim | One per leaf, in tree order, only when the sub-claim shows two or more leaves in the body. A sub-claim with one leaf has no `###` | `{#leaf-2a}` |
 | `##` under Method | One per study or design block | none |
@@ -99,8 +118,9 @@ the headings, and the other way round.
 - Several studies: Method has one heading per study. Results still follow
   the sub-claims; a leaf heading names its study when that helps
   (「研究一：…」).
-- No heading under Theory or Results without an id. What no leaf needs
-  goes to the appendix.
+- No heading under Results without an id. Under Theory a sub-claim has
+  its id; a paper with no logical sub-claim gives its Theory plain topic
+  headings, or none. What no leaf needs goes to the appendix.
 - A dropped leaf has no Results heading. It is reported under
   Limitations or in an appendix section that keeps its `{#leaf-1b}`.
 - The label is the topic: a short noun phrase, at most about 20 Chinese
@@ -110,72 +130,203 @@ the headings, and the other way round.
 - Numbering (壹、一、（一）, 1, 1.1) is the template's; it is not part
   of the label.
 - Each lowest heading carries at most one figure or table of the body.
-  Appendix objects do not count.
+  Appendix objects do not count. Leaves that share one object share one
+  heading, with the id of the leaf that decides.
 - A `#` section with no paragraph before its first `##` has no verdict of
-  its own: write「—」in the pyramid table, never a copy of the first
+  its own: write「—」in the map, never a copy of the first
   `##`'s sentence.
-- The pyramid table has one row per heading and one per object. Level is
-  1, 2, 3, para or object. The last column holds one node: TOP, a
-  sub-claim number, a leaf id, design, rule, limits or HARM. treehouse
-  checks the draft's headings against the tree and this table.
+- treehouse checks the draft's headings against the tree.
 - Theory is derived backwards from the leaves. What no leaf needs goes to
   a handout or appendix.
 - Check: the Results verdicts alone say whether the top holds.
-- The citable rule appears in the same words in the title or subtitle, the
-  last sentence of the abstract, the first paragraph of the discussion and
-  the conclusion. The parent is named in the first paragraph.
+- The citable rule, at most about 40 Chinese characters or 20 words,
+  stands word for word in two places: the abstract and the conclusion. The
+  title carries a short form of it. The discussion opens with the finding,
+  and everywhere else the rule comes back in meaning, not in the same
+  sentence.
+- The first sentence of the abstract carries the claim, in the form the
+  voice profile or the journal sets: 「本文旨在說明，……」 is followed by the
+  claim itself, not by a topic. The abstract brings in at most two terms
+  the reader does not know, each with a plain gloss, so the citable rule
+  holds no more than two. Its main number belongs to the action the paper
+  recommends, not to the one it advises against. At most two results a
+  sentence; the conditions they hold under do not count. What
+  follows from the design and was not run never stands among the results
+  (「結果顯示」).
 - Hinge sentences belong to the author: the diff, the complication, each
   verdict, the limitations. Offer options and record the choice.
+
+## The model: an English journal article
+
+A Chinese paper is written like an English one: the same moves, paragraphs
+and sentences, in Chinese words. Never translate English phrasing, only its
+order and size. The numbers come from 25 English articles in measurement,
+education and development (median 6,800 words). The author's calibrated
+rules, the journal's limits and the template paper win over them.
+
+**Size.** Plan in English words. A Chinese text has at most 1.5 characters
+for each: 6,000 words, at most 9,000 characters.
+
+| | English | Chinese, at most 1.5 times |
+|---|---|---|
+| Sentence, median | 20 to 25 words | 30 to 38 characters |
+| Long sentences, at most one in five | over 35 words | over 50 characters |
+| Paragraph | 100 to 150 words, 3 to 6 sentences | 150 to 225 characters |
+| Works cited per 1,000, introduction and background | 15 to 20 | 10 to 13 |
+| Works cited per 1,000, discussion | about 10 | about 7 |
+
+Share of the text: introduction and background 25 to 35 percent, method 25
+to 35, results 15 to 25, discussion 20 to 30.
+
+**Moves.** One paragraph each, unless the material needs more.
+
+| Section | Paragraphs in order |
+|---|---|
+| Introduction | 1. The topic in the reader's field, who meets it, and the claim that it matters (YES). 2. What is known, grouped by finding, with most of the citations (AND). 3. What is not settled, or what makes the answer hard (BUT). 4. The present study: its aim, what it does, its questions or hypotheses, its answer in one sentence, who can use it (THEREFORE). 5. A roadmap, when there are several studies |
+| Background, under topic headings | Define the thing; the formula and how to read it; what earlier studies found and how they handled it; where that stops; the last paragraph leads to this study |
+| Method | Data or design, measures or conditions, analysis, in the order they were done, each with its reason |
+| Results | One heading per question. The finding with its table, the numbers, the reading. Parallel findings: first, second, last |
+| Discussion | 1. The aim and the main finding, in 50 to 150 words. Then one paragraph per finding: the finding, how it agrees with or differs from earlier studies, why, what it means for the reader. Then the advice, the limitations with what to study next, and a short conclusion |
+
+- The introduction opens with a claim the field already accepts, never with
+  the paper's advice or its numbers. The parent paper or practice is named
+  by paragraph 2. One ordinary case of the reader's own may show the
+  problem, where it is needed, in one or two sentences.
+- A work is cited in brackets at the end of the claim it supports. Name the
+  authors in the sentence only when their study itself is described: what
+  they did, then what they found.
+- Read at least the abstract of every work before citing it, and say no
+  more than what was read supports; check the reference against its DOI.
+  When a work already did part of this study, the discussion says what it
+  found and what this study adds.
+- The first sentence of a paragraph is its topic sentence, plain and
+  complete. The sentences after it explain, support and qualify it, and
+  each takes up something the one before it said. A run of sentences under
+  12 words (18 characters) reads like notes: join those that share a
+  subject or a reason.
 
 ## Generating a paragraph
 
 Write from the reader's page, one sentence after the next.
 1. Write the paragraph's one claim.
 2. List the objects it needs: terms, models, numbers, citations, and the
-   one alternative rejected, if it is a choice. Only these appear.
+   one alternative rejected, if it is a choice. Only these appear. A
+   column or an index keeps the name its table gives it.
 3. List the steps from the previous sentence to the claim. One step per
    sentence. No step skipped, no object added.
 
 Structures:
-- **AAA** for Theory, Method, Results: YES (topic sentence), AND, AND, AND
+- **AAA** for Method and Results: YES (topic sentence), AND, AND, AND
   (link to the next formula or table). No contrasting clause.
-- **ABT** for Introduction and Discussion: YES (context), AND (prior
-  work), BUT (the specific gap or problem), THEREFORE (what this study
-  does). In the Discussion: what was done, comparison with prior work,
-  limitations, recommendations.
+- **ABT** for Introduction, Theory and Discussion: YES (this part's claim,
+  one a reader can agree or disagree with; in the introduction, the claim
+  that the topic matters), AND (what is known), BUT (what stands in the way of
+  the YES), THEREFORE (what follows). Check the sense, not the labels. When
+  the YES is advice, the fault of the old practice supports it, so that
+  fault is an AND; the BUT is what makes the advice hard: its cost, an
+  assumption, a choice still open.
+  YES "Judge a scale by the lower limit of its interval."
+  Not a BUT: "Many studies look only at the sample value."
+  A BUT: "With 100 respondents the lower limit leaves most good scales
+  undecided."
+- In the Discussion every paragraph ends with its so-what: an action or a
+  choice the paragraph has not named yet. When the claim is already that,
+  add nothing. No two paragraphs end on the same one. Limitations are
+  exempt: their consequence is enough.
+- A Results paragraph names the pattern and the two or three numbers its
+  claim rests on. The other cells stay in the figure or table. The last
+  sentence under each lowest Results heading answers that heading's
+  question: what the finding settles, not the first sentence again.
 
 ## Rules (every mode)
 
 **Structure**
 - The first sentences of consecutive paragraphs, read alone, form the
   argument of the part. No label openers ("信度方面", "X is as follows").
-- Each paragraph can be read alone: terms defined in the same section, its
-  own claim stated inside it.
+- Each paragraph states its own claim. A term defined in another section
+  gets a few words of gloss when the reader may have lost it, not its
+  definition again.
+- **A condition is told once.** When one condition covers three or more
+  sentences, open the section with it (「以下都以……為準」) and write it again
+  only where it changes. Three places always carry it: the abstract, the
+  first sentence of the discussion and the conclusion. With several
+  conditions, these three carry the one that would change the main claim
+  first; the others stand with the advice step that needs them and in the
+  limitations.
+- **Visible.** A reader can check every result on the page: the number, or
+  the size word that stands for it (twice, most, close to, within), is in
+  a figure or table of the paper. In the report, or only in a note under
+  a table, is not enough. Exempt, unless the main claim rests on them: fit
+  indices, the reliability used, coverage, type I error, and facts of the
+  design. Exempt too: a worked example whose inputs are on the page. When a
+  number is missing, cut the sentence; if its claim is needed, narrow it to
+  what is visible; if that is not enough, state it as a limitation. One
+  thing is never cut or called a limitation: a check already run that
+  decides whether the main claim holds in the reader's usual case. It gets
+  a column in the body, or a line there and an appendix table, when the
+  pack is written; found later, it goes to the author. Start a new run or search only when the main claim
+  would fall without it (REOPEN). When the programs already there could
+  settle a doubt about the main claim in a short run, do not only write a
+  limitation: offer the author the run, with its time. Its result, like a
+  new count from saved output, is a minor report version, called
+  exploratory in the text.
+- The main claim may come back in every part; a detail is told once. The
+  author's working steps, internal checks and drafts of the design are not
+  told; a fact a reader needs about them is a fact of the method.
+- Look up what a package or an algorithm does in its source or
+  documentation before writing it.
 - Claim and evidence in the same or the next paragraph. Core evidence is
   never only "see Appendix X".
 - Refer across paragraphs only to objects (equation, figure, table,
   appendix code), never to a text location: 「如前所述」「上述」
-  「第 X 節」, "as noted above", "see Section 2". Restate instead. The
+  「第 X 節」, "as noted above", "see Section 2". Name the object, or
+  say nothing. The
   roadmap paragraph at the end of the introduction is exempt.
-- The BUT of an introduction is one or two sentences and names a specific
-  failure, never "limited research has addressed".
-- After a formula, the first sentence interprets it.
-- Every citation is paired with a specific finding.
+- The BUT of an introduction is one or two sentences and names one specific
+  obstacle: a failure, or, when the claim is advice, its cost or an open
+  choice. Never "limited research has addressed".
+- Before a formula, one sentence says in words what it gives. After it,
+  the first sentence interprets it, with a worked number when the readers
+  do not use formulas.
+- Every citation supports a stated finding, method or definition. Several
+  works may share one claim; a list of names without a finding is cut.
+- When the main finding has another plausible explanation, the discussion
+  names it and says what in the design or the results speaks against it, or
+  that it cannot be ruled out. It comes from the pack or the author; when
+  the pack has none, ask, never invent one.
 - Limitations: one statement and one consequence each.
+- Advice ends in a decision: who does what, in which case, and what to
+  conclude when the results disagree. Try it on one ordinary case that is
+  not in a table. Advice with three or more steps, or with branches, goes
+  in a table (one row per step or case: what you see, what to do, what to
+  write), not in one long paragraph. That table stands under the
+  recommendation. A table of computed values for readers to look up gets
+  one sentence in Method on how it was made, and is numbered where it is
+  first used. When the advice asks readers to run or compute something, the
+  appendix covers every step, in the tool they use (a spreadsheet formula
+  for teachers).
+- Others' studies: say what they did, how this differs and what that may
+  affect. Never that they are wrong or must be redone. When a cited study
+  recommends another method than the one used here, say so in one sentence,
+  with the reason for the choice.
 
 **Model ladder**
 - Present models step by step: the traditional model first with its
   limits, then one new parameter per step, each read in plain language,
   followed by a numeric example a reader can compute by hand.
-- Every parameter on a latent or link scale gets a conversion to a
-  practical unit (probability, SD, years) in the same paragraph.
-- Name software functions and arguments inline with the reason for each
-  setting.
+- A parameter the main claim uses, on a latent or link scale, gets a
+  conversion to a practical unit (probability, SD, years) in the same paragraph.
+- Name the software and version in Method. A setting goes in the text, with
+  its reason, only when it changes a result; the rest is in the code.
 
 **Sentences**
 - Plain and direct, one idea each, active voice by default (passive is
-  fine in Method). Average 15 to 20 words. After a sentence over 30 words,
-  write one under 15.
+  fine in Method). Length as in The model: an English journal article.
+  After a sentence over 35 words (50 characters), write a short one.
+- Parallel points (methods, conditions, findings) stand next to each other,
+  in one order and one sentence form, with the same word for the same thing.
+  When three methods are described, each gets the same steps in the same
+  order.
 - B1–B2 vocabulary: use, explain, determine, so far, mostly, form, instead
   of utilise, elucidate, ascertain, hitherto, predominantly, constitute.
 - No sentence-initial But, So, Also, Besides. Most sentences need no
@@ -193,15 +344,18 @@ Structures:
   "such as". In Chinese 「例如 X 和 Y」, not 「例如：……等」.
 - Prefer verbs to nominalisations. In Chinese avoid 「進行 X」「予以 X」
   「加以 X」.
-- Graded modals: must, need, can. Never "may be able to". In Chinese
-  必須、需要、可以, not 或許可以、應可.
+- Strength follows the kind of sentence. Results: plain, no hedge.
+  Recommendations: can, we suggest, 可以、建議; must and 必須 only for
+  what the mathematics requires. What others' results may mean: may, 可能.
+  Never "may be able to", 或許可以、應可.
 - No metaphors for procedures. Say what the procedure does.
 - No semicolons or dashes in prose (; ； —), except APA citation
   semicolons.
 
-**De-AI**
+**De-AI** (words you add; never a reason to change the author's)
 - No delve, crucial, robust (as praise), landscape, nuanced, leverage,
-  underscore, testament. No "not only X but also Y". No triads for their own
+  underscore, testament. No "not only X but also Y". At most one ", not Y"
+  ending a section (「……，不是 Y」). No triads for their own
   sake. No summary of what was just said. No closing platitudes.
 - Keep nodes (terms, findings, numbers) as written. Make edges (verbs,
   connectives) plain.
@@ -209,6 +363,7 @@ Structures:
 **Chinese (中文淺語)**
 - 皆→都，此→這，換言之→也就是說，亦→也，若→如果，便→就，即→也就是，
   其→它的，於→在。少用「之」。
+- 不寫「從圖 N 可見」「圖 N 呈現了」「一目了然」「……方面，」，直接說看到什麼。
 - 數字：統計值用阿拉伯數字（M = 2.34），非統計的計數依 APA 中文格式。
 
 | English | 中文 |

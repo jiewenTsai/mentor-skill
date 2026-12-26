@@ -1,5 +1,97 @@
 # Changelog
 
+## 9.2.0 (2026-12-25)
+A Chinese paper now follows the structure and the size of an English
+journal article. The numbers come from 25 English articles.
+- mentor-writing 0.8.0: new section "The model: an English journal article"
+  in `writing.md`: sentence and paragraph length, citations per 1,000
+  words, each section's share, the moves of each section, and at most 1.5
+  Chinese characters for each English word. The introduction opens with a
+  claim the field accepts, not with the paper's advice and an example (the
+  9.1.0 rule is gone). The discussion takes one paragraph per finding and
+  compares it with earlier studies. Works are cited in brackets at the end
+  of a claim, after at least the abstract was read. `check_text.py` prints
+  these sizes next to the English reference values.
+- Pack template: the target length is English words times 1.5; the And
+  lists two to four findings, each with its literature; the reference list
+  names every work to be cited.
+- paper-brew 2.2.0 (kept outside this repository) follows.
+- mentor-writing 0.8.1 (2026-12-27): three rules after Gewin (2018, Nature
+  555, 129-130) and Mensh and Kording (2017, PLOS Computational Biology).
+  The discussion deals with another plausible explanation of the main
+  finding; parallel points keep one order and one sentence form; the last
+  sentence under a Results heading answers its question. Paragraphs still
+  open with their claim, not with context.
+
+## 9.1.0 (2026-12-25)
+Fixes from three short test papers (two in Chinese, one in English) that
+agents wrote, reviewed and revised with 9.0.0.
+- Pack: the approval line names the version it approves, and
+  `check_pack.py` compares it with the pack's. A quarter of the target
+  length is a guide; 4,000 Chinese characters or 2,000 English words stays
+  the limit. New cells: theory (optional) and the cost of the advice. When
+  the claim is advice, the fault of the old practice is an And, and the But
+  is what makes the advice hard. Advice says what to conclude when results
+  disagree. `--skeleton` writes the file the Skeleton reader gets.
+- Kill leaf: name the condition in which the recommended option would lose;
+  with none, the result holds by construction (Gate 1, S22).
+- Report: `inline.csv` holds every number the prose prints, as printed.
+- mentor-writing 0.7.0: a paragraph keeps its dot's claim, not its wording;
+  the citable rule stands word for word in the abstract and the conclusion
+  only; a condition is told once per section; the target length is a
+  ceiling; a check that decides the main claim gets an appendix table
+  instead of being cut; a cited work that recommends another method is
+  answered. adversarial.md: the pack is audited before it is approved; new
+  marks CLASH, STUCK, OVERREACH and ADDED; an order for answering reviews
+  (wording, one list of pack changes, cut before adding, reread).
+  `check_text.py` finds more size words, tells appendix objects apart and
+  prints the change in length.
+- mentor-voice 0.1.1: two example phrases replaced by invented ones.
+- mentor-coldread 0.4.0: follow the advice on a case of one's own; what the
+  cited source itself advises; repetition; results known in advance; an
+  admitted limitation can still be a finding.
+- mentor-testing 0.10.0: S22, D1, D4, D21, D24, D25 and D26 follow. D11
+  has no lower bound. The author-notes test is N1; F1 is Fit only.
+- Second round. The same three reports were written up with the skills as
+  they were before 9.0.0 and with 9.1.0; six blind judges of six chose the
+  9.1.0 text. What they still missed became rules: an ordinary case in the
+  first paragraph, a lighter abstract, advice in steps as a table, two or
+  three numbers per results paragraph, no cutting of a step the reader
+  needs. Rewritten with these rules, the three papers were again preferred
+  to their earlier versions (one judge each).
+- `check_scope.py` now sees titles, images and table chunks;
+  `check_text.py` counts qmd, plain text and Word alike.
+- Contradictions between files settled: names of the part files, `lst-`
+  for code, the kill condition in the tree form, the glossary's rules, the
+  pack step in revision mode. The chat-app package now holds the pack
+  template.
+
+## 9.0.0 (2026-12-25)
+- The pack (濃縮包, `pack.md`) replaces the pyramid table and the list of
+  dots in plan.md. Writing is encoding, then decoding: phase 1 ends with
+  the whole argument as setup, two to four studies and a remark, at most a
+  quarter of the target length and never over 4,000 Chinese characters or
+  2,000 English words; the author approves it in their own words; phase 2
+  only lays it out in the journal's sections. New `templates/pack.md` and
+  `scripts/check_pack.py`. Tools keep the old names: gate row
+  `3 Pyramid`, the `pyramid` date, `paper/dots.md` (now the map).
+- Phase 2 writes front to back, the abstract last (it was results first).
+- The skeleton read moves to the pack, before it is approved. D25 moves to
+  Gate 3; D26 (the pack) is new; D1 also asks that a reader can see each
+  number in a figure or table; D11 also covers the journal's limits.
+- mentor-writing 0.6.0: Introduction, Theory and Discussion state their
+  claim first, then And, But, Therefore; Method and Results And, And, And;
+  a Discussion paragraph ends with its so-what. New rules, merged into
+  the old ones: Visible, Forward, others' studies, strength by kind of
+  sentence, edit only what was asked. New `scripts/check_text.py` and
+  `scripts/check_scope.py`.
+- mentor-coldread 0.3.0: visible on the page, forward flow, title check,
+  the journal's current guidelines, the claim read per section.
+- files.md: the draft is one copy with no version; Word files handed out
+  are numbered (`paper/word/<name>_v<N>_<YYYYMMDD>.docx`) and their
+  sources kept in `archive/v<N>/`.
+- mentor-testing 0.9.0. The plugin version now follows mentor's.
+
 ## 8.12.0 (2026-12-05)
 - Headings follow the tree (mentor-writing writing.md, mentor SKILL.md,
   D21): `#` is a template section; under Theory and Results one `##` per

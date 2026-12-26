@@ -1,8 +1,8 @@
 # Adversarial drafting
 
-Used in mentor's phase 2 (form) twice: a **skeleton read** of the dots
-before any paragraph is written, and an **adversarial pass** on the
-written draft before the cold read. Writing.md says how to write a
+Used twice: a **skeleton read** of the pack before the author approves it
+(the end of mentor's phase 1), and an **adversarial pass** on the written
+draft before the cold read (phase 2). Writing.md says how to write a
 paragraph; this file says how the text is tested by readers who did not
 write it, and how the writer answers them.
 
@@ -16,33 +16,34 @@ independent reads. So the readers here are separate, they do not debate
 the writer, each one runs more than once, and their findings are kept
 only when they recur or can be checked against a source.
 
-Structure is checked early, on the dots, so that the late pass does not
+Structure is checked early, on the pack, so that the late pass does not
 have to catch everything. The writer changes the text, never the frozen
 decisions. Rounds are capped, so the loop ends.
 
 The readers attack the text, not the paper. The tree, the verdicts, the
-report and the pyramid were frozen in phase 1. A finding that needs one of
+report and the pack were fixed in phase 1. A finding that needs one of
 them changed goes to the author, and a missing analysis is REOPEN.
 
 ## Roles
 
 | Role | Sees | Never sees | Returns |
 |------|------|------------|---------|
-| Writer | the pyramid, dots, frozen report, terms table, voice profile, the findings | | changed text and a status per finding |
-| Skeleton reader | the title, headings and dots in reading order | plan.md, log.md, the report, the paragraphs, the conversation | the paper's main answer in one sentence, each section's point in one sentence, LOST and JUMP marks between dots |
+| Writer | the pack, dots, frozen report, terms table, voice profile, the findings | | changed text and a status per finding |
+| Skeleton reader | the skeleton file: title, headings, claims and so-whats, in order (`check_pack.py pack.md --skeleton notes/skeleton.md`) | the pack itself, plan.md, log.md, the report, the conversation | the paper's main answer in one sentence, the point of the setup, each study and the remark in one sentence, LOST, JUMP, CLASH and STUCK marks |
 | Reader | the manuscript text in reading order (title, abstract, introduction ... discussion) | plan.md, log.md, the report, the conversation, earlier findings | per paragraph: its claim in one sentence, and LOST, JUMP, DOUBT marks |
-| Auditor | one section, the frozen report, the .bib, the terms table, the claims table of plan.md (verified source rows), and the full text of the sources it cites | the rest of plan.md, log.md, the conversation | per sentence that holds a number, result or citation: a trace mark; per citation, a support mark |
+| Auditor | one section (or the pack), every figure, table and appendix, the pack, the frozen report and its analysis code, the .bib, the terms table, the claims table of plan.md when it has one, and the full text of the sources it cites | the rest of plan.md, log.md, the conversation | per sentence that holds a number, result, advice or citation: a trace mark; per citation, a support mark |
 | Opponent | the whole draft and the frozen report | log.md, the conversation, the findings of the other roles | per verdict: the strongest objection a reviewer in the field would raise |
 
 ## How each role is run
 
 **A new context every run.** Each run of a role starts with only the
-files in its "Sees" column and the role prompt below, word for word.
+files in its "Sees" column and the role prompt below, word for word, with
+[reader] filled from the pack's main-reader line: who they are and what
+they already know. A word is LOST only when that reader would not know it.
 Readers get the text as a reader of the paper would see it: rendered, or
-converted to plain text with figure and table numbers in place of
-cross-reference keys (`@fig-…`, `@tbl-…`), citation keys as author and
-year, and comments and planning notes removed. Raw source makes the
-readers report the markup.
+converted to plain text (mentor-apaquarto's `build.py plain` writes
+`notes/plain.md` from the Word file). Raw source makes the readers report
+the markup.
 - Claude Code: one subagent per run, given the file paths and the role
   prompt, nothing else.
 - Chat apps: a new chat per run with only those files attached.
@@ -64,9 +65,9 @@ one run, say `runs: 1` in the header; every finding of that run then
 counts as kept.
 
 The Auditor runs once. Its marks are checked, not voted: before acting on
-a MISMATCH, UNTRACED, PARTIAL or NOT FOUND, the Writer opens the source
-and confirms it. A mark the source does not bear out is closed as
-**kept**, with the file, field or page that shows it.
+a MISMATCH, OVERREACH, UNTRACED, PARTIAL or NOT FOUND, the Writer opens
+the source and confirms it. A mark the source does not bear out is closed
+as **no change**, with the file, field or page that shows it.
 
 **A different model when possible.** Run the readers on a different model
 from the writer when the tool allows it (in Claude Code, the subagent's
@@ -80,10 +81,17 @@ Skeleton reader:
 - **Main answer:** in one sentence, what the paper will claim. Compared
   with the top of the tree: **match** when a reader of the top would
   accept it as the same claim, scope and strength.
-- **Section point:** each section's point in one sentence, compared with
-  that heading's verdict in the pyramid.
-- **LOST:** a term used in a dot before any earlier dot introduced it.
-- **JUMP:** two consecutive dots with a step missing between them.
+- **Section point:** each part's point in one sentence, compared with the
+  claim of its study, or of the Yes and the conclusion.
+- **LOST:** a term used in a claim before any earlier claim introduced it.
+  In the opening claim, only when neither it nor the next two cells explain
+  the word.
+- **JUMP:** two consecutive sentences with a step missing between them, in
+  one claim or across two.
+- **CLASH:** two claims, anywhere, that cannot both hold, or a limit that
+  takes back a claim. Quote both.
+- **STUCK:** advice the reader could not act on, or two results that leave
+  them with no decision. Say what is missing.
 
 Reader, per paragraph:
 - **Claim:** the paragraph's point in one sentence, in the Reader's words.
@@ -98,11 +106,25 @@ Reader, per paragraph:
 Auditor, trace mark per sentence:
 - **TRACED:** the number, result or citation matches a file and field of
   the report, a verified row of the claims table, or a .bib entry. Name
-  it.
-- **MISMATCH:** it points to a source that says something else.
+  it. A correct rounding or a true size word is traced; a wrong one is a
+  MISMATCH.
+- **MISMATCH:** it points to a source, a table or another sentence of the
+  paper that says something else.
+- **OVERREACH:** the number is right, but the sentence covers cases the
+  source does not hold, or leaves out a condition it holds under. Name the
+  cells behind the sentence. A condition stated at the head of the section
+  counts as stated.
+- **ADDED:** a claim, piece of advice, trend or example that is in neither
+  the pack nor an object. A worked example with its inputs on the page is
+  not one.
 - **UNTRACED:** no source found.
+- **HIDDEN:** a result that traces to the report, but that no figure or
+  table of the paper shows (writing.md, Visible, with its exemptions).
 - **INFERRED:** follows from sources but is stated in none (a comparison,
-  a "therefore", a rounding). Name the sources it follows from.
+  a "therefore"). Name the sources it follows from.
+
+On the whole draft, one more list: conditions and checks that were run and
+that the Method leaves out, or that the text speaks of as not done.
 
 Auditor, support mark per citation. Open the cited work's full text
 (the author's reference library, or a PDF or text file in the project)
@@ -112,8 +134,9 @@ and find the passage the sentence relies on:
 - **PARTIAL:** the passage says something narrower, weaker or
   conditional. Say what it does say.
 - **NOT FOUND:** the work was opened and no passage says it.
-- **NO ACCESS:** the full text could not be opened. Never guess from the
-  title or the abstract.
+- **NO ACCESS:** the full text could not be opened. Add what the published
+  abstract does: agrees, differs (say how) or is silent. It stays open
+  either way. An abstract that differs is reported as PARTIAL.
 
 Opponent, per verdict (each Results heading, the top, each purpose):
 - The objection in one sentence, the sentence of the draft it attacks,
@@ -129,13 +152,15 @@ findings and decides what weighs most.
 
 ## Order
 
-**Skeleton read**, after the dots and before the paragraphs:
-1. Three Skeleton reader runs on the title, headings and dots.
-2. The Writer answers every kept finding by changing the dots: wording,
-   order, a missing dot. A dot still needs a dash. A finding that needs
-   the pyramid changed (a heading, a verdict, the top) goes to the
-   author.
-3. Round 2, three new runs on the changed skeleton. At most two rounds.
+**Skeleton read**, before the author approves the pack:
+1. One Auditor on the pack against the report: every number, every
+   "all" or "each", every limit, and the support mark of every work a claim
+   rests on. An error here is copied into every later page.
+2. Three Skeleton reader runs on the skeleton file.
+3. The Writer answers every kept finding by changing the claims: wording,
+   order, a missing step. A finding that needs a verdict or the top
+   changed goes to the author.
+4. Round 2, three new runs on the changed pack. At most two rounds.
 
 **Adversarial pass**, once the paragraphs are written:
 1. **Auditor**, one section at a time, as each section is written.
@@ -144,7 +169,8 @@ findings and decides what weighs most.
 4. The Writer answers every kept finding (below).
 5. **Round 2:** three new Reader runs and a new Auditor on the changed
    paragraphs, with one paragraph before and after each. The Opponent
-   does not run again.
+   does not run again. When only one round of readers can be afforded, the
+   Auditor still reads every sentence that was added or changed.
 
 At most two rounds in each. A kept finding still open after round 2 goes
 to the author with its history. If round 2 keeps more findings in the
@@ -154,25 +180,53 @@ the paragraph to the author.
 ## The Writer's answers
 
 Every kept finding ends with one status: **fixed** (name the new
-sentence), **kept** (one-line reason), **author** (the author decides), or
-**REOPEN** (logged, back to phase 1). Single findings get a status only
-when the Writer acts on them.
+sentence), **part** (what is done, what is open and for whom; counts as
+open), **no change** (one-line reason), **author** (nothing changed yet,
+the author decides), or **REOPEN** (logged, back to phase 1). Single
+findings get a status only when the Writer acts on them. Any other
+reviewer's findings (a cold read, a colleague) are answered the same way:
+merge those about the same place, then treat scope as OVERREACH, a missing
+reason or missing advice as a change to the pack, repetition as a cut. In
+the report they keep the reviewer's own number, the severity stands at the
+start of Finding, Mark is the mark it was treated as, and Runs is「—」. Any
+change that needs a new pack version is **part** until the author approves
+that version; write `part (pack vN)`, so it is told from work left undone.
 
-- **Skeleton LOST or JUMP that a paragraph will close:** a dot carries
-  one sentence, so details its paragraph gives (sample sizes, conditions,
-  the outcome) can look missing. **kept** when the dash of the dot before
-  the gap names where the paragraph gives it; the Reader then checks it
-  in the written text. A missing claim or question is never closed this
+Work in this order, so that a round does not make the text longer and
+heavier:
+1. **Wording** findings: fix them in the text now.
+2. **Pack** findings, those that change what a claim says, narrow it or
+   add its condition: collect them in one list, old sentence beside new.
+   They go into one new pack version and take one approval; the text
+   follows after it.
+3. **Cut before adding.** A text at its target length ends no longer than
+   it was; one under it may grow, up to the target. Cut what repeats.
+   Never cut a step a reader needs, or a sound sentence no finding
+   touched, to make room. A condition that several findings ask for is
+   stated once (writing.md, "A condition is told once"), not in every
+   sentence.
+4. **Reread.** Where the first sentence of a paragraph was cut or
+   changed, check that its condition still stands there or in the paragraph
+   before, then read that whole subsection once more. A sentence that was
+   cut and carried a step (a count, a definition, a reason) goes back in.
+
+- **Skeleton LOST or JUMP that a paragraph will close:** a claim is one
+  sentence, so details its paragraph gives (sample sizes, conditions, the
+  outcome) can look missing. **no change** when a support line of the pack
+  gives it; the Reader then checks it in the written text. A missing claim or question is never closed this
   way.
-- **Main answer or section point does not match:** change the dots until
+- **Main answer or section point does not match:** change the claims until
   a reader takes the top and the verdicts from them. If the reader's
-  version is truer to the evidence, the pyramid is wrong: **author**.
+  version is truer to the evidence, the pack is wrong: **author**.
 - **Claim does not match the dot:** rewrite the paragraph so a reader
   takes the dot's claim. Do not change the dot. If the Reader's claim is
-  truer to the evidence than the dot, the pyramid is wrong: **author**.
+  truer to the evidence than the dot, the pack is wrong: **author**.
 - **LOST:** introduce the term at or before its first use.
 - **JUMP:** add the missing step as one sentence (or one dot), or cut the
   step that needed it.
+- **CLASH:** bring the claim down to what the other one leaves standing,
+  in the main claim too. **STUCK:** finish the advice in the pack, or
+  **author** when the choice is theirs.
 - **DOUBT:** move the evidence next to the claim, or bring the claim's
   words back to its verdict. Never add a hedge, a defence or a sentence
   that argues with an imagined critic.
@@ -180,17 +234,28 @@ when the Writer acts on them.
 - **UNTRACED, INFERRED:** trace it, or cut it, or list it under
   「可能要改的地方」. An INFERRED step that a reader needs stays only if its
   sources are named in the same sentence or the next.
+- **HIDDEN:** cut it, or narrow it to what the page shows. When the claim
+  needs it and the report holds it for every case, print it in an appendix
+  table (a pack change and a minor report version). A check that
+  decides the main claim goes to the author instead (writing.md, Visible).
+- **OVERREACH:** narrow the sentence to its cells. When the pack says the
+  same, it is a pack finding.
+- **ADDED:** cut it, or put it on the pack list for the author.
 - **PARTIAL:** bring the sentence to what the passage says, or cite a
   source in the author's library that says the stronger thing. Never
   keep the stronger wording on a weaker source.
 - **NOT FOUND:** **author**: the author confirms the passage or the
   citation goes.
 - **NO ACCESS:** list it under 「可能要改的地方」 for the author to check;
-  it stays open until the author has.
-- **Objection:** never written into the text by the Writer. Sort it:
-  answered by a leaf already in the paper (name the sentence; **kept**),
-  a limitation already stated (**kept**), a stated limitation that is
-  missing (**author**, with a one-sentence limitation to offer), or a new
+  it stays open until the author has. Put works with no check at all
+  first, and those whose abstract agrees together in one line.
+- **Objection:** an outside critic's objection is never written into the
+  text by the Writer. The cost of the paper's own advice, seen in its own
+  results, is not an objection: it is the BUT of the discussion and has a
+  cell in the pack. Sort the rest:
+  answered by a leaf already in the paper (name the sentence; **no
+  change**), a limitation already stated (**no change**), a limitation that
+  is missing (**author**, with a one-sentence limitation to offer), or a new
   question (**author**). One that needs a new analysis is **REOPEN**, never
   prose. Strength-3 objections are listed first in the reply.
 
@@ -207,7 +272,7 @@ Date | rounds | isolation: separate contexts / same context
 runs: 3 / 1 | models: writer [model], readers [model]
 
 ## Skeleton read
-| ID | Round | Where (heading or dot) | Mark | Runs | Finding | Status | Change |
+| ID | Round | Where (part and claim) | Mark | Runs | Finding | Status | Change |
 
 ## Adversarial pass
 | ID | Round | Role | Where (section ¶n or sentence) | Mark | Runs | Finding | Status | Change |
@@ -219,36 +284,47 @@ for the Auditor, O1 ... for the Opponent. End with counts per mark and
 round, and the open findings. Log one TEST line per round in log.md.
 
 Cost: with three runs, a round of the pass is about six reader runs plus
-one Auditor per section. Say so to the author before the first round.
+one Auditor per section. Say so to the author before the first round. The
+light route, for a light or standard paper: one Auditor on the pack, then
+one Auditor and one Reader on the whole draft, one round, `runs: 1`.
 
 ## Role prompts
 
-**Skeleton reader.** "You are a researcher in this field. Below are the
-title, the headings and the opening sentence of every paragraph of a
-paper that is not yet written; there is no other document. Read them in
+**Skeleton reader.** "You are [reader]. Below are the
+title, the headings, the claims and their so-whats, in order, of a paper
+that is not yet written; there is no other document. Read them in
 order. Write, in one sentence each: what the whole paper will claim, and
-what each section will claim. Then list: LOST, any term used before an
-earlier line introduced it; JUMP, any two consecutive lines with a step
-missing between them. Quote the words you mean. Do not suggest rewrites."
+what each part will claim. Then list: LOST, any term used before an
+earlier line introduced it; JUMP, any two consecutive sentences with a step
+missing between them; CLASH, any two lines, anywhere, that cannot both
+hold, or a limit that takes back a claim; STUCK, any advice you could not
+act on or results that leave you without a decision. Quote the words you
+mean. Name what is missing; do not suggest rewrites."
 
-**Reader.** "You are a researcher in this field reading this manuscript
+**Reader.** "You are [reader], reading this manuscript
 for the first time. You have only the text below; there is no other
 document. Read it in order. For each paragraph, write its claim in one
 sentence in your own words. Then list: LOST, any term, symbol or
 abbreviation used before the text introduced it; JUMP, any two sentences
 with a step missing between them; DOUBT, any claim stronger than the
-evidence shown so far. Quote the words you mean. Do not suggest
-rewrites. Do not judge the style."
+evidence shown so far. Quote the words you mean. Name what is missing; do
+not suggest rewrites. Do not judge the style."
 
 **Auditor.** "Check this section against its sources. For every sentence
-that holds a number, a result or a citation, give one mark: TRACED with
-the file and field, the claims-table row or the .bib key; MISMATCH with what the source says;
-UNTRACED; or INFERRED with the sources it follows from. A number rounded
-differently from its source is MISMATCH. Then, for every citation, open
-the cited work's full text and find the passage the sentence relies on:
+that holds a number, a result, advice or a citation, give one mark: TRACED
+with the file and field, the claims-table row or the .bib key; MISMATCH
+with what the source, or another place in the paper, says; OVERREACH when
+the number is right but the sentence covers cells the source does not hold
+or drops a condition, naming the cells behind it; ADDED when it is in
+neither the pack nor a figure or table; UNTRACED; INFERRED with the sources
+it follows from; or HIDDEN when it is in the report but in no figure or
+table of the paper. A correct rounding is TRACED. Then, for every citation,
+open the cited work's full text and find the passage the sentence relies on:
 SUPPORTED with the page or section; PARTIAL with what the passage does
-say; NOT FOUND; or NO ACCESS if you cannot open it. Do not judge from a
-title or an abstract. Do not judge the writing."
+say; NOT FOUND; or NO ACCESS if you cannot open it, with whether its
+published abstract agrees or is silent (PARTIAL when it differs). Say also when the cited
+work recommends something else than this paper does and the text does not
+say so. Do not judge the writing."
 
 **Opponent.** "You are a careful reviewer in this field who doubts this
 paper. For each verdict (each Results heading, the main answer and each

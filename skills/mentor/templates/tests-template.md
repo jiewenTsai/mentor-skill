@@ -1,6 +1,8 @@
 tests.md  v0  [date]  paper: [short name]  parent: [Author, Year]
 
 Gate | ID  | Test | Object tested | Status | Evidence file
+all  | F0  | Files in place | the project folder | not run |
+all  | N1  | Author notes (blocks at Gates 4 and 5) | author-notes.md | not run |
 1    | K1  | Kill condition | plan.md tree | not run |
 1    | S0  | Day One Answer | plan.md | not run |
 1    | S1  | Parent | plan.md | not run |

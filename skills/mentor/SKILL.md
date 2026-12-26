@@ -1,15 +1,15 @@
 ---
 name: mentor
-description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a pyramid outline, then prose. Runs three phases around the tree (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
+description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a short pack (濃縮包) the author approves, then prose. Runs three phases (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "8.12.0"
+  version: "9.2.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 8.12.0. One skill, three phases, five gates. Every term is defined
+Version 9.2.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -85,8 +85,8 @@ borrowed: phase 1 is the sprint, and the draft phase 2 makes is the MVP.
 
 | Phase | Work | Gates |
 |-------|------|-------|
-| 1 Explore (at most 21 days) | Plan the tree (steps 0 to 6), run the kill leaf, decide, run the other leaves, freeze the report, build the pyramid | **1 Framing** before the kill leaf runs; the decision point after it; **2 Report** and **3 Pyramid** to leave |
-| 2 Form (one day) | Assemble the draft from the frozen pyramid: dots, skeleton read, paragraphs, files, adversarial pass, cold read | **4 Draft**, with the cold-read and gate reports |
+| 1 Explore (at most 21 days) | Plan the tree (steps 0 to 6), run the kill leaf, decide, run the other leaves, freeze the report, write the pack | **1 Framing** before the kill leaf runs; the decision point after it; **2 Report** and **3 Pyramid** (the pack) to leave |
+| 2 Form (one day) | Decode the approved pack into the draft: map, paragraphs front to back, sentence check, adversarial pass, cold read | **4 Draft**, with the cold-read and gate reports |
 | 3 Refine (about a week) | The author edits; the mentor polishes and guards the tree. Submit | **5 Release** |
 
 - Only blocking tests stop the work. Advisory questions are asked once and
@@ -133,8 +133,8 @@ borrowed: phase 1 is the sprint, and the draft phase 2 makes is the MVP.
   | Framing (idea) | o | o | o |
   | Plan, Gate 1, kill leaf and decision point | | | |
   | Other leaves and Gate 2 (leaves) | | | o |
-  | Pyramid and Gate 3 (pyramid) | | | o |
-  | Dots and skeleton read (dots) | | o | o |
+  | Pack and Gate 3 (pyramid) | | | o |
+  | Skeleton read of the pack (dots) | | o | o |
   | Adversarial pass (adversarial) | | o | o |
   | Cold read and Gate 4 (gate4) | | | o |
   | Author edits and polish (polish) | o | o | o |
@@ -237,7 +237,7 @@ Logic check: all sub-claims true => top true; one false => top falls
 1 [sub-claim, a statement]                    confidence: low
   1a test: [what is run]
      kill if: [quantity, reader's units, over which cases]   source: [why]
-              (optional; logged before the run when the author has one)
+              (a threshold, a direction, or none (describe only); logged before the run)
      checks: [what must hold before the leaf is read]
      object: [one figure, table, equation, algorithm or code listing]   KILL LEAF
 2 [sub-claim]                                 confidence: medium
@@ -334,6 +334,15 @@ sample sized to the thresholds, failed runs (counted, not dropped)
   author names with "maybe" stays in the tree (card 21).
 - A threshold must be able to fire in every cell it covers. A threshold
   that is only defined when OLD works cannot detect OLD failing.
+- The kill leaf can lose. Beside it, name the condition in the design under
+  which the paper's recommended option would come out worse (what biases
+  it, breaks its assumption or makes it costly). When the design has none,
+  the result holds by construction: add that condition, or present the
+  result as a derivation and take the next riskiest leaf as the kill leaf.
+  A how-to paper with no risky leaf says so here, and the paper never
+  calls its result a test.
+- Write down any result already known before the run (a public dataset, a
+  textbook example). The paper then says the analysis reproduces it.
 - When the author cannot write the top, sketch the open questions as an
   issue tree in the chat, find the statement worth betting on, then build
   this tree. Seed it with three questions: what is done (TASK), who would
@@ -417,6 +426,8 @@ For each leaf, kill leaf first, then lowest confidence first:
    failed or inconclusive, or described for a describe-only leaf, in a
    NOTE whose who is that reader. A condition or criterion added after
    seeing the result is logged as REREAD and named as such in the report.
+   With no second reader at hand, log it as provisional and go on; a second
+   reader confirms it before the author approves the pack.
 5. If it failed or is inconclusive, do what its ghost row says. Narrowing
    the claim after the run is fine and often the better paper; the paper
    then claims the narrower thing, as found, not as a pass of the
@@ -425,7 +436,8 @@ For each leaf, kill leaf first, then lowest confidence first:
 - The report opens with the design table and the replication of the parent.
   Every other analysis maps to a leaf or to the rule.
 - The report folder holds VERSION, estimates, tables, derived values
-  with formulas, and CHECKS. The current version sits at the top of
+  with formulas, CHECKS, and `inline.csv`: every number the prose will
+  print, already rounded and formatted as printed (files.md, Report). The current version sits at the top of
   `report/`, and the first line of VERSION names it; before a new version,
   move the old files into `report/old/v<old>/` (never delete a run). Every figure in the paper
   exists as an image in the project's `figures/` folder, with what makes
@@ -437,7 +449,9 @@ For each leaf, kill leaf first, then lowest confidence first:
   then be traced to its numbers or edited without starting over. Figure
   format follows mentor-apaquarto's figure style when it is installed;
   otherwise: drawn at the printed size, no text under 10 pt, readable in
-  greyscale, PNG at 600 dpi with a vector PDF beside it. Once frozen, a changed
+  greyscale, PNG at 600 dpi with a vector PDF beside it. Open both files
+  before the freeze: a font without Chinese glyphs or the minus sign (−)
+  can print boxes in the PDF only. Once frozen, a changed
   analysis is a new version. The paper reads only the report.
 - At the freeze, build the reproduction package: data, one script that
   reproduces every number, figure scripts.
@@ -447,7 +461,7 @@ For each leaf, kill leaf first, then lowest confidence first:
   or condition that would break it, and its checks include a numeric or
   symbolic check of the result. Every object other than a figure has a
   card, `report/objects/<label>.md` (label `tbl-`, `eq-`, `alg-` or
-  `code-`), with a YAML header: kind, caption, note (the APA note under
+  `lst-`), with a YAML header: kind, caption, note (the APA note under
   it), leaf, source and script, and for an equation symbols (what each
   symbol means, one `symbol: meaning` line each); the body holds the
   derivation in LaTeX or the algorithm in numbered steps. Every figure and
@@ -470,53 +484,88 @@ Phase 2 only assembles, so everything it needs is fixed here:
   count, abstract form, reference count. If it cannot be obtained, use
   the journal's author guidelines plus one same-type paper from a sibling
   journal, and log it;
-- the pyramid, built from the tree: the top with its verdict becomes the
-  Answer; each empirical sub-claim becomes a Results heading; the design
-  block becomes Method; HARM becomes the complication of the
-  introduction; failed or inconclusive leaves become Limitations. The
-  headings follow the tree one level per tree level: `##` per sub-claim
-  (`{#claim-N}`), `###` per leaf when a sub-claim has several
-  (`{#leaf-Na}`), in tree order (mentor-writing, writing.md). Every
-  heading and every figure or table has a label (a short topic, printed)
-  and a verdict (the answer sentence, printed first in its section or
-  where the object is first cited);
-- the writing language in plan.md, set in step 6 (ask now if empty);
+- **the pack** (`pack.md`, 濃縮包; from `templates/pack.md`), built from
+  the tree: the paper's whole argument in setup, two to four studies and
+  a remark. Setup runs Yes (the claim), And, But, Therefore, with a theory
+  cell when the journal wants that section. When the Yes is advice, HARM is
+  an And and the But is what makes the advice hard (writing.md, ABT). Each
+  study is one sub-claim (`{#claim-N}`), in tree order; the remark holds
+  the findings, the relation to earlier work, the cost of the advice, the
+  rule, the limits (failed and inconclusive leaves) and the conclusion.
+  Each cell holds a claim, and the support and so-what its template line
+  asks for. Its leaves are the figures, tables and formulas, listed and
+  not counted. Length: never over 4,000 Chinese characters or 2,000
+  English words; about a quarter of the target length is a guide, more is
+  normal in a short paper;
+- a place for every result a reader will ask for: a check that decides
+  whether the main claim holds in the reader's usual case, and a
+  describe-only result that changes the answer, each get a column in the
+  body, or a line there and an appendix table, now, because the text cannot use what no object shows;
+- the pack's header, asked once, three questions a turn at most, leaving
+  out what plan.md already answers: the readers and the details they do
+  not need; the journal's limits on words, pages, figures and tables, and
+  whether it wants a separate Method section; the target length (Chinese:
+  at most 1.5 characters for each word of a same-type English paper); the one
+  claim that may be repeated; what was run and stays out of the body
+  (reported in the supplement); what not to cite or mention. No journal
+  limit on objects: take the count of the template paper. Guidelines that
+  cannot be opened: take the limits from the template paper, mark them
+  unchecked, and go on;
 - the terms table (one name per object);
 - the claims table, each row with a source and a status (only verified
   rows enter the paper), and the core references.
 
 mentor-testing runs Gate 2 and S19 (the template profile); the mentor
-drafts the pyramid and the author approves it; mentor-testing runs D20 and
-D21. Then the report and the pyramid are frozen.
+drafts the pack, runs `scripts/check_pack.py pack.md`, has it checked
+against the report and read by strangers (the skeleton read of
+mentor-writing's `references/adversarial.md`); mentor-testing runs D20,
+D21, D25 and D26. The
+author approves the pack in their own words, best after saying the main
+claim and each study's one line without looking; the date, the pack's
+version and those words become its first line. A part they cannot say is
+not clear yet. Then the report and the pack are frozen. An approval holds
+for that version only: a change to a claim, its evidence or the order,
+adding a condition included, makes a new version. Collect such changes and
+ask once.
 
 ## Phase 2: form
 
-One day. The input is the frozen report and the frozen pyramid; nothing is
-decided here. The output is the MVP: a complete, readable, checked draft,
-not a polished one.
-1. **Dots.** Under each heading, list the opening sentence of every
-   paragraph, each with its dash (a report file and field, or a
-   reference). A dot with no dash is cut.
-2. **Skeleton read** with mentor-writing's `references/adversarial.md`:
-   readers in new contexts see only the title, headings and dots, and say
-   what the paper and each section will claim; the dots change until it
-   matches the top and the verdicts. Structure is fixed here, before any
-   paragraph exists.
-3. **Paragraphs** with mentor-writing (its `references/writing.md` and the
-   author's voice profile), one per dot, in this order: results, method
-   and theory, discussion, introduction, abstract last.
-4. **Files.** With mentor-apaquarto, if installed: four parts (setup,
-   theory, report, so-what), one figure-and-table file, Word output.
-   Otherwise one manuscript file in `paper/`. `lang` in `main.qmd` is
-   plan.md's writing language; dots and paragraphs are written in it.
-5. **Adversarial pass** with the same file: an Auditor per section as it
-   is written (numbers and citations, each citation checked against the
-   cited work's full text), then a zero-based Reader and an Opponent on
-   the whole draft, three independent runs each, in new contexts, on a
-   different model from the writer when possible; findings are kept when
-   two of three runs make them. The writer answers every kept finding; at
-   most two rounds. Saved as `paper/adversarial-report.md`.
+One day. The input is the frozen report and the approved pack; nothing is
+decided here, and with no approval of the current version nothing is
+written. (Only when the author asks agents to go on without them: the
+first line is `代理暫定：`, the output stays `draft.docx`, and the author
+gets the list of what was decided for them.) The output is
+the MVP: a complete, readable, checked draft, not a polished one. The words
+beyond the pack explain figures, formulas
+and terms and link the steps. They never add a claim.
+1. **Check the input.** The pack is approved, the report and figures are
+   frozen, the limits in the pack's header are filled, and the voice
+   profile, mentor-writing's `references/writing.md` and author-notes.md
+   (each if there is one) have been read. Anything missing is settled first.
+2. **Map.** Lay the pack out in the journal's sections in `paper/dots.md`:
+   under each heading, one line per paragraph with its pack cell, its
+   claim (the dot) and its dash (a report file and field, or a
+   reference). A dot with no dash is cut. Number the objects in order of
+   first mention; over the limit, cut.
+3. **Paragraphs** with mentor-writing, one per dot, front to back as the
+   reader meets them, the abstract last. With mentor-apaquarto, if
+   installed, straight into the part files of `paper/main.qmd`, and its
+   `build.py` makes the Word files; otherwise one manuscript file in
+   `paper/`, turned into Word with Quarto or pandoc and numbered by hand
+   (files.md, Paper). `lang` is plan.md's writing language.
+4. **Sentence check.** Every result, size words included (twice, most,
+   close to), is visible in a figure or table of the paper, or it is cut
+   (writing.md, Visible). Then `scripts/check_text.py` of mentor-writing.
+5. **Adversarial pass** with mentor-writing's `references/adversarial.md`:
+   an Auditor per section as it is written (numbers and citations, each
+   citation checked against the cited work's full text), then a
+   zero-based Reader and an Opponent on the whole draft, three
+   independent runs each, in new contexts, on a different model from the
+   writer when possible; findings are kept when two of three runs make
+   them. The writer answers every kept finding; at most two rounds. Saved
+   as `paper/adversarial-report.md`.
 6. **Cold read** with mentor-coldread, saved as `paper/coldread-report.md`.
+   Compare the claims the reader wrote down with the pack.
 7. **Gate 4** and the target tests with mentor-testing, saved as
    `paper/gates-report.md`.
 8. Fix text problems and rerun 6 and 7. A missing analysis or missing
@@ -526,7 +575,10 @@ not a polished one.
 
 The author edits; the mentor discusses, polishes, rewrites the narrative
 (mentor-writing, mentor-voice) and reruns the Gate 4 tests the edit
-touches. Before any change that touches the tree (the top, the kill leaf,
+touches. Words are changed in the draft directly. A change to a claim, its
+evidence or the order is made in pack.md first and approved, then the
+parts it touches are written again. Each Word file that leaves the project
+gets the next version number. Before any change that touches the tree (the top, the kill leaf,
 a verdict, an object) or adds an analysis, show three things: the log
 lines behind the current choice, the tests in `paper/gates-report.md` it
 would void, and the cost (which phase reopens, what reruns). The author
@@ -534,8 +586,9 @@ decides. If they go ahead, log REOPEN and return to that phase; never
 make it as a polish.
 
 The author may edit the Word file and hand it back (treehouse saves it in
-`paper/returned/` with a text version that keeps tracked changes). Merge
-the edits into the qmd files. Stop and list each edit that changes a
+`paper/returned/` with a text version that keeps tracked changes). Compare
+it with the numbered Word version the author was given (files.md, Paper)
+and merge the edits into the qmd files. Stop and list each edit that changes a
 claim, a number, a citation or the tree; the author decides, as above. The
 rest is merged and polished. If a translation exists, update it after the
 merge, and list the terms the author should check.
@@ -572,7 +625,8 @@ action. Change nothing.
 
 ## Draft mode (existing manuscript)
 
-Triggered by 「這篇稿子幫我跑一次」 or a pasted manuscript with no plan.
+Triggered by 「這篇稿子幫我跑一次」, "build the tree from this
+manuscript" or a pasted manuscript with no plan.
 A reviewer-style read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is
 mentor-coldread, not this mode; a manuscript with reviews is Revision mode.
 Fill the phase 1 plan fields from the text, each marked "inferred". Ask the
@@ -610,7 +664,7 @@ file exists.
 
 `references/files.md` is the full layout and every line format; read it
 before writing a project file, and in an existing project, check it first
-(its last section says how to move an old project). The project folder holds `plan.md`, `log.md`, `tests.md`,
+(its last section says how to move an old project). The project folder holds `plan.md`, `pack.md` from the end of phase 1, `log.md`, `tests.md`,
 `reviewer-notes.md`, `author-notes.md` once the author writes a note, `placement.yaml` once the author places an object, `status.yaml`, `report/` and `paper/`, `reviews/`
 after a decision letter, and
 `figures/` with `report/figdata/` once the first figure is made,

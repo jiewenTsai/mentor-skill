@@ -3,13 +3,13 @@ name: mentor-coldread
 description: "The cold-read half of the mentor family. Cold-read proofreader for a finished or nearly finished quantitative paper (psychometrics, methods, educational and developmental research; Chinese or English). Reads only the manuscript, as a reviewer would, and reports what to fix: claim and its qualifier, scope and verbs, numbers, terms used before they are defined, short chains, method logic, citations, reporting standard, then language. Does not rewrite the paper. Use for: 冷讀, 校稿, 幫我看稿, 審稿前檢查, 投稿前檢查, 找問題, proofread, cold read, pre-submission check, mock review. Not for 「可以投了嗎」 (mentor-testing's Gate 5 yes/no check) or for rewriting prose (mentor-writing)."
 license: CC-BY-4.0
 metadata:
-  version: "0.2.2"
+  version: "0.4.0"
   source: "mentor gate tests (tests.md), the zero-based read and reporting-standard checks from the mentor-exp test bed, and the mentor recovery experiments"
 ---
 
 # Mentor cold read
 
-Version 0.2.2. The cold-read companion of mentor: mentor builds the paper
+Version 0.4.0. The cold-read companion of mentor: mentor builds the paper
 and mentor-testing runs its gates from the author's files; this skill reads the finished
 text cold, as a reviewer would. It needs no mentor files and works on
 any manuscript. One reader, nine passes, one findings table. The passes are
@@ -40,7 +40,9 @@ suggestion that keeps the author's words; the author decides.
    小 (wording, format). Report 阻擋 before anything else.
 4. **Verify before you report.** Re-read the passage for every 阻擋 and
    重要 finding with fresh eyes, asking "is the answer somewhere else in the
-   text?" A finding the text already answers is dropped.
+   text?" A finding the text already answers is dropped. Admitting a
+   limitation is not an answer when the main conclusion still rests on it:
+   keep the finding and write 「文中已承認」.
 5. **Questions are findings too.** When the text cannot tell you whether
    something is wrong (which estimator, which version, which subset), the
    finding is the question for the author, marked 需要作者回答.
@@ -63,15 +65,16 @@ every pass and in every fix you suggest.
    the Chinese, since drafts are written in Chinese and translated.
 2. **The author's words stay.** Do not swap them in either direction,
    plain or formal: 「與」 and 「和」, 「作為」 and 「當作」 are all fine.
-   Do not rename the author's terms (連結式 stays 連結式) unless one object
+   Do not rename the author's terms unless one object
    has several names (pass 5). Do not delete a clause that carries the
    argument. Only words you add follow 淺語.
 3. **短鏈.** A claim sits next to its object (主張–物件); a meaning sits next
    to its evidence (意思–證據).
 4. **倒三角 and ABT.** Point first, then evidence, then detail and limits.
-   Introduction and Discussion run And, But, Therefore; Method and Results
-   run And, And, And.
-5. **零基.** The reader has only the text read so far. No term, symbol or
+   Introduction, Theory and Discussion state their claim first, then run
+   And, But, Therefore; Method and Results run And, And, And. A Discussion
+   paragraph ends with its so-what.
+5. **零基, 由前往後.** The reader has only the text read so far. No term, symbol or
    code name appears before it is introduced; each abstract counts as its
    own text. APA standard statistical symbols, named standard tests and a
    term defined in the very next sentence are not findings.
@@ -91,12 +94,23 @@ every pass and in every fix you suggest.
 ## Workflow
 
 1. Get the text. Convert the docx or PDF to plain text with headings,
-   tables and notes kept. Note the target journal and its paper type.
+   tables and notes kept. Note the target journal, its paper type, and the
+   reader the author names. When there is one, judge terms (pass 4) and
+   the advice (pass 6) as that reader, and the method as a specialist.
 2. Run passes 1 to 9 of `references/checklist.md` in order. Pass 1 uses
-   the abstract alone; do not read the body before it is done.
+   the abstract alone. Opening the file shows all of it, so first find the
+   line numbers of the headings (grep), read only the lines of the title
+   and the abstract, and write pass 1 down before reading on. If you have
+   already read the body, do pass 1 anyway and say so under what was not
+   checked.
 3. Verify (rule 4). Merge duplicates: one finding per problem, all places
    listed.
-4. Write the report in the author's language (Chinese by default), in the
+4. Write down the claim you took from each section, in one sentence of
+   your own. The conversation that asked for the read compares these
+   afterwards with the author's pack (濃縮包) or plan, and drops findings
+   the author has already settled in author-notes.md or log.md. You do
+   neither: you never open those files.
+5. Write the report in the author's language (Chinese by default), in the
    format below. Save it next to the manuscript as `冷讀報告.md` (in
    mentor's phase 2, as `paper/coldread-report.md`) and, if the author
    works in Word, as `.docx`.
@@ -116,6 +130,10 @@ every pass and in every fix you suggest.
 子主張：1… 2… 3…
 決定成敗的證據：…
 和正文是否一致：一致 / 不一致（哪裡）
+
+## 讀到的各節主張
+| 節 | 我讀到的主張（一句） |
+|---|---|
 
 ## 發現
 | # | 嚴重度 | Pass | 位置（節） | 原文（照引） | 問題 | 建議 | 需要作者回答 |

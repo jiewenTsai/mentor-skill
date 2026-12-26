@@ -1,0 +1,218 @@
+"""List what a reader would trip on in a draft. It lists places; a person decides.
+
+usage: python check_text.py DRAFT [--base OLD] [--pack pack.md]
+       DRAFT and OLD: .docx, .qmd (includes are followed) or .md
+  --base  the author's version. Only sentences that are not in it are searched
+          for words, because the author's own words are left alone.
+  --pack  takes the target length and the object limit from the pack's header.
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from manuscript import length, read, sentences, source  # noqa: E402
+
+WORDS = [
+    (r"從圖 ?\d+ ?可見|圖 ?\d+ ?呈現了|一目了然|相當直覺|不言而喻", "空話，直接說看到什麼"),
+    (r"值得注意的是|接下來不妨|讓我們|不難發現", "旁白，刪掉"),
+    (r"方面，", "標籤式開頭，直接說主張"),
+    (r"進行|予以|加以", "直接用動詞"),
+    (r"視為|藉由|係因|唯獨|惟(?=[，有獨])|亦(?!即)", "太文言，換成平常的字"),
+    (r"賣點|驗收|說明書|腳手架|濃縮包|kill leaf", "構思用語，不進正文"),
+    (r"如前所述|上述|前述|第[一二三四五六七八九十\d]+節", "指到別處，改成直接重講"),
+    (r"\b(delve|crucial|leverag\w+|underscor\w+|testament|landscape|nuanced)\b", "machine-text word"),
+    (r"，(?:而)?不是[^，。]{1,20}。?$|, not [^,.]{1,40}\.?$", "「……，不是 Y」的句尾，一節最多一次"),
+    (r"It (can be seen|is worth noting) that|as noted above", "empty opener"),
+]
+NUM = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|[\d.,]+ ?%?)"
+SIZE = (r"[一二兩三四五六七八九十\d.]+ ?倍|[一二兩三四五六七八九十]成|分之[一二三四]|一半|過半|大多|多半|多數|幾乎|(?<!越)接近|相近|差不多"
+        r"|都在[^，。]{0,14}(?:以內|之內|以上|以下)|(?:不到|不超過|超過|至少|最多) ?[\d.]+|遠[高低大小多少]於|全部|逐漸|明顯"
+        r"|\b(?:twice|half|most|nearly|almost|close to|gradually|all of the|thirds?|quarters?|fifths?)\b"
+        rf"|\b{NUM} in (?:every )?{NUM}\b|\b(?:fewer|less|more|lower|higher) than (?:about )?{NUM}|\bat (?:least|most) {NUM}"
+        rf"|\bbetween {NUM} and {NUM}|\b(?:much|far) (?:more|less|fewer|higher|lower|larger|smaller|wider|narrower)\b")
+
+
+def strip_cites(text):
+    """Without math, and without brackets, where APA citations use semicolons."""
+    text = re.sub(r"\$[^$]+\$", "x", text)
+    while True:
+        shorter = re.sub(r"[（(\[][^（()）\[\]]*[）)\]]", "", text)
+        if shorter == text:
+            return text
+        text = shorter
+
+
+END = r"參考文獻|References|附錄|Appendi"
+
+
+def option(name):
+    if name not in sys.argv:
+        return None
+    value = (sys.argv + [""])[sys.argv.index(name) + 1]
+    if not value or not Path(value).is_file():
+        sys.exit(f"✗ {name} 後面要接一個存在的檔案")
+    return value
+
+
+def pack_limits(path):
+    """Target length, object limit, and the labels the pack puts in the appendix."""
+    text = Path(path).read_text(encoding="utf-8-sig")
+    head = re.split(r"(?m)^## ", text)[0]
+
+    def number(names):
+        m = re.search(rf"(?:{names})[：:][^\d\n　]*(\d[\d,]*)", head)
+        return int(m.group(1).replace(",", "")) if m else None
+
+    apart = set(re.findall(r"(?mi)^\|\s*`?((?:fig|tbl)-[\w-]+)`?\s*\|[^|\n]*\|[^|\n]*\|\s*(?:附錄|appendix)", text))
+    rule = re.search(r"(?:可以反覆講的一句主張|The one claim to repeat)[：:][ \t]*([^\n]*)", head)
+    return number("全文目標字數|Target length"), number("圖表上限|Object limit"), apart, rule.group(1).strip() if rule else ""
+
+
+def objects(path, blocks):
+    """Returns (objects in the order they are numbered, order of first mention)."""
+    raw = source(path)
+    if raw and re.search(r"\{#(?:fig|tbl)-|label:\s*(?:fig|tbl)-", raw):
+        raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+        made = re.findall(r"\{#((?:fig|tbl)-[\w-]+)|#\|\s*label:\s*((?:fig|tbl)-[\w-]+)", raw)
+        made = list(dict.fromkeys(a or b for a, b in made))
+        said = list(dict.fromkeys(re.findall(r"@((?:fig|tbl)-[\w-]*\w)", raw)))
+        return made, said
+    said, made = [], []
+    names = {"圖": "圖", "表": "表", "Figure": "圖", "Table": "表"}
+    for b in blocks:
+        cap = re.match(r"\**(圖|表|Figure|Table)\s*(\d+)\**(?=$|[\s.。：:　])", b.text)
+        if b.kind in {"text", "caption"} and cap and length(b.text) < 40 and not b.text.endswith("。"):
+            made.append(names[cap.group(1)] + cap.group(2))
+        elif b.kind == "text":
+            said += [names[k] + n for k, n in re.findall(r"((?<![地附])圖|(?<![量代報附列])表|Figure|Table)\s*(\d+)", b.text)]
+    key = lambda x: (x[0], int(x[1:]))
+    return sorted(set(made), key=key), list(dict.fromkeys(said))
+
+
+def shape(path, blocks):
+    """Size of sentences and paragraphs, and works cited, beside those of English articles."""
+    raw_keys = r"(?<![\w.])@(?!fig-|tbl-|eq-|apx-|sec-|lst-)[A-Za-z][\w:-]*\w"
+    years = r"(?:19|20)\d\d[a-z]?(?=[,;，；)）])"
+    cite = raw_keys if source(path) and re.search(raw_keys, source(path)) else years
+    body, part = [], None
+    for b in blocks:
+        if b.kind == "heading" and b.level == 1:
+            if re.match(END, b.text):
+                break
+            part = b.text
+        elif b.kind == "text" and part and length(b.text) >= 25:
+            body.append((part, b.text))
+    if not body:
+        return
+    every = " ".join(t for _, t in body)
+    zh = len(re.findall(r"[\u3400-\u9fff]", every)) > len(re.findall(r"[A-Za-z]{2,}", every))
+    k, unit = (1.5, "字") if zh else (1, "詞")
+    middle = lambda v: sorted(v)[len(v) // 2]
+    s = [n for _, t in body for n in map(length, sentences(strip_cites(t))) if n > 3]
+    p = [length(strip_cites(t)) for _, t in body]
+    span = lambda a, b: f"{a * k:.0f} 到 {b * k:.0f}"
+    print("\n大小" + ("（參考值是英文論文的詞數乘 1.5）" if zh else "（參考值取自英文論文）"))
+    print(f"  句長中位數 {middle(s)} {unit}，參考 {span(20, 25)}")
+    print(f"  超過 {50 if zh else 35} {unit}的句子 {100 * sum(n > (50 if zh else 35) for n in s) / len(s):.0f}%，參考 20% 以下")
+    print(f"  段長中位數 {middle(p)} {unit}，參考 {span(100, 150)}；每段 {len(s) / len(p):.1f} 句，參考 3 到 6")
+    for name in dict.fromkeys(q for q, _ in body):
+        text = " ".join(t for q, t in body if q == name)
+        n = len(re.findall(cite, text))
+        print(f"  {name}：引用 {n} 次，每千{unit} {1000 * n / length(text):.0f} 次")
+    print("  參考：緒論與文獻每千" + ("字 10 到 13 次，討論約 7 次" if zh else "詞 15 到 20 次，討論約 10 次"))
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1].startswith("--"):
+        sys.exit(__doc__)
+    path, base = sys.argv[1], option("--base")
+    blocks = read(path)
+    known = {s for b in read(base) for s in sentences(b.text)} if base else set()
+    target, limit, apart, rule = pack_limits(option("--pack")) if option("--pack") else (None, None, set(), "")
+
+    # Length, up to the reference list
+    total, part, parts = 0, "（標題之前）", {}
+    for b in blocks:
+        if b.kind == "heading" and b.level == 1:
+            if re.match(END, b.text):
+                break
+            part = b.text
+        elif b.kind == "text":
+            parts[part] = parts.get(part, 0) + length(b.text)
+    total = sum(parts.values())
+    print("字數（不含圖表和它的標題與註、公式、文獻；數字與英文一個詞算一字）")
+    for name, n in parts.items():
+        print(f"  {n:>6}  {name}")
+    print(f"  {total:>6}  合計" + (f"，目標 {target}（{100 * total / target:.0f}%）" if target else ""))
+
+    if base:
+        old = 0
+        for b in read(base):
+            if b.kind == "heading" and b.level == 1 and re.match(END, b.text):
+                break
+            old += length(b.text) if b.kind == "text" else 0
+        print(f"  {total - old:>+6}  和前一版比" + ("（已經到目標字數，改完不要比較長）" if target and total >= target else ""))
+    if option("--pack") and not target:
+        print("  △ 濃縮包沒有填全文目標字數")
+
+    shape(path, blocks)
+
+    made, said = objects(path, blocks)
+    made, said = ([x for x in xs if x not in apart] for xs in (made, said))
+    print(f"\n正文圖表 {len(made)} 個" + (f"，上限 {limit}" if limit else "")
+          + ("" if option("--pack") or not source(path) else "（沒有給 --pack，附錄的也算在內）"))
+    if not made and re.search(r"(?:圖|表|Figure|Table)\s*\d", " ".join(b.text for b in blocks)):
+        print("  ✗ 正文提到圖表，但認不出圖表的標題，下面的檢查不算數")
+    if limit and len(made) > limit:
+        print("  ✗ 超過上限")
+    for x in made:
+        if x not in said:
+            print(f"  ✗ {x} 沒有在正文提到")
+    for x in said:
+        if x not in made:
+            print(f"  ✗ 正文提到 {x}，但找不到這個圖表")
+    for kind in ("fig", "tbl", "圖", "表"):
+        a, b = ([x for x in xs if x.startswith(kind)] for xs in (made, said))
+        if [x for x in a if x in b] != [x for x in b if x in a]:
+            print(f"  ✗ 編號順序和首次提到的順序不同：{'、'.join(b)}")
+
+    print("\n要看的字句" + ("（只看新加的句子）" if base else "（沒有給 --base，裡面可能有作者自己的字，不要直接改）"))
+    hits = sizes = 0
+    size_lines, seen = [], {}
+    for i, b in enumerate(blocks, 1):
+        if b.kind == "heading" and re.match(END, b.text):
+            break
+        if b.kind != "text":
+            continue
+        for s in sentences(b.text):
+            if len(s) > 15:
+                seen.setdefault(s, []).append(i)
+            if s in known:
+                continue
+            plain = strip_cites(s)
+            for pattern, why in WORDS:
+                for m in re.finditer(pattern, plain):
+                    hits += 1
+                    print(f"  第 {i} 段「{m.group(0)}」{why}：{s[:60]}")
+            if re.search(r"[；;—]", plain):
+                hits += 1
+                print(f"  第 {i} 段 分號或破折號：{s[:60]}")
+            if re.search(SIZE, plain, re.I):
+                sizes += 1
+                size_lines.append(f"  第 {i} 段：{s[:90]}")
+    if not hits:
+        print("  沒有")
+    for s, at in seen.items():
+        if len(at) > (2 if rule and (rule in s or s in rule) else 1):  # the rule stands twice
+            print(f"  同一句出現 {len(at)} 次（第 {'、'.join(map(str, at))} 段）：{s[:60]}")
+    if any("\t" in b.text for b in blocks) or re.search(r"\$[^$\n]*\t[^$\n]*\$", source(path)):
+        print("  ✗ 有 tab 字元，可能是 \\theta 的 \\t 被吃掉了")
+
+    print(f"\n用文字寫的數量 {sizes} 句，逐句確認圖表上看得到")
+    print("\n".join(size_lines) if size_lines else "  沒有")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()
