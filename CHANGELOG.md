@@ -1,5 +1,36 @@
 # Changelog
 
+## 9.3.0 (2026-12-27)
+A clean-up after an audit of all eight skills and three small trials.
+No rule was added to the tree; contradictions between files were removed.
+- Pack (mentor, paper-brew 2.3.0): the Yes says when it holds and how sure
+  it is. A so-what in the setup and the studies is optional. What the agent
+  inferred is marked `推論：` (`Inferred:`) and shown to the author. Method
+  cells list every reason; a cited work gets a few words on what it found;
+  tables give the two raw numbers. In the trials these were what an encoded
+  pack lost or invented most often.
+- Decoding: the figure or table is opened again before each paragraph.
+  After the sentence check, each pack cell is looked up in the text
+  (`notes/pack-check.md`), and the Auditor marks what is MISSING.
+- Kill leaf: SKILL.md and intuition card 20 now give the same cell (against
+  a rival, the practical one; against the truth, the hardest) and the same
+  question for a user habit. A reading is never the kill leaf.
+- mentor-writing 0.9.0: citations are counted with repeats, 20 to 30 per
+  1,000 English words in an introduction (13 to 20 per 1,000 Chinese
+  characters). The old 15 to 20 was a counting fault. Methods papers have
+  shorter paragraphs. The reader prompts hold the limits of their marks.
+- mentor-testing 0.11.0: Gate 4 runs once, on the whole draft; open DOUBT,
+  INFERRED and MISSING marks block. mentor-coldread 0.4.1: an introduction
+  that opens with the paper's own advice is a finding.
+- `check_pack.py`: empty or bracketed claims fail, the language is checked,
+  versions are compared in full. `check_text.py`: text after a formula is
+  no longer lost, sentences ending in an acronym are split, a missing
+  include is reported. `check_scope.py`: ids, labels and footnotes are
+  compared. mentor-apaquarto 2.2.0: `zh_apa.lua` keeps spaces in Latin
+  keywords and handles years with a letter, editors and accented names;
+  `build.py release` stops when the parts and the pack do not match.
+- `tests/`: script tests, run by `build.sh`.
+
 ## 9.2.0 (2026-12-25)
 A Chinese paper now follows the structure and the size of an English
 journal article. The numbers come from 25 English articles.

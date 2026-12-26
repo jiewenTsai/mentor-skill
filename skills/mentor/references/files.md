@@ -37,6 +37,9 @@ Moving an old project).
     _setup.qmd ...            the parts, with a leading underscore: _theory,
                               _method, _report, _sowhat, _figtbl (objects of
                               the body), _appendix
+    _abstract_en.qmd          the abstract in a second language, if any
+    zh_apa.lua  postprocess.py  _extensions/   the build's own files (see
+                              mentor-apaquarto)
     refs.bib                  the references; key: family name, year, first
                               title word, lowercase (smith2020reading)
     dots.md                   the map: pack cell, claim and dash per paragraph
@@ -46,7 +49,9 @@ Moving an old project).
   notes/                      working notes; skeleton.md (what the Skeleton
                               reader gets), plain.md (the paper as plain
                               text), pages/ (page images), pack-changes.md
-                              (old and new sentences waiting for approval)
+                              (old and new sentences waiting for approval),
+                              pack-check.md (where the text holds each pack
+                              cell)
   source/                     a manuscript written elsewhere
   reviews/round<N>/           decision letter and reviews; revision-map.md
                               and response.md once written

@@ -128,9 +128,10 @@ body is still undefined in the abstract.
 
 **Forward flow.** Also list every place that leans on something the text
 has only later: a result used before its section, a later study named as
-known, a decision explained by its outcome. Exempt: the claim and main
-result that open the introduction, the roadmap that ends it, and a
-one-sentence signpost that opens a section.
+known, a decision explained by its outcome. Exempt: the paper's answer in
+one sentence near the end of the introduction, the roadmap that ends it,
+and a one-sentence signpost that opens a section. An introduction that opens
+with the paper's own advice or numbers is a finding (小).
 
 Not listed: APA standard statistical symbols (M, SD, SE, r, d, p, z, n,
 CI, df, percentiles such as P10); named standard tests and corrections

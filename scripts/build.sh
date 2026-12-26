@@ -13,17 +13,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SKILL=skills/mentor
 VERSION=$(sed -n 's/^  version: "\(.*\)"/\1/p' "$SKILL/SKILL.md")
+PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8 python3 -m unittest discover -s tests || { echo "script tests failed"; exit 1; }
 rm -rf dist && mkdir -p dist/mentor-knowledge
 
 # 1. Claude skill zips: the skill folder at the zip root
-(cd skills && zip -qr -X ../dist/mentor-skill.zip mentor -x '*.DS_Store')
-(cd skills && zip -qr -X ../dist/mentor-framing-skill.zip mentor-framing -x '*.DS_Store')
-(cd skills && zip -qr -X ../dist/mentor-testing-skill.zip mentor-testing -x '*.DS_Store')
-(cd skills && zip -qr -X ../dist/mentor-coldread-skill.zip mentor-coldread -x '*.DS_Store')
-(cd skills && zip -qr -X ../dist/mentor-writing-skill.zip mentor-writing -x '*.DS_Store')
-(cd skills && zip -qr -X ../dist/mentor-voice-skill.zip mentor-voice -x '*.DS_Store')
-(cd skills && zip -qr -X ../dist/paper-brew-skill.zip paper-brew -x '*.DS_Store')
-(cd skills && zip -qr -X ../dist/mentor-apaquarto-skill.zip mentor-apaquarto -x '*.DS_Store')
+(cd skills && zip -qr -X ../dist/mentor-skill.zip mentor -x '*.DS_Store' '*__pycache__*')
+(cd skills && zip -qr -X ../dist/mentor-framing-skill.zip mentor-framing -x '*.DS_Store' '*__pycache__*')
+(cd skills && zip -qr -X ../dist/mentor-testing-skill.zip mentor-testing -x '*.DS_Store' '*__pycache__*')
+(cd skills && zip -qr -X ../dist/mentor-coldread-skill.zip mentor-coldread -x '*.DS_Store' '*__pycache__*')
+(cd skills && zip -qr -X ../dist/mentor-writing-skill.zip mentor-writing -x '*.DS_Store' '*__pycache__*')
+(cd skills && zip -qr -X ../dist/mentor-voice-skill.zip mentor-voice -x '*.DS_Store' '*__pycache__*')
+(cd skills && zip -qr -X ../dist/paper-brew-skill.zip paper-brew -x '*.DS_Store' '*__pycache__*')
+(cd skills && zip -qr -X ../dist/mentor-apaquarto-skill.zip mentor-apaquarto -x '*.DS_Store' '*__pycache__*')
 
 # 2. Flat knowledge files for chat apps
 K=dist/mentor-knowledge

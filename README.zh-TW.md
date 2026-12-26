@@ -3,7 +3,7 @@
 [English](README.md) | **繁體中文**
 
 一個幫你把研究構想做成論文的 AI 導師 skill，適用於計量方法、心理計量與教育研究。
-同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 9.2.0。
+同一份檔案可在 **Claude、ChatGPT、Gemini** 使用。版本 9.3.0。
 
 ## 它做什麼
 
@@ -28,17 +28,17 @@
 
 **mentor-framing**（0.2.1）在建計畫（第 1 期）之前幫想法定調：先檢查它是不是三種假 framing，再提出幾種 framing，每種附讀者讀前讀後的想法（主張草稿）、diff 草稿和 rule 草稿。也可以判讀一篇現成論文的 framing。不需要專案檔案。說「我有一個想法」「這算一篇論文嗎」「這篇的 framing 是什麼」就會用到。
 
-**mentor-testing**（0.10.0）用 mentor 的檔案跑五道關卡，只判對錯、不改檔，讓「建」和「測」分在兩個 skill。說「跑關卡」「稻草人檢查」「可以投了嗎」就會用到。
+**mentor-testing**（0.11.0）用 mentor 的檔案跑五道關卡，只判對錯、不改檔，讓「建」和「測」分在兩個 skill。說「跑關卡」「稻草人檢查」「可以投了嗎」就會用到。
 
-**mentor-writing**（0.8.2）負責文字：中英起草、潤稿、翻譯、cover letter、審稿回覆，用淺語、短鏈來寫。作者有文風檔時，就照文風檔寫，語氣比一般方法論文溫一點。說「幫我寫這一節」「潤稿」「翻譯」就會用到。
+**mentor-writing**（0.9.0）負責文字：中英起草、潤稿、翻譯、cover letter、審稿回覆，用淺語、短鏈來寫。作者有文風檔時，就照文風檔寫，語氣比一般方法論文溫一點。說「幫我寫這一節」「潤稿」「翻譯」就會用到。
 
 **mentor-voice**（0.1.2）負責建立文風檔。它先量作者自己寫的三到五篇文章，再請作者修改幾輪短範本來校準，也可以檢查一段文字像不像作者。完整的文風檔留在作者手上，不公開；`examples/voice-profile-example.md` 是一位作者校準四輪後的文風檔，只放規則。說「寫得像我」「建立文風檔」「這段像不像我」就會用到。
 
-**paper-brew**（2.2.1）管濃縮包到全文這一段：先和作者把想法提煉成濃縮包，作者核准後，照六個步驟泡開成全文；改稿時先判斷要改濃縮包還是只改字句。說「濃縮包」「泡開」就會用到。
+**paper-brew**（2.3.0）管濃縮包到全文這一段：先和作者把想法提煉成濃縮包，作者核准後，照六個步驟泡開成全文；改稿時先判斷要改濃縮包還是只改字句。說「濃縮包」「泡開」就會用到。
 
-**mentor-apaquarto**（2.1.1）管文件：用 Quarto 和 apaquarto 建專案，qmd 只有一份，輸出有版本號的 A4 Word，也能把作者在 Word 上的修改寫回 qmd。需要 Quarto 和 R；看頁面圖檔需要 Windows 版的 Word。說「建 qmd」「輸出 word」就會用到。
+**mentor-apaquarto**（2.2.0）管文件：用 Quarto 和 apaquarto 建專案，qmd 只有一份，輸出有版本號的 A4 Word，也能把作者在 Word 上的修改寫回 qmd。需要 Quarto 和 R；看頁面圖檔需要 Windows 版的 Word。說「建 qmd」「輸出 word」就會用到。
 
-**mentor-coldread**（0.4.0）是給完成稿用的搭配 skill。它只讀稿子本身，像同領域的審稿人一樣讀，交出一張依嚴重度排序的發現表：主張與限定條件、範圍與動詞、數字、先用後定義的詞、方法邏輯、引用、報告標準，最後才看語言。不需要 mentor 的檔案。說「冷讀」「校稿」「投稿前檢查」就會用到。它只找問題、不改稿；「可以投了嗎」仍由 mentor-testing 的 Gate 5 回答。
+**mentor-coldread**（0.4.1）是給完成稿用的搭配 skill。它只讀稿子本身，像同領域的審稿人一樣讀，交出一張依嚴重度排序的發現表：主張與限定條件、範圍與動詞、數字、先用後定義的詞、方法邏輯、引用、報告標準，最後才看語言。不需要 mentor 的檔案。說「冷讀」「校稿」「投稿前檢查」就會用到。它只找問題、不改稿；「可以投了嗎」仍由 mentor-testing 的 Gate 5 回答。
 
 ## 安裝
 
@@ -137,7 +137,8 @@ skills/mentor-apaquarto/
   scripts/build.py         輸出 draft、有版本號的 Word、純文字與頁面圖檔
   templates/zh_apa.lua     中文引用的標點
 prompts/instructions.md    給 ChatGPT／Gemini 的精簡指令（< 8000 字元）
-scripts/build.sh           產生 dist/ 的七個 zip
+tests/                     程式的自動測試
+scripts/build.sh           先跑程式測試，再產生 dist/ 的九個 zip
 ```
 
 自己打包：`./scripts/build.sh`。推一個 `v*` tag，GitHub Actions 會自動建 Release 並附上九個 zip。

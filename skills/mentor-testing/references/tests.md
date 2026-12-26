@@ -37,8 +37,8 @@ F0 and N1 run at every gate; the table lists the rest.
 |------|------|----------|----------------------|
 | 1 Framing | Phase 1 plan written, before the kill leaf runs | K1, S0, S1, S2, S5, S22, F1, T2 and T3 on the OLD row, T6 on the HARM row | L3 |
 | 2 Report | Leaving phase 1: report ready to freeze | K2, K3, C1, C2, and M1–M3, M5–M7 (method property) or P2, P4 (description or effect) | Purpose interrogation |
-| 3 Pyramid (the pack) | Leaving phase 1. Before the pack is drafted: S19. Before the author approves it: D20, D21, D25, D26 | S19, D20, D21, D25, D26 | Outsider read of the pack |
-| 4 Draft | Phase 2: each part, then the whole; saved as paper/gates-report.md with the target tests | D1, D2, D3, D11, D14, D18, D21, D22, D23, D24, D26, C3, C5, T1–T6 on new text | D4, L1 |
+| 3 Pyramid (the pack) | Leaving phase 1. Before the pack is drafted: S19. Before the author approves it: D20, D21, D25, D26 | S19, D20, D21, D25, D26 | When the skeleton read was skipped: one outsider reads the pack |
+| 4 Draft | Phase 2: the whole draft, after the cold read; saved as paper/gates-report.md with the target tests | D1, D2, D3, D11, D14, D18, D21, D22, D23, D24, D26, C3, C5, T1–T6 on new text | D4, L1 |
 | 5 Release | End of phase 3, 「可以投了嗎」 | The four submit items, every row of tests.md passing | — |
 
 How-to (software or tutorial) paper: run only S0, S1, M2, D1–D3 and one
@@ -196,10 +196,10 @@ starts with details or caveats. Do not help reword a not-met purpose.
 
 - **D1 Numbers.** Every number in the text matches a file and field of the
   frozen report, and a reader can see it, or read it off, in a figure or
-  table of the paper or its appendix. Size words count (twice, most, close to). Exempt: fit
-  indices, the reliability used, coverage and type I error when the main
-  claim does not rest on them, facts of the design, and a worked example
-  whose inputs are on the page.
+  table of the paper or its appendix. Size words count (twice, most, close
+  to). Exempt, unless the main claim rests on them: fit indices, the
+  reliability used, coverage, type I error, facts of the design. Exempt
+  too: a worked example whose inputs are on the page.
 - **D2 Consistency.** A number matches across abstract, tables and text.
 - **D3 One name per object**, matching the terms table.
 - **D11 Length.** No section more than 20 percent over its budget (10
@@ -219,12 +219,12 @@ starts with details or caveats. Do not help reword a not-met purpose.
 - **D23 Read cold.** In `paper/adversarial-report.md`, the last Reader
   round ran in separate contexts, its claim matches the dot for every
   paragraph (in at least two of three runs, or in the one run when
-  `runs: 1`), and no kept LOST or JUMP is open (status author counts as
+  `runs: 1`), and no kept LOST, JUMP or DOUBT is open (status author counts as
   closed only with the author's reply logged). Not applicable, with the
   reason, when no separate context could be had or log.md has a SKIP line
   for the pass (part `step.adversarial`).
 - **D24 Traced.** In the same report, the last Auditor round has no
-  MISMATCH, OVERREACH, ADDED, UNTRACED, HIDDEN, PARTIAL or NOT FOUND open
+  MISMATCH, OVERREACH, ADDED, MISSING, UNTRACED, INFERRED, HIDDEN, PARTIAL or NOT FOUND open
   (`part` counts as open), it read every sentence changed since, every
   NO ACCESS citation is listed for the author and closed only with the author's reply
   logged; and every kept strength-3 objection has a status. Not

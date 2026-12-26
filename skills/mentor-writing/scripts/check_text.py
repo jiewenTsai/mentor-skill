@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from manuscript import length, read, sentences, source  # noqa: E402
+from manuscript import length, read, sentences, source, warn_missing  # noqa: E402
 
 WORDS = [
     (r"從圖 ?\d+ ?可見|圖 ?\d+ ?呈現了|一目了然|相當直覺|不言而喻", "空話，直接說看到什麼"),
@@ -26,7 +26,7 @@ WORDS = [
     (r"It (can be seen|is worth noting) that|as noted above", "empty opener"),
 ]
 NUM = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|[\d.,]+ ?%?)"
-SIZE = (r"[一二兩三四五六七八九十\d.]+ ?倍|[一二兩三四五六七八九十]成|分之[一二三四]|一半|過半|大多|多半|多數|幾乎|(?<!越)接近|相近|差不多"
+SIZE = (r"[一二兩三四五六七八九十\d.]+ ?倍|(?<!第)[一二兩三四五六七八九十]成(?!分(?!數)|不變|長(?!者|輩)|員(?!工)|績)|分之[一二三四]|一半|過半|大多|多半|多數|幾乎|(?<!越)接近|相近|差不多"
         r"|都在[^，。]{0,14}(?:以內|之內|以上|以下)|(?:不到|不超過|超過|至少|最多) ?[\d.]+|遠[高低大小多少]於|全部|逐漸|明顯"
         r"|\b(?:twice|half|most|nearly|almost|close to|gradually|all of the|thirds?|quarters?|fifths?)\b"
         rf"|\b{NUM} in (?:every )?{NUM}\b|\b(?:fewer|less|more|lower|higher) than (?:about )?{NUM}|\bat (?:least|most) {NUM}"
@@ -72,16 +72,16 @@ def pack_limits(path):
 def objects(path, blocks):
     """Returns (objects in the order they are numbered, order of first mention)."""
     raw = source(path)
-    if raw and re.search(r"\{#(?:fig|tbl)-|label:\s*(?:fig|tbl)-", raw):
-        raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
-        made = re.findall(r"\{#((?:fig|tbl)-[\w-]+)|#\|\s*label:\s*((?:fig|tbl)-[\w-]+)", raw)
+    raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+    made = re.findall(r"\{(?:[^{}]*\s)?#((?:fig|tbl)-[\w-]+)|(?:#|//|%%)\|\s*label:\s*[\"']?((?:fig|tbl)-[\w-]+)", raw)
+    if made:
         made = list(dict.fromkeys(a or b for a, b in made))
         said = list(dict.fromkeys(re.findall(r"@((?:fig|tbl)-[\w-]*\w)", raw)))
         return made, said
     said, made = [], []
     names = {"圖": "圖", "表": "表", "Figure": "圖", "Table": "表"}
     for b in blocks:
-        cap = re.match(r"\**(圖|表|Figure|Table)\s*(\d+)\**(?=$|[\s.。：:　])", b.text)
+        cap = re.match(r"\**(圖|表|Figure|Table)\s*(\d+)\**(?=$|[.。：:]|\s+(?![\sa-z]))", b.text)
         if b.kind in {"text", "caption"} and cap and length(b.text) < 40 and not b.text.endswith("。"):
             made.append(names[cap.group(1)] + cap.group(2))
         elif b.kind == "text":
@@ -90,11 +90,30 @@ def objects(path, blocks):
     return sorted(set(made), key=key), list(dict.fromkeys(said))
 
 
+# Quarto's own cross-references, and names often given to added ones, are not citations
+KEY = (r"(?<![\w.])@(?!(?:fig|tbl|eq|sec|lst|alg|code|apx|app|thm|lem|cor|prp|cnj|def|exm|exr|sol|rem|tip|nte|wrn|imp|cau)-)"
+       r"\w+(?:[:.#$%&+?<>~/-]+\w+)*")
+YEAR = r"(?:19|20)\d\d[a-z]?(?=[,;，；)）])"
+NAME = r"([\u3400-\u9fff]{1,2}|[^\W\d_\u3400-\u9fff][\w-]*)(?:['’]s)?(?:,? et al\.?| ?等人?)?[\s,，(（\[\]]*$"
+
+
+def cited(text, keys):
+    """The work behind each mention. Without citation keys a work is the year and
+    the name next to it, the same in "(A & B, 2020)" and "A and B (2020)"."""
+    if keys:
+        return re.findall(KEY, text)
+    out, name, end = [], "", 0
+    for m in re.finditer(YEAR, text):
+        near = re.search(NAME, text[max(end, m.start() - 60):m.start()])
+        name = near.group(1) if near else name  # "(A, 2019, 2020)" is two works
+        out.append((name, m.group(0)))
+        end = m.end()
+    return out
+
+
 def shape(path, blocks):
     """Size of sentences and paragraphs, and works cited, beside those of English articles."""
-    raw_keys = r"(?<![\w.])@(?!fig-|tbl-|eq-|apx-|sec-|lst-)[A-Za-z][\w:-]*\w"
-    years = r"(?:19|20)\d\d[a-z]?(?=[,;，；)）])"
-    cite = raw_keys if source(path) and re.search(raw_keys, source(path)) else years
+    keys = any(re.search(KEY, b.text) for b in blocks if b.kind == "text")
     body, part = [], None
     for b in blocks:
         if b.kind == "heading" and b.level == 1:
@@ -118,9 +137,12 @@ def shape(path, blocks):
     print(f"  段長中位數 {middle(p)} {unit}，參考 {span(100, 150)}；每段 {len(s) / len(p):.1f} 句，參考 3 到 6")
     for name in dict.fromkeys(q for q, _ in body):
         text = " ".join(t for q, t in body if q == name)
-        n = len(re.findall(cite, text))
-        print(f"  {name}：引用 {n} 次，每千{unit} {1000 * n / length(text):.0f} 次")
-    print("  參考：緒論與文獻每千" + ("字 10 到 13 次，討論約 7 次" if zh else "詞 15 到 20 次，討論約 10 次"))
+        found = cited(text, keys)
+        works = len(set(found))
+        print(f"  {name}：引用 {len(found)} 次（同一篇重複也算），每千{unit} {1000 * len(found) / length(text):.0f} 次；文獻 {works} 篇")
+    print("  參考（和次數比，不和篇數比）：緒論與文獻每千" + ("字 13 到 20 次，討論約 7 次" if zh else "詞 20 到 30 次，討論約 10 次"))
+    if not keys:
+        print("  △ 稿子沒有引用代碼，篇數是用作者和年份估的")
 
 
 def main():
@@ -128,7 +150,10 @@ def main():
         sys.exit(__doc__)
     path, base = sys.argv[1], option("--base")
     blocks = read(path)
-    known = {s for b in read(base) for s in sentences(b.text)} if base else set()
+    old_blocks = read(base) if base else []
+    warn_missing(Path(path).name, blocks)
+    warn_missing(Path(base).name if base else "", old_blocks)
+    known = {s for b in old_blocks for s in sentences(b.text)}
     target, limit, apart, rule = pack_limits(option("--pack")) if option("--pack") else (None, None, set(), "")
 
     # Length, up to the reference list
@@ -148,11 +173,14 @@ def main():
 
     if base:
         old = 0
-        for b in read(base):
+        for b in old_blocks:
             if b.kind == "heading" and b.level == 1 and re.match(END, b.text):
                 break
             old += length(b.text) if b.kind == "text" else 0
         print(f"  {total - old:>+6}  和前一版比" + ("（已經到目標字數，改完不要比較長）" if target and total >= target else ""))
+    notes = sum(b.kind == "footnote" for b in blocks)
+    if notes:
+        print(f"  △ Word 註腳 {notes} 個，沒有算進字數，用詞也沒有檢查")
     if option("--pack") and not target:
         print("  △ 濃縮包沒有填全文目標字數")
 

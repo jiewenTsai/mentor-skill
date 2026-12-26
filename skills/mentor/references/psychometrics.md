@@ -81,9 +81,10 @@ outcome.
   estimate the same quantity. Then separate three questions: is the
   algorithm correct, did it converge to an identified solution, is the
   inference valid.
-- **Kill leaf.** Often a reading: does the parent's design already cover
-  the condition? Otherwise the cheapest test of the claim most likely to
-  fail, chosen by shape (SKILL.md, step 3).
+- **Kill leaf.** The cheapest test of the claim most likely to end the
+  paper as planned, chosen by shape (SKILL.md, step 3). Whether the parent's
+  design already covers the condition is settled earlier, in step 2; that
+  reading is not a kill leaf.
 - **Negligible range.** In the reader's units: a difference in a score, a
   classification rate, a reliability, a rejection rate or a standard error
   that no applied user would act on. Not "bias below 0.05" by default.
@@ -115,8 +116,8 @@ outcome.
 |-----------|-----------------|
 | Introduction | Introduction: the claim, what is known, the complication, the question (writing.md, ABT). HARM is the complication, or what is known when the claim is advice |
 | Theory | Background and model: the model ladder, identification, estimator |
-| Report, first heading | Method: design table, data-generating model, outcomes |
-| Report, the rest | Results: replication of the parent, simulation, real-data demonstration |
+| Method | Method: design table, data-generating model, outcomes. The opening of each study when the journal has no Method section |
+| Report | Results: replication of the parent, simulation, real-data demonstration |
 | So-what | Discussion: purpose verdicts, the rule, the switching aid, limitations as the boundary of the result |
 
 ## Journals

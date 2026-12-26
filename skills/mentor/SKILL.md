@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a short pack (濃縮包) the author approves, then prose. Runs three phases (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "9.2.0"
+  version: "9.3.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 9.2.0. One skill, three phases, five gates. Every term is defined
+Version 9.3.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -314,15 +314,18 @@ sample sized to the thresholds, failed runs (counted, not dropped)
   (correctness, a lineage reading, algebra under the model) is not a kill
   leaf. Before choosing, find the leaf that tests whether NEW does its
   own job against a reference (the truth, the incumbent where both fit,
-  the test it stands in for); in its hardest cell it is usually the kill
-  leaf, and a contrast with a patch, a default or a structure check is a
+  the test it stands in for); that leaf is usually the kill leaf, in the
+  practical cell against a rival, in the cells both fit against incumbent
+  software, in the hardest cell against the truth or a measurement it
+  stands in for. Except in a tutorial, a contrast with a patch, a default or a structure check is a
   sub-claim (intuition card 20). The job is the author's complaint: a
   comparison the author only mentions in passing is a sub-claim, not the
   kill leaf. A complaint about a user habit (skipping a check,
   assuming something is zero) is the HARM. The kill leaf is OLD's harm
   against the truth only when the author would drop the paper if the
-  habit turned out harmless and that harm could come out small;
-  otherwise it is NEW against its reference and the habit's cost is a
+  habit turned out harmless, nobody has shown the harm yet and it could
+  come out small (guess that the author would not drop it until they answer,
+  unless the idea itself asks what the habit costs); otherwise it is NEW against its reference and the habit's cost is a
   sub-claim (card 20). When candidate trees are close, prefer
   the test whose outcome changes which tree is on top.
 - Keep the tree as modest as the author's idea. Sub-claim 1 holds by
@@ -493,7 +496,17 @@ Phase 2 only assembles, so everything it needs is fixed here:
   the findings, the relation to earlier work, the cost of the advice, the
   rule, the limits (failed and inconclusive leaves) and the conclusion.
   Each cell holds a claim, and the support and so-what its template line
-  asks for. Its leaves are the figures, tables and formulas, listed and
+  asks for. The Yes also says when it holds and how sure it is. In the setup and
+  the studies, a so-what is left out when you cannot name what the reader
+  would do or know because of it; in the remark's findings, relation and
+  cost cells, ask the author instead. What neither the report, a source nor
+  the author said is marked `推論：` (`Inferred:`) and shown to the author
+  with the pack; approval settles it, and the mark never enters the text.
+  A table gives the two raw numbers, not only their difference; a curve
+  gives its course. The author's advice stays in the author's words, and a
+  limit the agent adds is a separate marked sentence. Easily lost on the way in, so check
+  them last: conditions and strength, the reasons for each method choice,
+  why one study leads to the next, and what each cited work found. The pack's leaves are the figures, tables and formulas, listed and
   not counted. Length: never over 4,000 Chinese characters or 2,000
   English words; about a quarter of the target length is a guide, more is
   normal in a short paper;
@@ -508,7 +521,9 @@ Phase 2 only assembles, so everything it needs is fixed here:
   at most 1.5 characters for each word of a same-type English paper); the one
   claim that may be repeated; what was run and stays out of the body
   (reported in the supplement); what not to cite or mention. No journal
-  limit on objects: take the count of the template paper. Guidelines that
+  limit on objects: take the count of the template paper, or without one,
+  two per study and one or two for the remark, for the author to confirm.
+  Guidelines that
   cannot be opened: take the limits from the template paper, mark them
   unchecked, and go on;
 - the terms table (one name per object);
@@ -548,21 +563,33 @@ and terms and link the steps. They never add a claim.
    reference). A dot with no dash is cut. Number the objects in order of
    first mention; over the limit, cut.
 3. **Paragraphs** with mentor-writing, one per dot, front to back as the
-   reader meets them, the abstract last. With mentor-apaquarto, if
+   reader meets them, the abstract last. Open the cell's figure or table
+   again before each paragraph. A number the pack got wrong is corrected
+   from the object. When that changes a claim's direction, scope or
+   strength, write both versions in `notes/pack-changes.md`, leave that
+   paragraph, go on, and ask the author once. With mentor-apaquarto, if
    installed, straight into the part files of `paper/main.qmd`, and its
    `build.py` makes the Word files; otherwise one manuscript file in
    `paper/`, turned into Word with Quarto or pandoc and numbered by hand
    (files.md, Paper). `lang` is plan.md's writing language.
 4. **Sentence check.** Every result, size words included (twice, most,
    close to), is visible in a figure or table of the paper, or it is cut
-   (writing.md, Visible). Then `scripts/check_text.py` of mentor-writing.
+   (writing.md, Visible). Advice, reasons, limits and closing sentences are
+   checked against the pack the same way. Then the other way round: for
+   each pack cell, its condition, reasons and link to the next study
+   (if there is one) included, write the paragraph that holds it in `notes/pack-check.md`; a
+   cell with none is added, or the author is told why not. Then
+   `scripts/check_text.py` of mentor-writing.
 5. **Adversarial pass** with mentor-writing's `references/adversarial.md`:
    an Auditor per section as it is written (numbers and citations, each
-   citation checked against the cited work's full text), then a
+   citation checked against the cited work's full text) and once on the
+   whole draft for what the pack holds and the text lost, then a
    zero-based Reader and an Opponent on the whole draft, three
    independent runs each, in new contexts, on a different model from the
    writer when possible; findings are kept when two of three runs make
-   them. The writer answers every kept finding; at most two rounds. Saved
+   them. When this optional step is done for a standard or light paper,
+   take the light route instead: one Auditor and one Reader, one round
+   (adversarial.md, Cost). The writer answers every kept finding; at most two rounds. Saved
    as `paper/adversarial-report.md`.
 6. **Cold read** with mentor-coldread, saved as `paper/coldread-report.md`.
    Compare the claims the reader wrote down with the pack.

@@ -3,12 +3,12 @@ name: mentor-apaquarto
 description: "Builds and tests the Quarto project of a paper with apaquarto: the part qmd files that the pack is decoded into, one figure-and-table qmd, a main.qmd with includes, A4 Word output with version numbers, edits the author made in Word written back to the qmd, figure style with ggprism, citation key format, and render checks. Use for 「建 qmd」「apaquarto」「輸出 word」「出一版 word」「Word 改完寫回 qmd」「合併總檔」「檢查 render」「畫圖主題」 or /mentor-apaquarto."
 license: CC-BY-4.0
 metadata:
-  version: "2.1.1"
+  version: "2.2.0"
 ---
 
 # Mentor apaquarto
 
-Version 2.1.1. The document layer of the mentor family. The pack
+Version 2.2.0. The document layer of the mentor family. The pack
 (`pack.md`, 濃縮包) holds what the paper says, paper-brew decodes it,
 mentor-writing writes the prose, mentor-testing tests the content. This
 skill builds the Quarto project the prose is written into from the first
@@ -27,7 +27,7 @@ stay as they are for the version they were tested on.
 project/
   pack.md                # the approved pack
   report/                # frozen report, read only (VERSION, estimates, fit, tables, figdata, derived, CHECKS, inline.csv)
-  figures/               # image files only, made by the figure scripts from figdata
+  figures/               # every figure's image, made by its script from figdata, and a diagram's source
   archive/v<N>/          # the qmd files behind Word version N, made by build.py
   paper/
     main.qmd             # YAML, one read-only report chunk, includes
@@ -126,7 +126,11 @@ format:
 
 Without the filter a citation prints as 「Barnett 等 (2005)」 with
 half-width brackets, a Chinese reference as 「王小明, 李大華, & 林美玉.」, and
-a space stands before every 表 and 圖. It changes punctuation only.
+a space stands before every 表 and 圖. It changes punctuation only. In one
+bracket each work keeps its own commas: 「（Lord, 1960；王小明，2020）」. A
+project keeps the filter it was built with; copy the new `zh_apa.lua` in by
+hand to update it. Write Chinese authors in refs.bib as whole names in
+braces, `{王小明} and {李大華}`.
 Without the labels, English ones appear in the output:
 
 ```yaml
@@ -365,7 +369,9 @@ python build.py pages [FILE.docx]        # notes/pages/p01.png ..., to look at
   co-author or a journal. It gets the next number and never overwrites an
   earlier one. The script also copies the qmd files and the pack to
   `archive/v7/` and writes one line in log.md. It refuses when pack.md
-  exists and its first line does not approve its current version, and when
+  exists and its first line does not approve its current version, when an
+  included part file names another pack version in its first line, when
+  pack.md changed after an earlier release under the same version, and when
   its own check finds a fault (a ✗).
 - **Draft** is for checking the render. It has no number. Look at its pages
   before a release.
@@ -441,7 +447,7 @@ TEST line per result in log.md, with who set to mentor-apaquarto.
   and has the caption of its card, when it has one, word for word. Every image path exists, and
   the body holds no more objects than the pack's limit.
 - Q7 Pack version. The comment line of each part file equals the version
-  in pack.md, and pack.md's approval line is filled.
+  in pack.md, and pack.md's approval line names that same version.
 - Q8 Text-location references. The D18 scan on the part files.
 - Q12 Figure text size. Every figure script uses the paper's one theme
   object, sets its output size in cm, and sets no text size below 10 pt.

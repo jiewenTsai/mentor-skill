@@ -4,9 +4,13 @@
 
 <!-- 第一行寫「核准：日期，v1，作者的原話」，版本要和下面的版本相同。空白就不寫全文。
      計字從 ## Setup 到 ## 葉子 之前。方括號是待填。「可不留」的格子用不到就刪。
+     so-what 想不出讀者會因此多做什麼或多知道什麼，就整行刪掉，不要硬寫。
+     Remark 的發現、關係、代價三格例外：討論每段都要有，想不出來就問作者。
+     報表、文獻和作者都沒說過、由代理自己推出來的主張或 so-what，前面寫「推論：」，這樣作者才看得出哪幾句是代理推的。
+     文獻寫成 smith2020reading（它發現了什麼，幾個字）；同一篇寫過一次，後面可以只寫 key。
      英文濃縮包的欄名依序是 Approved, Paper title, Version, Target journal, Limits, Target length,
      Section budgets, Object limit, Language, Main reader, The one claim to repeat, Run but not in the body,
-     Not cited or mentioned；格子是 Claim, Support, So-what；段落是 Yes, And, But, Therefore, Theory, Route,
+     Not cited or mentioned；格子是 Claim, Condition, Support, So-what，推論寫 Inferred:；段落是 Yes, And, But, Therefore, Theory, Route,
      Question, Data and method, Finding 1, Finding 2 or boundary, Summary, Findings, Relation to earlier work,
      Cost, Advice, Limits, Conclusion；最後一節是 ## Leaves。 -->
 
@@ -27,12 +31,13 @@
 
 ### Yes：主張
 - 主張：[這篇的主張，不是背景。用到讀者不懂的詞，就在這一格用白話說]
+- 條件：[在什麼情況下成立、把握多大。全文說到這個主張時，強度不能超過這一行]
 - 支持點：
 - so-what：
 
 ### And：已知什麼
 - 主張：[已知的事，分成 2 到 4 個發現。Yes 是一項建議時，舊做法的壞處也寫在這裡]
-- 支持點：[每個發現列出支持它的文獻，這一格不限 3 個]
+- 支持點：[每個發現列出支持它的文獻，和那篇發現了什麼。這一格不限 3 個]
 - so-what：
 
 ### But：主張難在哪裡
@@ -61,10 +66,10 @@
 
 ### 資料與方法
 - 主張：[第一句是做法，其餘最多兩句]
-- 支持點：
+- 支持點：[樣本、模型、指標、門檻各為什麼這樣選，一項幾個字，全部列出，不限 3 個；圖表標籤]
 
 ### 發現一
-- 主張：[第一句是發現；裡面的數字要在支持點的圖表上看得到]
+- 主張：[第一句是發現；裡面的數字要在支持點的圖表上看得到。表格寫兩個原始數字，不只寫差距；曲線寫它怎麼走，例如先升、三歲後變平]
 - 支持點：[圖表標籤，看哪一格]
 - so-what：
 
@@ -74,7 +79,7 @@
 - so-what：
 
 ### 小結
-- 主張：[這個 study 的答案，以及它讓下一個問題變成什麼]
+- 主張：[這個 study 的答案，以及它為什麼會帶出下一個 study 的問題。最後一個 study 只寫答案]
 
 ## Study 2：[子主張，一句] {#claim-2}
 
@@ -116,7 +121,7 @@
 - so-what：
 
 ### 建議
-- 主張：[在什麼情況下，誰做什麼決定。結果互相矛盾時怎麼決定也要寫。三個步驟以上或有分岔，就列成一張表，放進葉子清單，這一格只寫主要的決定]
+- 主張：[在什麼情況下，誰做什麼決定。作者說過的建議照原話寫；代理加的限制另起一句，前面寫「推論：」。結果互相矛盾時怎麼決定也要寫。三個步驟以上或有分岔，就列成一張表，放進葉子清單，這一格只寫主要的決定]
 - 支持點：[步驟表，或讀者做得完每一步的附錄程式]
 - so-what：
 

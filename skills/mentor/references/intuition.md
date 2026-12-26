@@ -38,8 +38,9 @@ author choose. Each card says when it does not apply.
    an author noun. (With merging, the author's answers raised Tree Recovery
    by 18 points in batch 3, against 4 in batch 2.)
 4. **Kill leaf.** Start from the shape default (SKILL.md, step 3), then
-   apply card 20: if a leaf tests NEW against its reference, that leaf in
-   its hardest cell is the kill leaf. When two trees are close, prefer the
+   apply card 20: if a leaf tests NEW against its reference, that leaf is
+   the kill leaf, in the practical cell for a head-to-head with a rival, in
+   the hardest cell otherwise. When two trees are close, prefer the
    cheapest test whose outcome changes which tree is on top.
 5. **Make it hold (card 19).** Before showing the tree, check it against
    card 19. A plan that impresses but will not survive the data is the
@@ -203,8 +204,9 @@ yet"; also a citer list with fewer than about five real citers.
 **Bet:** the paper still states a verdict, usually the one card 7 or card 3
 points to.
 
-**Propose:** do not move the probabilities. Keep the verdict clause as
-option (a) with its kill leaf. Log "author will not predict".
+**Propose:** do not move the probabilities. Keep the verdict clause of the
+top as option (a) with its kill leaf. Log "author will not predict". This
+is about the top; a "no bet" on one sub-claim adds none (card 21).
 
 ## 10. A tool or resource paper claims it works, not what it finds [2 papers]
 
@@ -213,7 +215,9 @@ format, tools to find and pull", "accuracy is in the methods paper".
 
 **Bet:** the claims are the architecture or standard, breadth, a short
 workflow, and demos spanning the classes the author names. No accuracy
-study, no head-to-head, no findings clause.
+study, no head-to-head, no findings clause. Not for new software that fits
+a model existing software already fits: there the kill leaf is agreement
+with it where both fit (SKILL.md, step 3).
 
 **Propose:** kill leaf = the contrast on the running example (card 14).
 The hardest case is a demo when the authors wrote the software.
@@ -335,9 +339,12 @@ leaf a "precondition".
 In recovered papers the key's test was often already in the tree as
 another leaf or a sub-claim.
 
-**Propose:** kill leaf = NEW against its reference, in the hardest cell
-(the most extreme condition, the smallest n, the subsample measured both
-ways).
+**Propose:** kill leaf = NEW against its reference. Head-to-head with a
+rival: in the practical cell where users would choose, and the hardest cell
+is a boundary leaf. Agreement with incumbent software: in the cells both
+fit. Against the truth, or a measurement NEW stands in for:
+in the hardest cell (the most extreme condition, the smallest n, the
+subsample measured both ways).
 The contrast with a patch or default is a sub-claim.
 
 **Which job:** read it from the author's complaint (HARM), which a fuzzy
@@ -357,34 +364,30 @@ author always has.
 A test the author mentions in passing is not the job.
 A complaint about a user habit (users skip a check, report one value as
 if certain, assume something is zero, keep a default model) is the HARM.
-Whether it is also the job depends on what the paper must establish
-first:
-- The habit's cost has not been shown yet ("nobody has looked at what
-  ignoring X does", "people just assume X away"): the kill leaf is OLD's
-  harm against the truth or the correct model, in the conditions users
-  actually meet (the paper ends if the habit turns out harmless). NEW,
-  any remedy, and a verdict change on the worked example are sub-claims.
-  This holds only when the harm is a number that could come out small
-  (a bias, an error rate, a share of wrong decisions). When OLD's
+Whether it is also the job depends on one question to the author: "If the
+habit turned out to cost almost nothing, would you still write this
+paper?"
+- **No** (the cost is the headline), and neither the parent nor the field
+  has shown the cost already: the kill leaf is OLD's harm against the truth
+  or the correct model, in the conditions users actually meet.
+  NEW, any remedy, and a verdict change on the worked example are
+  sub-claims. This holds only when the harm is a number that could come out
+  small (a bias, an error rate, a share of wrong decisions). When OLD's
   shortcoming holds by construction (it gives no interval, no curve, no
   per-person answer, cannot be run on the case), showing it cannot fail:
   it is HARM context, and the kill leaf stays NEW against its reference.
-  A hedged "probably part of the paper" does not switch the branch.
-  The test that decides the branch is the author's answer to: "If the
-  habit turned out to cost almost nothing, would you still write this
-  paper?" No (the cost is the headline): the kill leaf is OLD's harm.
-  Yes (NEW is the point, the cost is the motive): the kill leaf is NEW
-  against its reference, and the habit's cost is a sub-claim, even when
-  nobody has shown it yet.
-- The cost is already known (the parent or the field shows it; the author
-  takes it for granted and wants a better tool): the kill leaf is NEW
+  The same when the parent or the field has already shown the cost.
+- **Yes** (NEW is the point, the cost is the motive): the kill leaf is NEW
   against its reference, the incumbent where both estimate the same
-  quantity, else the truth or the full model. The contrast with the habit
-  is a sub-claim.
-If unsure, ask: "If the habit turned out to cost almost nothing, would
-you still write this paper?" Do not ask whether anyone has shown the
-cost: authors almost always answer "part of what I want", which does not
-separate the branches.
+  quantity, else the truth or the full model. The habit's cost is a
+  sub-claim, even when nobody has shown it yet.
+Before the author answers, guess Yes, unless the idea itself is about the
+cost ("what does ignoring X do to the results?"). A hedged "probably part
+of the paper" does not switch the branch. Do not ask whether anyone has
+shown the cost: authors almost always answer "part of what I want", which
+does not separate the branches.
+A tutorial follows card 14: its kill leaf is the contrast on the running
+example.
 Card 20 is for papers whose NEW is a method, measure or model. In a
 substantive paper (who drops out, what predicts an outcome, how two
 groups differ) there is no reference to beat: the kill leaf is the focal

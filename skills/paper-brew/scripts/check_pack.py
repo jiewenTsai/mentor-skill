@@ -4,8 +4,8 @@ usage: python check_pack.py pack.md [--decode] [--skeleton OUT.md]
 
 --decode    also requires the author's approval of this version of the pack; a
             provisional line (代理暫定) passes for a draft only, and says so
---skeleton  writes the title, headings, claims and so-whats only, the file
-            the Skeleton reader gets
+--skeleton  writes the title, headings, claims, the condition and so-whats only,
+            the file the Skeleton reader gets
 Exit code 1 when a check fails. Standard library only.
 """
 import re
@@ -14,13 +14,55 @@ from pathlib import Path
 
 CAP = {"zh": 4000, "en": 2000}
 LABEL = r"(?<![A-Za-z0-9_-])(?:app)?(?:fig|tbl|eq|alg|code|lst)-[A-Za-z0-9][A-Za-z0-9_-]*"
+HAN = r"\u3400-\u9fff"
+LATIN = rf"[^\W\d_{HAN}]"
+KEY = rf"(?<![^\W{HAN}])(?<!-){LATIN}(?:{LATIN}|['’-])*\d{{4}}{LATIN}[^\W{HAN}]*"  # smith2020reading
+FIELDS = {"主張": "claim", "條件": "condition", "支持點": "support"}
+NAMES = "主張|條件|支持點|so-what|claim|condition|support"
+
+
+def blanks(text):
+    """[placeholders] still to be filled. Not one: [0.2, 0.4], [2], [@key], a link, maths, code."""
+    text = re.sub(r"`[^`\n]*`|\$\$.*?\$\$|\$[^$\n]+\$", "", text, flags=re.S)
+    found = []
+    for m in re.finditer(r"\[([^\[\]]*)\](?![A-Za-z({])", text):
+        words = len(re.findall(rf"[{HAN}]|{LATIN}+", m.group(1)))
+        numbers = len(re.findall(r"\d+(?:\.\d+)?|\.\d+", m.group(1)))
+        # [95% CI 0.2, 0.4] is a value, [已知的事，分成 2 到 4 個發現] is not
+        if not re.search(r"@|^\^|^sic$", m.group(1)) and (not numbers or words > 3 * numbers):
+            found.append(m.group())
+    return found
+
+
+def read_cells(section):
+    """[heading line, [[field, label as written, text], ...]] for the ## and each heading below it."""
+    out = []
+    for line in ("## " + section).splitlines():
+        if line.startswith("##"):  # not "# a comment" in code
+            out.append([line, []])
+        elif m := re.match(rf"(?i)- ({NAMES})[：:]\s*(.*)", line):
+            name = m.group(1).lower()
+            out[-1][1].append([FIELDS.get(name, name), m.group(1), m.group(2).strip()])
+        elif out[-1][1] and line.strip():
+            out[-1][1][-1][2] = (out[-1][1][-1][2] + "\n" + line.strip()).strip()
+    return out
+
+
+def empty(text):
+    """Nothing after the label (推論： alone is nothing), or a placeholder left."""
+    return not re.search(r"\w", re.sub(r"(?i)^\W*(推論|inferred)\W", "", text + " ")) or bool(blanks(text))
+
+
+def grouped(places):
+    """[(section, cell), ...] on one line: Setup（Yes、And）；Study 1（發現一）"""
+    return "；".join(f"{s}（{'、'.join(c for t, c in places if t == s)}）" for s in dict.fromkeys(s for s, _ in places))
 
 
 def count(text, lang):
     """Chinese: characters, with a Latin word or number as one. English: words."""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     text = re.sub(r"\{#[^}]*\}", "", text)
-    text = re.sub(r"(?mi)^- (主張|支持點|so-what|claim|support)[：:]", "", text)  # field labels
+    text = re.sub(rf"(?mi)^- ({NAMES})[：:]", "", text)  # field labels
     text = re.sub(LABEL, "", text)  # object labels stand for leaves
     text = re.sub(r"\$\$.*?\$\$", " ", text, flags=re.S)  # display formulas are leaves
     text = re.sub(r"\$[^$\n]+\$", " x ", text)
@@ -46,35 +88,29 @@ def approval(text):
     """(state, line). state: approved, provisional, or the reason it is not approved."""
     first = text.lstrip("\ufeff \n").splitlines()[0] if text.strip() else ""
     m = re.match(r"(核准|Approved|代理暫定|Provisional)[：:]\s*(.*)", first)
-    if not m or not m.group(2).strip() or "[" in m.group(2):
+    if not m or not m.group(2).strip():
         return "第一行沒有日期、版本和作者的原話", ""
+    if blanks(m.group(2)):
+        return "第一行還有沒填的方括號", ""
     head = re.split(r"(?m)^## ", text)[0]
-    now = re.search(r"pack v(\d+)", head.split(first, 1)[-1])  # the header field, not the approval line
-    said = re.search(r"(?<![\w.])v(\d+)", m.group(2))
+    now = re.search(r"pack v(\d+(?:\.\d+)*)", head.split(first, 1)[-1])  # the header field, not the approval line
+    said = re.search(r"(?<![A-Za-z0-9_.])v(\d+(?:\.\d+)*)", m.group(2))
     if not said or not now or said.group(1) != now.group(1):
         return f"第一行寫的是 v{said.group(1) if said else '？'}，濃縮包是 v{now.group(1) if now else '？'}", first
-    words = re.sub(r"\d{4}-\d{2}-\d{2}|(?<![\w.])v\d+|[\s，,。.；;：:]", "", m.group(2))
+    words = re.sub(r"\d{4}-\d{2}-\d{2}|(?<![A-Za-z0-9_.])v\d+(?:\.\d+)*|[\s，,。.；;：:]", "", m.group(2))
     if not re.search(r"\d{4}-\d{2}-\d{2}", m.group(2)) or not words:
         return "第一行要有日期（YYYY-MM-DD）、版本和作者的原話", first
     return ("approved" if m.group(1) in {"核准", "Approved"} else "provisional"), first
 
 
 def skeleton(head, sections):
-    """The lines a stranger may see: title, headings, claims, so-whats."""
-    sections = [re.sub(r"<!--.*?-->", "", s, flags=re.S) for s in sections]
+    """The lines a stranger may see: title, headings, claims, the condition, so-whats."""
     out = ["# " + (field(head, "論文題目|Paper title") or "（沒有題目）")]
-    for s in sections:
-        keep = False
-        for line in ("## " + s).splitlines():
-            if line.startswith("#"):
-                out += ["", re.sub(r"\s*\{#[^}]*\}", "", line)]
-                keep = False
-            elif m := re.match(r"(?i)- (主張|claim|so-what|支持點|support)[：:]\s*(.*)", line):
-                keep = m.group(1).lower() not in {"支持點", "support"}
-                if keep:
-                    out.append(("so-what：" if m.group(1).lower() == "so-what" else "") + m.group(2))
-            elif keep and line.strip():
-                out.append(line.strip())
+    for heading, fields in (c for s in sections for c in read_cells(s)):
+        out += ["", re.sub(r"\s*\{#[^}]*\}", "", heading)]
+        for name, label, value in fields:
+            if value and name != "support":
+                out.append({"claim": "", "so-what": "so-what："}.get(name, label + "：") + value)
     return "\n".join(out) + "\n"
 
 
@@ -93,7 +129,10 @@ def main():
         sys.exit(__doc__)
     if not Path(args[0]).is_file():
         sys.exit(f"✗ 找不到 {args[0]}")
-    text = Path(args[0]).read_text(encoding="utf-8-sig")
+    try:
+        text = Path(args[0]).read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        sys.exit(f"✗ 讀不出 {args[0]}：濃縮包要存成 UTF-8 的文字檔")
     bad, notes, look = [], [], []
 
     state, line = approval(text)
@@ -105,8 +144,12 @@ def main():
     else:
         (bad if decode else notes).append("還沒核准：" + state)
 
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    # "- **主張**：", "* 主張：", "  - 主張 ：" and "主張：" are all "- 主張："
+    text = re.sub(r"(?m)^([ \t]*(?:[-*+][ \t]+)?)\*\*([^*\n]+?)(?:\*\*[ \t]*([：:])|([：:])\*\*)", r"\1\2\3\4", text)
+    text = re.sub(rf"(?mi)^[ \t]*(?:[-*+][ \t]+)?({NAMES})[ \t]*([：:])", r"- \1\2", text)
     parts = re.split(r"(?m)^## ", text)
-    head, sections = parts[0], parts[1:]
+    head, sections = re.sub(r"(?m)^[*+](?=[ \t])", "-", parts[0]), parts[1:]
     names = [(s.splitlines() or [""])[0].strip() for s in sections]
     if any(not re.split("[：:]", n)[0].strip() for n in names):
         sys.exit("✗ 有一個 ## 標題是空的，先補上標題")
@@ -125,6 +168,53 @@ def main():
 
     inside = [s for s in sections if not is_leaves(s)]
     body = "".join(inside)
+    han, latin = len(re.findall(f"[{HAN}]", body)), len(re.findall(f"{LATIN}+", body))
+    if language.startswith(("en", "英")) and han > latin:
+        bad.append("語言填 en，內文大多是中文")
+    elif language.startswith(("zh", "中")) and han < (han + latin) / 10:
+        bad.append("語言填 zh，內文幾乎沒有中文")
+
+    todo, idle, inferred, support, condition = [], [], [], "", True
+    for s in inside:
+        parsed = read_cells(s)
+        title = lambda h: re.split(r"[：:（({]", h.lstrip("# "))[0].strip() or h.lstrip("# ")  # （一）發現
+        part = title(parsed[0][0])
+        named = re.sub(r"\{#[^}]*\}", "", parsed[0][0]).strip()
+        if blanks(named) or (part.lower().startswith("study") and named.endswith(("：", ":"))):
+            todo.append((part, "標題"))
+        for i, (heading, fields) in enumerate(parsed):
+            depth = lambda h: len(h) - len(h.lstrip("#"))
+            if not fields and any(depth(h) > depth(heading) for h, _ in parsed[i + 1:i + 2]):
+                continue  # a heading with cells below it
+            cell = title(heading) if i else "內文"
+            values = lambda name: [v for f, _, v in fields if f == name]
+            if any(map(empty, values("claim"))) or (not values("claim") and depth(heading) < 4):  # #### is a note
+                todo.append((part, cell))
+            if part.lower() == "setup" and re.match(r"(?i)\W*yes(?![a-z])", cell):
+                condition = bool(values("condition"))
+                if any(map(empty, values("condition"))):
+                    todo.append((part, "Yes 的條件"))
+            if any(map(empty, values("so-what"))):
+                idle.append((part, cell))
+            # at the start of any sentence: the advice cell adds an inferred limit after the author's words
+            if any(re.search(r"(?i)(?<!\w)(推論|(?<![a-z] )inferred)[* ]*[：:]", v) and not blanks(v) for f, _, v in fields if f != "support"):
+                inferred.append((part, cell))
+            support += "\n".join(values("support")) + "\n"
+    if todo:
+        bad.append(f"{len(todo)} 處還沒寫（沒有主張、空白或留著方括號），用不到的格子連標題一起刪：{grouped(todo)}")
+    if not condition:
+        look.append("Yes 沒有「- 條件：」這一行：補上主張在什麼情況下成立、有多確定")
+    if idle:
+        look.append(f"so-what 是空的，寫不出來就刪掉那一行：{grouped(idle)}")
+    if inferred:
+        look.append(f"這幾格是代理推論的，核准前請作者看過：{grouped(inferred)}")
+    for x in blanks(support):
+        support = support.replace(x, "")
+    keys = dict.fromkeys(re.findall(KEY, re.sub(LABEL, "", support)))
+    known = set(re.findall(rf"({KEY})[`*\]]*\s*[（(][^）)]*[^\W\d][^）)]*[）)]", text))  # (2) alone is numbering
+    if bare := [k for k in keys if k not in known]:
+        look.append(f"{len(bare)} 篇文獻只有 key，後面用括號補幾個字說它發現什麼：{'、'.join(bare[:3])}{' 等' if len(bare) > 3 else ''}")
+
     size = count(body, lang)
     unit = "詞" if lang == "en" else "字"
     target = number(field(head, "全文目標字數|Target length"))

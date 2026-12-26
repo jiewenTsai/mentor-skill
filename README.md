@@ -3,7 +3,7 @@
 **English** | [繁體中文](README.zh-TW.md)
 
 An AI mentor skill that helps you turn a research idea into a paper, for quantitative methods, psychometrics and educational research.
-The same files work in **Claude, ChatGPT and Gemini**. Version 9.2.0.
+The same files work in **Claude, ChatGPT and Gemini**. Version 9.3.0.
 
 ## What it does
 
@@ -28,17 +28,17 @@ Things to say: "I have a paper idea", "help me frame this", "I want to fork this
 
 **mentor-framing** (0.2.1) frames an idea before the plan (phase 1): it checks the idea against three pseudo-framings, then proposes framings, each with the reader's belief before and after (a draft top), a draft diff and a draft rule. It can also name the framing of an existing paper. It needs no project files. Say "I have an idea", "is this a paper?", "what is the framing of this paper?".
 
-**mentor-testing** (0.10.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
+**mentor-testing** (0.11.0) runs the five gates on mentor's files and never edits them, so building and testing stay in separate skills. Say "run the gates", "straw-man check", "can I submit?".
 
-**mentor-writing** (0.8.2) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
+**mentor-writing** (0.9.0) writes the prose: drafting, polishing and translation in Chinese and English, cover letters and responses to reviewers, in plain words with short chains. When the author has a voice profile, it writes in that voice, a little warmer than a typical methods paper. Say "write this section", "polish", "translate".
 
 **mentor-voice** (0.1.2) builds that profile. It measures three to five texts the author wrote, then calibrates the profile over a few rounds in which the author edits short samples, and checks whether a passage sounds like the author. The full profile stays private with the author; `examples/voice-profile-example.md` is one author's profile after four rounds, rules only. Say "write like me", "build my voice profile", "does this sound like me".
 
-**paper-brew** (2.2.1, in Chinese) covers the way from the pack to the full text: it distils the idea into the pack with the author, and once the author approves it, decodes it into the paper in six steps. In a revision it first decides whether the pack changes or only the wording. Say "濃縮包", "泡開", "encoding-decoding".
+**paper-brew** (2.3.0, in Chinese) covers the way from the pack to the full text: it distils the idea into the pack with the author, and once the author approves it, decodes it into the paper in six steps. In a revision it first decides whether the pack changes or only the wording. Say "濃縮包", "泡開", "encoding-decoding".
 
-**mentor-apaquarto** (2.1.1) builds the document: a Quarto project with apaquarto, one set of qmd files, A4 Word files with version numbers, and the author's edits in Word written back to the qmd. It needs Quarto and R; page images need Word on Windows. Say "build the qmd", "輸出 word".
+**mentor-apaquarto** (2.2.0) builds the document: a Quarto project with apaquarto, one set of qmd files, A4 Word files with version numbers, and the author's edits in Word written back to the qmd. It needs Quarto and R; page images need Word on Windows. Say "build the qmd", "輸出 word".
 
-**mentor-coldread** (0.4.0) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor-testing's Gate 5.
+**mentor-coldread** (0.4.1) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor-testing's Gate 5.
 
 ## Install
 
@@ -137,7 +137,8 @@ skills/mentor-apaquarto/
   scripts/build.py             draft, numbered Word files, plain text, page images
   templates/zh_apa.lua         punctuation of Chinese citations
 prompts/instructions.md        short instructions for ChatGPT and Gemini (< 8000 characters)
-scripts/build.sh               builds the nine zips in dist/
+tests/                         unit tests of the scripts
+scripts/build.sh               runs the script tests, then builds the nine zips in dist/
 ```
 
 Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all nine zips.

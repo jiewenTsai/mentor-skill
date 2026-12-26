@@ -41,7 +41,8 @@ zero-based reading and the inverted triangle still hold.
    body. Write each sentence as if those files did not exist.
    **由前往後 Forward.** Use only what the text has given so far. A later
    study, result or decision is not leaned on before it appears. Exempt:
-   the roadmap that ends the introduction, and a one-sentence signpost
+   the paper's answer in one sentence in the present-study paragraph, the
+   roadmap that ends the introduction, and a one-sentence signpost
    that opens a section (「以下先看……，再看……」).
 3. **倒三角 Inverted triangle.** Point first, then evidence, then detail
    and limits, at every level: section, paragraph, sentence. A reader who
@@ -74,6 +75,10 @@ Infer the mode from the input language and goal.
   shorthand, so keep the claim, its scope and its strength, not its
   wording. A paragraph is made of three things only: its pack cell, that
   cell's figure, table, formula or source, and what the text already said.
+  Open the figure or table again before writing about it: a number the pack
+  lost or bent is caught there, or nowhere. Correct a wrong number from the
+  object; when that changes the claim itself, the claim goes to the author
+  (`notes/pack-changes.md`) and its paragraph waits.
   A pack cell may become several paragraphs; none adds a claim. The extra
   words explain figures, formulas and terms and link the steps. The target
   length is a ceiling: a text that explains every cell and comes out
@@ -148,7 +153,8 @@ the headings, and the other way round.
   voice profile or the journal sets: 「本文旨在說明，……」 is followed by the
   claim itself, not by a topic. The abstract brings in at most two terms
   the reader does not know, each with a plain gloss, so the citable rule
-  holds no more than two. Its main number belongs to the action the paper
+  holds no more than two. Each number in it carries its condition (which
+  people, which case). Its main number belongs to the action the paper
   recommends, not to the one it advises against. At most two results a
   sentence; the conditions they hold under do not count. What
   follows from the design and was not run never stands among the results
@@ -165,9 +171,10 @@ the headings, and the other way round.
 
 A Chinese paper is written like an English one: the same moves, paragraphs
 and sentences, in Chinese words. Never translate English phrasing, only its
-order and size. The numbers come from 25 English articles in measurement,
-education and development (median 6,800 words). The author's calibrated
-rules, the journal's limits and the template paper win over them.
+order and size. The numbers come from 45 English articles in measurement,
+education and development. They are middles, not limits: hardly any one
+article meets all of them. The author's calibrated rules, the journal's
+limits and the template paper win over them.
 
 **Size.** Plan in English words. A Chinese text has at most 1.5 characters
 for each: 6,000 words, at most 9,000 characters.
@@ -175,19 +182,20 @@ for each: 6,000 words, at most 9,000 characters.
 | | English | Chinese, at most 1.5 times |
 |---|---|---|
 | Sentence, median | 20 to 25 words | 30 to 38 characters |
-| Long sentences, at most one in five | over 35 words | over 50 characters |
-| Paragraph | 100 to 150 words, 3 to 6 sentences | 150 to 225 characters |
-| Works cited per 1,000, introduction and background | 15 to 20 | 10 to 13 |
-| Works cited per 1,000, discussion | about 10 | about 7 |
+| Long sentences, at most one in five (stricter than the articles) | over 35 words | over 50 characters |
+| Paragraph | 100 to 150 words, 3 to 6 sentences; methods papers 75 to 100 | 150 to 225 characters; methods papers 110 to 150 |
+| Citations per 1,000, repeats counted, introduction and background | 20 to 30 | 13 to 20 |
+| Citations per 1,000, repeats counted, discussion | about 10 | about 7 |
 
 Share of the text: introduction and background 25 to 35 percent, method 25
-to 35, results 15 to 25, discussion 20 to 30.
+to 35, results 15 to 25, discussion 20 to 30. A methods paper has a shorter
+introduction (about 20) and discussion (about 10) and longer results.
 
 **Moves.** One paragraph each, unless the material needs more.
 
 | Section | Paragraphs in order |
 |---|---|
-| Introduction | 1. The topic in the reader's field, who meets it, and the claim that it matters (YES). 2. What is known, grouped by finding, with most of the citations (AND). 3. What is not settled, or what makes the answer hard (BUT). 4. The present study: its aim, what it does, its questions or hypotheses, its answer in one sentence, who can use it (THEREFORE). 5. A roadmap, when there are several studies |
+| Introduction | 1. The topic in the reader's field, who meets it, and the claim that it matters (YES). 2. What is known, grouped by finding, with most of the citations (AND). 3. What is not settled, or what makes the answer hard (BUT). 4. The present study: its aim, what it does, its questions or hypotheses, its answer in one sentence (kept on purpose, though most articles leave it out), who can use it (THEREFORE). 5. A roadmap, when there are several studies |
 | Background, under topic headings | Define the thing; the formula and how to read it; what earlier studies found and how they handled it; where that stops; the last paragraph leads to this study |
 | Method | Data or design, measures or conditions, analysis, in the order they were done, each with its reason |
 | Results | One heading per question. The finding with its table, the numbers, the reading. Parallel findings: first, second, last |
@@ -222,7 +230,8 @@ Write from the reader's page, one sentence after the next.
 
 Structures:
 - **AAA** for Method and Results: YES (topic sentence), AND, AND, AND
-  (link to the next formula or table). No contrasting clause.
+  (link to the next formula or table). No contrast is staged for effect; where
+  NEW loses, or a boundary, is a finding like the others and is said plainly.
 - **ABT** for Introduction, Theory and Discussion: YES (this part's claim,
   one a reader can agree or disagree with; in the introduction, the claim
   that the topic matters), AND (what is known), BUT (what stands in the way of
@@ -237,7 +246,8 @@ Structures:
 - In the Discussion every paragraph ends with its so-what: an action or a
   choice the paragraph has not named yet. When the claim is already that,
   add nothing. No two paragraphs end on the same one. Limitations are
-  exempt: their consequence is enough.
+  exempt: their consequence is enough. The so-what comes from the pack or the
+  author; when neither has one, ask, never invent it.
 - A Results paragraph names the pattern and the two or three numbers its
   claim rests on. The other cells stay in the figure or table. The last
   sentence under each lowest Results heading answers that heading's

@@ -261,6 +261,13 @@ def in_body(root, kind):
     return bool(re.search(rf"\{{#{label}-|label:\s*{label}-", re.split(r"(?m)^# [^\n]*\{#apx-", text)[0]))
 
 
+# What a citation bracket holds: 「name, 2020a, 2020b, p. 3」 or, after a name, 「2020」.
+# A list of sample sizes, (500, 1000, 2000), is not one.
+YEAR = r"(?:1[5-9]|20)\d\d[a-z]?"
+CITED = (rf"(?:[^（）()]*[^\d\s（）()][,，]\s*)?{YEAR}(?:[,，;；]\s*{YEAR})*"
+         r"(?:[,，]\s*(?:pp?\.|頁|第)[^（）()]*)?")
+
+
 def check(docx, root):
     """Faults seen in real builds. Prints them; the build is kept."""
     xml = zipfile.ZipFile(docx).read("word/document.xml").decode("utf-8")
@@ -291,7 +298,11 @@ def check(docx, root):
     for kind in ("表|Table", "圖|Figure"):
         if in_body(root, kind[0]) and re.search(rf"(?:{kind})\s?A1", text) and not re.search(rf"(?:{kind})\s?1(?!\d)", text):
             bad.append(f"正文的{kind[0]}被編成 A1：文獻後面有一個一級標題被當成附錄，改用 custom-style 段落")
-    if re.search(r"（[^（）]*（[^（）]*\d{4}[a-z]?）[^（）]*）", text):
+    # paragraph by paragraph, without program code: f(g(2000)) is not a citation
+    prose = [re.sub(r'<w:r>(?:(?!</w:r>).)*w:val="VerbatimChar".*?</w:r>', "", p, flags=re.S)
+             for p in xml.split("</w:p>") if 'w:val="SourceCode"' not in p]
+    prose = ["".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", p)) for p in prose]
+    if any(re.search(rf"[（(][^（）()]*[（(]{CITED}[）)][^（）()]*[）)]", p) for p in prose):
         bad.append("可能有雙層括號的引用，改用 [前面的字；@key]")
     for line in bad:
         print("✗ " + line)
@@ -328,8 +339,33 @@ def pack_version(root):
     """The version in the pack's header, not one named in the approval line."""
     pack = root / "pack.md"
     rest = pack.read_text(encoding="utf-8-sig").lstrip().partition("\n")[2] if pack.exists() else ""
-    m = re.search(r"pack (v\d+)", rest)
+    m = re.search(r"pack (v\d+(?:\.\d+)*)", rest)
     return m.group(1) if m else "-"
+
+
+def pack_body(folder):
+    """The pack without its approval line, which may be signed again."""
+    return (folder / "pack.md").read_text(encoding="utf-8-sig").strip().partition("\n")[2].strip()
+
+
+def check_pack_used(root):
+    """Stop when the parts were written from another pack, or the pack changed under its number."""
+    now = pack_version(root)
+    parts = {p.name: p.read_text(encoding="utf-8-sig") for p in sorted((root / "paper").glob("_*.qmd"))}
+    text = "\n".join([(root / "paper/main.qmd").read_text(encoding="utf-8-sig"), *parts.values()])
+    other = []
+    for name, part in parts.items():
+        m = re.match(r"\s*<!--\s*pack\s+(v\d+(?:\.\d+)*)", (part.splitlines() or [""])[0])
+        # a leftover, or a part of main.en.qmd, is not in this Word file
+        used = re.search(rf"include\s+[\"']?(?:\./)?{re.escape(name)}", text)
+        if m and used and m.group(1) != now:
+            other.append(f"{name}（{m.group(1)}）")
+    if other:
+        sys.exit(f"✗ 濃縮包是 {now}，這些檔案還是照別版寫的：{'、'.join(other)}。照 {now} 改好內容，再改第一行的版本")
+    released = [p for p in (root / "archive").glob("v*") if re.fullmatch(r"v\d+", p.name) and pack_version(p) == now]
+    last = max(released, key=lambda p: int(p.name[1:]), default=None)
+    if last and pack_body(last) != pack_body(root):
+        sys.exit(f"✗ pack.md 在 Word {last.name} 之後改過，版本卻還是 {now}。換一個新的版本號，請作者核准後再出")
 
 
 def release(root, name, note):
@@ -338,10 +374,11 @@ def release(root, name, note):
         lines = pack.read_text(encoding="utf-8-sig").lstrip()
         line1 = (lines.splitlines() or [""])[0]
         now = pack_version(root)
-        said = re.match(r"(?:核准|Approved)[：:].*?(?<![\w.])(v\d+)", line1)  # the first version named
-        words = re.sub(r"\d{4}-\d{2}-\d{2}|(?<![\w.])v\d+|[\s，,。.；;：:]", "", line1[line1.find(":" if ":" in line1[:9] else "："):])
+        said = re.match(r"(?:核准|Approved)[：:].*?(?<![\w.])(v\d+(?:\.\d+)*)", line1)  # the first version named
+        words = re.sub(r"\d{4}-\d{2}-\d{2}|(?<![\w.])v\d+(?:\.\d+)*|[\s，,。.；;：:]", "", line1[line1.find(":" if ":" in line1[:9] else "："):])
         if not said or said.group(1) != now or "[" in line1 or not words or not re.search(r"\d{4}-\d{2}-\d{2}", line1):
             sys.exit(f"✗ 作者還沒有核准濃縮包 {now}（第一行：{line1[:60] or '空白'}）。只能出 draft")
+        check_pack_used(root)
     n = next_version(root)
     today = datetime.date.today()
     target = root / "paper/word" / f"{name}_v{n}_{today:%Y%m%d}.docx"

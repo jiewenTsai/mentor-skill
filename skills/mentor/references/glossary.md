@@ -43,7 +43,7 @@ old plan.md files. Read them as the term on their row.
 | Threshold source | Why a threshold sits where it does: the smallest change a reader would act on, a precision target, or a named convention | |
 | Inconclusive | The third outcome of a leaf: the interval crosses the threshold. Not a pass. Its ghost row says what the paper claims then | |
 | Checks | What must hold before a leaf is read (parent replicated, runs converged, truth recovered in an easy cell). Fixed with the threshold. A failed check voids the run; it is not a kill | |
-| Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a reading or a pilot. By shape: SKILL.md, step 3 | |
+| Kill leaf | The cheapest test most likely to end the paper as planned. Runs first. May be a pilot. By shape: SKILL.md, step 3 | |
 | Kill condition | The kill leaf, its threshold, and what the paper becomes if it fails | 認賠條件 |
 | Design block | Factors and levels with real-data source, methods incl. a baseline, outcomes, replications, failed runs | |
 | Ghost deck | One row per leaf: caption with numbers blank, threshold, what the paper becomes if it fails or is inconclusive | |
@@ -59,7 +59,7 @@ old plan.md files. Read them as the term on their row.
 | Freeze | The report version the paper reads from. A changed analysis is a new version; the current one sits at the top of `report/`, older ones in `report/old/` |
 | Reproduction package | Data, one script that reproduces every number, figure scripts |
 | Template profile | Measured from the template paper: section order, heading style, paragraphs and words per section, figures and tables, abstract form, reference count |
-| Pack (濃縮包) | The paper's whole argument on a few pages: setup, two to four studies, remark, each part a claim, its support and its so-what. At most 4,000 Chinese characters or 2,000 English words, about a quarter of the target length, figures and formulas not counted. The author approves each version; the draft is decoded from it. Called pyramid before 9.0.0; tools keep that name for its gate |
+| Pack (濃縮包) | The paper's whole argument on a few pages: setup, two to four studies, remark, each part a claim, its support and, where there is one, its so-what. At most 4,000 Chinese characters or 2,000 English words, about a quarter of the target length, figures and formulas not counted. The author approves each version; the draft is decoded from it. Called pyramid before 9.0.0; tools keep that name for its gate |
 | Map | `paper/dots.md`: the pack laid out in the journal's sections, one line per paragraph |
 | Label | What is printed: "Table 2. Posterior summaries" |
 | Verdict | The answer sentence, printed first in its section or where the object is first cited |

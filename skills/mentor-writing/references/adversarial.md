@@ -29,9 +29,9 @@ them changed goes to the author, and a missing analysis is REOPEN.
 | Role | Sees | Never sees | Returns |
 |------|------|------------|---------|
 | Writer | the pack, dots, frozen report, terms table, voice profile, the findings | | changed text and a status per finding |
-| Skeleton reader | the skeleton file: title, headings, claims and so-whats, in order (`check_pack.py pack.md --skeleton notes/skeleton.md`) | the pack itself, plan.md, log.md, the report, the conversation | the paper's main answer in one sentence, the point of the setup, each study and the remark in one sentence, LOST, JUMP, CLASH and STUCK marks |
+| Skeleton reader | the skeleton file: title, headings, claims, the main claim's condition and so-whats, in order (`check_pack.py pack.md --skeleton notes/skeleton.md`) | the pack itself, plan.md, log.md, the report, the conversation | the paper's main answer in one sentence, the point of the setup, each study and the remark in one sentence, LOST, JUMP, CLASH and STUCK marks |
 | Reader | the manuscript text in reading order (title, abstract, introduction ... discussion) | plan.md, log.md, the report, the conversation, earlier findings | per paragraph: its claim in one sentence, and LOST, JUMP, DOUBT marks |
-| Auditor | one section (or the pack), every figure, table and appendix, the pack, the frozen report and its analysis code, the .bib, the terms table, the claims table of plan.md when it has one, and the full text of the sources it cites | the rest of plan.md, log.md, the conversation | per sentence that holds a number, result, advice or citation: a trace mark; per citation, a support mark |
+| Auditor | one section, the whole draft, or the pack; every figure, table and appendix, the pack, the frozen report and its analysis code, the .bib, the terms table, the claims table of plan.md when it has one, and the full text of the sources it cites | the rest of plan.md, log.md, the conversation | per sentence that holds a number, result, advice or citation: a trace mark; per citation, a support mark |
 | Opponent | the whole draft and the frozen report | log.md, the conversation, the findings of the other roles | per verdict: the strongest objection a reviewer in the field would raise |
 
 ## How each role is run
@@ -98,15 +98,15 @@ Reader, per paragraph:
   It is compared with the paragraph's dot: **match** when a reader of the
   dot would accept the restatement as the same claim, scope and strength.
 - **LOST:** a term, symbol, abbreviation or object used before the text
-  introduced it. Name the word.
+  introduced it, and not explained in the very next sentence. Name the word.
 - **JUMP:** two sentences with a step missing between them. Name both.
 - **DOUBT:** a claim stronger than the evidence shown on the page so far.
   Name the claim and what it lacks.
 
 Auditor, trace mark per sentence:
 - **TRACED:** the number, result or citation matches a file and field of
-  the report, a verified row of the claims table, or a .bib entry. Name
-  it. A correct rounding or a true size word is traced; a wrong one is a
+  the report, a verified row of the claims table, or a .bib entry; or, for
+  advice, a reason or a limit, a cell of the approved pack. Name it. A correct rounding or a true size word is traced; a wrong one is a
   MISMATCH.
 - **MISMATCH:** it points to a source, a table or another sentence of the
   paper that says something else.
@@ -123,8 +123,11 @@ Auditor, trace mark per sentence:
 - **INFERRED:** follows from sources but is stated in none (a comparison,
   a "therefore"). Name the sources it follows from.
 
-On the whole draft, one more list: conditions and checks that were run and
-that the Method leaves out, or that the text speaks of as not done.
+On the whole draft, two more lists. **MISSING:** what a pack cell holds and
+the text does not: a claim, its condition or strength, a reason for a
+method choice, the link from one study to the next, a limit, a piece of
+advice. And conditions and checks that were run and that the Method leaves
+out, or that the text speaks of as not done.
 
 Auditor, support mark per citation. Open the cited work's full text
 (the author's reference library, or a PDF or text file in the project)
@@ -163,12 +166,14 @@ findings and decides what weighs most.
 4. Round 2, three new runs on the changed pack. At most two rounds.
 
 **Adversarial pass**, once the paragraphs are written:
-1. **Auditor**, one section at a time, as each section is written.
+1. **Auditor**, one section at a time, as each section is written, then
+   once on the whole draft for MISSING and what the Method leaves out.
 2. **Reader**, three runs on the whole draft, in reading order.
 3. **Opponent**, three runs on the whole draft.
 4. The Writer answers every kept finding (below).
 5. **Round 2:** three new Reader runs and a new Auditor on the changed
-   paragraphs, with one paragraph before and after each. The Opponent
+   paragraphs, with one paragraph before and after each; it also looks
+   again at every open MISSING. The Opponent
    does not run again. When only one round of readers can be afforded, the
    Auditor still reads every sentence that was added or changed.
 
@@ -241,6 +246,8 @@ heavier:
 - **OVERREACH:** narrow the sentence to its cells. When the pack says the
   same, it is a pack finding.
 - **ADDED:** cut it, or put it on the pack list for the author.
+- **MISSING:** write it in the paragraph of its cell, from the object. Left
+  out on purpose, for length or because it repeats: **author**.
 - **PARTIAL:** bring the sentence to what the passage says, or cite a
   source in the author's library that says the stronger thing. Never
   keep the stronger wording on a weaker source.
@@ -291,34 +298,48 @@ one Auditor and one Reader on the whole draft, one round, `runs: 1`.
 ## Role prompts
 
 **Skeleton reader.** "You are [reader]. Below are the
-title, the headings, the claims and their so-whats, in order, of a paper
-that is not yet written; there is no other document. Read them in
-order. Write, in one sentence each: what the whole paper will claim, and
+title, the headings, the claims, the condition of the main claim and the
+so-whats, in order, of a paper that is not yet written; there is no other
+document. A line marked 推論： or Inferred: is the writer's own inference;
+judge it like the others. Read them in order. Write, in one sentence each: what the whole paper will claim, and
 what each part will claim. Then list: LOST, any term used before an
 earlier line introduced it; JUMP, any two consecutive sentences with a step
 missing between them; CLASH, any two lines, anywhere, that cannot both
 hold, or a limit that takes back a claim; STUCK, any advice you could not
-act on or results that leave you without a decision. Quote the words you
+act on or results that leave you without a decision. A term used
+in the very first claim counts as LOST only when neither that part nor the
+next two headed parts explain it. Claims are single sentences: a detail that a paragraph
+would give (a sample size, a condition) is not a JUMP. Quote the words you
 mean. Name what is missing; do not suggest rewrites."
 
 **Reader.** "You are [reader], reading this manuscript
 for the first time. You have only the text below; there is no other
 document. Read it in order. For each paragraph, write its claim in one
 sentence in your own words. Then list: LOST, any term, symbol or
-abbreviation used before the text introduced it; JUMP, any two sentences
+abbreviation you do not know that is used before the text introduced it
+(not when the very next sentence explains it); JUMP, any two sentences
 with a step missing between them; DOUBT, any claim stronger than the
 evidence shown so far. Quote the words you mean. Name what is missing; do
 not suggest rewrites. Do not judge the style."
 
 **Auditor.** "Check this section against its sources. For every sentence
 that holds a number, a result, advice or a citation, give one mark: TRACED
-with the file and field, the claims-table row or the .bib key; MISMATCH
+with the file and field, the claims-table row or the .bib key, or, for
+advice, a reason or a limit, the cell of the approved pack; MISMATCH
 with what the source, or another place in the paper, says; OVERREACH when
 the number is right but the sentence covers cells the source does not hold
 or drops a condition, naming the cells behind it; ADDED when it is in
 neither the pack nor a figure or table; UNTRACED; INFERRED with the sources
 it follows from; or HIDDEN when it is in the report but in no figure or
-table of the paper. A correct rounding is TRACED. Then, for every citation,
+table of the paper (fit indices, the reliability used, coverage, type I
+error and facts of the design are not HIDDEN unless the main claim rests on
+them). A correct rounding is TRACED; a condition stated at the head of the
+section counts as stated; a worked example whose inputs are on the page is
+not ADDED. On the whole draft, also list MISSING: every claim, condition or
+strength, reason for a method choice, link from one study to the next,
+limit and piece of advice that is in the pack and not in the text; and
+every condition or check that was run and that the Method leaves out. Then,
+for every citation,
 open the cited work's full text and find the passage the sentence relies on:
 SUPPORTED with the page or section; PARTIAL with what the passage does
 say; NOT FOUND; or NO ACCESS if you cannot open it, with whether its
@@ -328,7 +349,7 @@ say so. Do not judge the writing."
 
 **Opponent.** "You are a careful reviewer in this field who doubts this
 paper. For each verdict (each Results heading, the main answer and each
-purpose), give the strongest objection you would raise: one sentence, the
+purpose the manuscript states), give the strongest objection you would raise: one sentence, the
 sentence of the manuscript it attacks, its kind (alternative, scope,
 comparison, condition, meaning), and a strength from 1 to 3, where 3 is
 one you would reject the paper on. Use only the manuscript and the

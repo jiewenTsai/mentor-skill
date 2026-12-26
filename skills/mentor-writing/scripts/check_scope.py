@@ -1,10 +1,11 @@
-"""List every difference between two versions, so an edit can be checked against
-what the author asked for.
+"""List the differences between two versions, so an edit can be checked against
+what the author asked for. The last lines say what was not compared.
 
 usage: python check_scope.py BEFORE AFTER [--only "text"]...
        both files in the same format: two .docx, or two .qmd/.md
   --only  words from a paragraph that was meant to change; repeat it. Changes in
           paragraphs without any of these words are marked ✗ and the exit code is 1.
+An include file that cannot be read is named with ✗, and the exit code is 1.
 Tracked changes count as accepted. In .qmd the YAML header, images and code
 chunks are compared as written; a changed csv or image file is not seen. For a qmd against a Word file, render the qmd first.
 """
@@ -13,10 +14,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from manuscript import read, sentences, source  # noqa: E402
+from manuscript import read, sentences, source, warn_missing  # noqa: E402
 
 NAMES = {"text": "段落", "heading": "標題", "table": "表格", "figure": "圖", "caption": "圖表標題和註",
-         "formula": "公式", "code": "程式", "meta": "檔頭設定", "reference": "文獻"}
+         "formula": "公式", "code": "程式", "meta": "檔頭設定", "reference": "文獻", "label": "標籤", "footnote": "註腳"}
 
 
 def diff(a, b):
@@ -43,6 +44,8 @@ def main():
     if (Path(args[0]).suffix.lower() == ".docx") != (Path(args[1]).suffix.lower() == ".docx"):
         sys.exit("✗ 兩份檔案的格式不同，先把 qmd 輸出成 Word 再比")
     old, new = read(args[0]), read(args[1])
+    gone = warn_missing("改之前", old) + warn_missing("改之後", new)
+    old, new = ([x for x in xs if x.kind != "missing"] for xs in (old, new))
     a, b = [(x.kind, x.text) for x in old], [(x.kind, x.text) for x in new]
     changes = []  # (kind, before, after, place)
     for op, i, j, k, l in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -81,12 +84,14 @@ def main():
     if now:
         same = sum(s in was for s in now)
         print(f"\n共 {len(changes)} 處不同。{len(now)} 句中有 {same} 句和前一版一字不差（{100 * same / len(now):.0f}%）")
+    print("沒有比：" + ("圖片、格式、頁首頁尾、註解、標題和圖表的代號（書籤）、註腳記號在段落裡的位置"
+                     if args[0].lower().endswith(".docx") else "HTML 註解、csv 和圖檔的內容、文獻檔、::: 區塊到哪裡結束"))
     if "\t" in source(args[1]).replace("\n\t", "\n") or any("\t" in x.text for x in new):
         print("✗ 有 tab 字元，可能是 \\theta 的 \\t 被吃掉了")
         outside += 1
     if outside:
         print(f"✗ {outside} 處不在這次要改的範圍，請逐一確認")
-    sys.exit(1 if outside else 0)
+    sys.exit(1 if outside or gone else 0)
 
 
 if __name__ == "__main__":
