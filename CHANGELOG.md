@@ -22,6 +22,10 @@ journal article. The numbers come from 25 English articles.
   finding; parallel points keep one order and one sentence form; the last
   sentence under a Results heading answers its question. Paragraphs still
   open with their claim, not with context.
+- mentor-voice 0.1.2 and mentor-writing 0.8.2 (2026-12-27): the example
+  profile gains the five-part abstract, in Chinese and English with an
+  invented example, and the rule for a score unit of the instrument's own.
+  A Chinese paper gets both abstracts, with the same claims and numbers.
 
 ## 9.1.0 (2026-12-25)
 Fixes from three short test papers (two in Chinese, one in English) that

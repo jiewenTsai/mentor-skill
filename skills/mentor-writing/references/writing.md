@@ -153,6 +153,11 @@ the headings, and the other way round.
   sentence; the conditions they hold under do not count. What
   follows from the design and was not run never stands among the results
   (「結果顯示」).
+- A Chinese paper gets two abstracts, Chinese and English, unless the
+  journal wants one. They have the same parts, claims, numbers and
+  conditions. The Chinese one is settled first, and the English is written
+  from its content, as English, not sentence by sentence. A change in one
+  is made in the other.
 - Hinge sentences belong to the author: the diff, the complication, each
   verdict, the limitations. Offer options and record the choice.
 

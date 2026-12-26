@@ -27,6 +27,23 @@ default for other authors: build and calibrate your own with mentor-voice.
 | C7 | Warmth and chain moves the author kept. See section 4 for the list. | ZH, EN | Rounds 1–4, none deleted |
 | C8 | Chinese method sentences use 「採用」 as the main method verb (本研究採用某模式……; 參數採用某方法估計). A parallel second clause keeps the plain 「用」. | ZH | Applied edit ×2 |
 | C9 | A methods paragraph carries only what a reader needs to judge the analysis: sample size inside the first sentence rather than a separate data-layout sentence, no sentence on the unit system, one point per sentence. | ZH | Applied edit ×3 |
+| C10 | An abstract has five parts in this order: the aim; the gap in one sentence; what was done and the numbered questions it answers; the numbered results, each its conclusion first, then one number; the rule to follow, or what the paper provides and for whom. No semicolons. The Chinese and the English abstract carry the same parts, claims, numbers and conditions, and the English is written as English, not translated sentence by sentence. Forms and an example are in section 1a. | ZH, EN | Revision notes; one pair of abstracts |
+| C11 | A score unit of the instrument's own: at first use say that it is a unit, not a standard deviation or an effect size, and read one difference between two points as an example. Only where the reader has to read the scores, so C9 still holds. | ZH, EN | Revision notes |
+
+### 1a. The abstract, in both languages (C10)
+
+| Part | Chinese | English |
+|---|---|---|
+| Aim | 「本文旨在說明……」 | "This article explains …" |
+| Gap | 「……，但……」, one sentence | "…, but …", one sentence |
+| Design and questions | 「本文先……，再以……回答兩個問題：……」 | "We first …. We then used … to answer two questions: …" |
+| Results | 「結果顯示：（1）……（2）……」 | "The results were as follows. (1) … (2) …" |
+| Rule or use | 「因此，……取決於……」 or 「本文依據結果提供……，供……」 | "Whether … therefore depends on …" or "We provide … for …" |
+
+An invented example. The study and its numbers do not exist.
+
+- ZH: 「本文旨在說明怎麼設定作答時間的門檻，以找出猜題的作答。固定門檻常用於線上測驗，但各題需要的閱讀時間不同。本文先比較固定門檻與依題調整門檻的算法，再以模擬研究回答兩個問題：哪一種門檻的誤判較少，以及樣本要多大才夠用。結果顯示：（1）依題調整門檻的誤判較少，猜題比例 15% 時，誤判率由 9% 降到 4%。（2）樣本達到 1,000 人時門檻才穩定，重複抽樣的差距在 0.5 秒以內。因此，要用哪一種門檻取決於樣本數。1,000 人以上時建議依題調整，人數較少時建議使用固定門檻，並報告它的誤判率。」
+- EN: "This article explains how to set response time thresholds that flag guessing. Fixed thresholds are common in online testing, but items differ in the reading time they need. We first compared how fixed and item-specific thresholds are computed. We then used a simulation study to answer two questions: which threshold misclassifies fewer responses, and how large a sample it needs. The results were as follows. (1) Item-specific thresholds misclassified fewer responses. With 15% guessing, the error rate fell from 9% to 4%. (2) They became stable at 1,000 examinees, where repeated samples differed by at most 0.5 seconds. The choice of threshold therefore depends on sample size. We recommend item-specific thresholds with 1,000 or more examinees, and a fixed threshold with its error rate reported for smaller samples."
 
 ## 2. Chinese habits
 
