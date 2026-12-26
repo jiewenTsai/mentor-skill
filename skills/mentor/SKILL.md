@@ -3,13 +3,13 @@ name: mentor
 description: "Research-paper mentor for quantitative methods, psychometrics and educational research. Builds a paper as a verification report: one parent paper and a diff, a hypothesis tree whose riskiest leaf runs first, a frozen report that holds every run, a short pack (濃縮包) the author approves, then prose. Runs three phases (explore, form, refine), keeps plan.md, log.md and tests.md, hands each phase to pass/fail gates, and reports status with one next action. Use for: starting a paper from an idea or a parent paper, fork, 母論文, 假設樹, hypothesis tree, plan, 大綱, outline, 進度, 現在做到哪, reverse-engineering a manuscript (這篇稿子幫我跑一次), revising after review (審稿回來了, 審查意見, 被退稿, R&R), or a technical question on IRT, SEM, Bayesian or simulation design. Framing an idea (這算一篇論文嗎, framing) is mentor-framing; the gates (跑關卡, 稻草人檢查, 可以投了嗎) are mentor-testing. Prose (寫這一節, 潤稿, 翻譯, cover letter, the response letter) is mentor-writing; 寫得像我 and 文風 are mentor-voice. A cold read of a finished manuscript (冷讀, 校稿, 投稿前檢查) is mentor-coldread."
 license: CC-BY-4.0
 metadata:
-  version: "9.3.0"
+  version: "9.4.0"
   source: "mentor-verse 4.5, simplified"
 ---
 
 # Mentor
 
-Version 9.3.0. One skill, three phases, five gates. Every term is defined
+Version 9.4.0. One skill, three phases, five gates. Every term is defined
 once in `references/glossary.md`. The gates are run by mentor-testing,
 which defines every test once. Framing an idea is mentor-framing. Prose (drafting, polishing, translating) is the mentor-writing skill;
 the author's voice profile is built and calibrated by mentor-voice. The
@@ -503,7 +503,10 @@ Phase 2 only assembles, so everything it needs is fixed here:
   the author said is marked `推論：` (`Inferred:`) and shown to the author
   with the pack; approval settles it, and the mark never enters the text.
   A table gives the two raw numbers, not only their difference; a curve
-  gives its course. The author's advice stays in the author's words, and a
+  gives its course. After each finding, read its whole table and ask which
+  cell goes against the claim, and for whom or in what range it holds: the
+  contrary cell goes into the boundary cell with its number, the range into
+  the claim itself. An exception left in a table hardly ever reaches the text. The author's advice stays in the author's words, and a
   limit the agent adds is a separate marked sentence. Easily lost on the way in, so check
   them last: conditions and strength, the reasons for each method choice,
   why one study leads to the next, and what each cited work found. The pack's leaves are the figures, tables and formulas, listed and
@@ -564,7 +567,8 @@ and terms and link the steps. They never add a claim.
    first mention; over the limit, cut.
 3. **Paragraphs** with mentor-writing, one per dot, front to back as the
    reader meets them, the abstract last. Open the cell's figure or table
-   again before each paragraph. A number the pack got wrong is corrected
+   again before each paragraph, and look for a cell that goes against its
+   claim: it is said there. A number the pack got wrong is corrected
    from the object. When that changes a claim's direction, scope or
    strength, write both versions in `notes/pack-changes.md`, leave that
    paragraph, go on, and ask the author once. With mentor-apaquarto, if

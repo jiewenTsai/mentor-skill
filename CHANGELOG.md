@@ -1,5 +1,26 @@
 # Changelog
 
+## 9.4.0 (2026-12-27)
+Four invented studies were packed and written out again, with 34 planted
+claims each, and 32 errors were planted in two of the papers. What the
+9.3.0 pack still lost, and what no check caught, is repaired here.
+- Pack (mentor, paper-brew 2.3.1): after each finding the whole table is
+  read once more for the cell that goes against the claim, and for whom or
+  in what range the claim holds. The contrary cell gets its number in the
+  boundary cell. An exception left in a table hardly ever reached the text.
+- mentor-testing 0.11.1: D26 needs `notes/pack-check.md` at Gate 4. In the
+  trial three of four writers skipped it.
+- mentor-writing 0.9.1: the Reader's JUMP is a step the reader had to
+  supply, looked for at each "because", each new question or design choice
+  and each finding that points the other way. It caught one of the two
+  missing steps that every check had passed.
+- Plans compared on eight papers published after the model's knowledge
+  cutoff, graded blind by another model: full skill 88.3 per cent, the
+  short version (`prompts/instructions.md`) 86.6, no skill 87.9. The plan
+  stage shows no measured gain on this score, which was close to its
+  ceiling. No rule was removed, and none will be added to that stage
+  without a test that shows it helps.
+
 ## 9.3.0 (2026-12-27)
 A clean-up after an audit of all eight skills and three small trials.
 No rule was added to the tree; contradictions between files were removed.

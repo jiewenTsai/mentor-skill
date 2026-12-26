@@ -99,7 +99,9 @@ Reader, per paragraph:
   dot would accept the restatement as the same claim, scope and strength.
 - **LOST:** a term, symbol, abbreviation or object used before the text
   introduced it, and not explained in the very next sentence. Name the word.
-- **JUMP:** two sentences with a step missing between them. Name both.
+- **JUMP:** a step the reader had to supply: a reason, why a study or a
+  design choice is needed, or the answer to an earlier finding that points
+  the other way. Name the sentence and the step.
 - **DOUBT:** a claim stronger than the evidence shown on the page so far.
   Name the claim and what it lacks.
 
@@ -317,8 +319,11 @@ for the first time. You have only the text below; there is no other
 document. Read it in order. For each paragraph, write its claim in one
 sentence in your own words. Then list: LOST, any term, symbol or
 abbreviation you do not know that is used before the text introduced it
-(not when the very next sentence explains it); JUMP, any two sentences
-with a step missing between them; DOUBT, any claim stronger than the
+(not when the very next sentence explains it); JUMP, any place where you
+had to supply a step the page never gives: stop at each "so", "therefore",
+"because" (因此、所以、因為), at each sentence that opens a question, a study
+or a design choice, and at each earlier finding that points the other way,
+and look back for the reason or the answer; DOUBT, any claim stronger than the
 evidence shown so far. Quote the words you mean. Name what is missing; do
 not suggest rewrites. Do not judge the style."
 

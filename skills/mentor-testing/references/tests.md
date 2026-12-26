@@ -190,6 +190,9 @@ starts with details or caveats. Do not help reword a not-met purpose.
   the claim. The advice says what to conclude when results disagree. At
   Gate 4, run it with `--decode`: the first line holds the author's
   approval of the current version. A provisional line leaves D26 open.
+  `notes/pack-check.md` names the paragraph that holds each pack cell, its
+  condition included; without that file, or with a cell that has none and
+  no reason, D26 fails.
   Where no script can run, check the same points by reading.
 
 ## Gate 4: draft
