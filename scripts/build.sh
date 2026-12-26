@@ -6,6 +6,8 @@
 #   dist/mentor-coldread-skill.zip  the cold-read companion, uploaded the same way
 #   dist/mentor-writing-skill.zip   the writing companion (writing rules)
 #   dist/mentor-voice-skill.zip     the voice companion (build, calibrate and check a voice profile)
+#   dist/paper-brew-skill.zip       the pack and its decoding
+#   dist/mentor-apaquarto-skill.zip the Quarto project and Word output
 #   dist/mentor-knowledge.zip  ChatGPT GPT / Gemini Gem / Claude Project: instructions + knowledge files
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,6 +22,8 @@ rm -rf dist && mkdir -p dist/mentor-knowledge
 (cd skills && zip -qr -X ../dist/mentor-coldread-skill.zip mentor-coldread -x '*.DS_Store')
 (cd skills && zip -qr -X ../dist/mentor-writing-skill.zip mentor-writing -x '*.DS_Store')
 (cd skills && zip -qr -X ../dist/mentor-voice-skill.zip mentor-voice -x '*.DS_Store')
+(cd skills && zip -qr -X ../dist/paper-brew-skill.zip paper-brew -x '*.DS_Store')
+(cd skills && zip -qr -X ../dist/mentor-apaquarto-skill.zip mentor-apaquarto -x '*.DS_Store')
 
 # 2. Flat knowledge files for chat apps
 K=dist/mentor-knowledge
@@ -57,6 +61,13 @@ head -2 skills/mentor-framing/SKILL.md | grep -q '^name: mentor-framing$' || { e
 head -2 skills/mentor-testing/SKILL.md | grep -q '^name: mentor-testing$' || { echo "mentor-testing SKILL.md name must be 'mentor-testing'"; exit 1; }
 head -2 skills/mentor-voice/SKILL.md | grep -q '^name: mentor-voice$' || { echo "mentor-voice SKILL.md name must be 'mentor-voice'"; exit 1; }
 head -2 skills/mentor-coldread/SKILL.md | grep -q '^name: mentor-coldread$' || { echo "mentor-coldread SKILL.md name must be 'mentor-coldread'"; exit 1; }
+for k in paper-brew mentor-apaquarto; do
+  head -2 "skills/$k/SKILL.md" | grep -q "^name: $k\$" || { echo "$k SKILL.md name must be '$k'"; exit 1; }
+done
+# paper-brew carries copies of two mentor files so it works alone
+for f in templates/pack.md scripts/check_pack.py; do
+  cmp -s "$SKILL/$f" "skills/paper-brew/$f" || { echo "skills/paper-brew/$f differs from mentor's"; exit 1; }
+done
 
 echo "mentor $VERSION"
 echo "  dist/mentor-skill.zip      $(wc -c < dist/mentor-skill.zip) bytes"
@@ -65,4 +76,6 @@ echo "  dist/mentor-testing-skill.zip    $(wc -c < dist/mentor-testing-skill.zip
 echo "  dist/mentor-coldread-skill.zip  $(wc -c < dist/mentor-coldread-skill.zip) bytes"
 echo "  dist/mentor-writing-skill.zip   $(wc -c < dist/mentor-writing-skill.zip) bytes"
 echo "  dist/mentor-voice-skill.zip     $(wc -c < dist/mentor-voice-skill.zip) bytes"
+echo "  dist/paper-brew-skill.zip       $(wc -c < dist/paper-brew-skill.zip) bytes"
+echo "  dist/mentor-apaquarto-skill.zip $(wc -c < dist/mentor-apaquarto-skill.zip) bytes"
 echo "  dist/mentor-knowledge.zip  $(wc -c < dist/mentor-knowledge.zip) bytes ($n knowledge files, instructions $chars chars)"

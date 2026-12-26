@@ -34,6 +34,10 @@ Things to say: "I have a paper idea", "help me frame this", "I want to fork this
 
 **mentor-voice** (0.1.2) builds that profile. It measures three to five texts the author wrote, then calibrates the profile over a few rounds in which the author edits short samples, and checks whether a passage sounds like the author. The full profile stays private with the author; `examples/voice-profile-example.md` is one author's profile after four rounds, rules only. Say "write like me", "build my voice profile", "does this sound like me".
 
+**paper-brew** (2.2.1, in Chinese) covers the way from the pack to the full text: it distils the idea into the pack with the author, and once the author approves it, decodes it into the paper in six steps. In a revision it first decides whether the pack changes or only the wording. Say "濃縮包", "泡開", "encoding-decoding".
+
+**mentor-apaquarto** (2.1.1) builds the document: a Quarto project with apaquarto, one set of qmd files, A4 Word files with version numbers, and the author's edits in Word written back to the qmd. It needs Quarto and R; page images need Word on Windows. Say "build the qmd", "輸出 word".
+
 **mentor-coldread** (0.4.0) is the companion for a finished manuscript. It reads only the text, as a reviewer from the field would, and returns one findings table ranked by severity (claim and qualifier, scope and verbs, numbers, terms used before they are defined, method logic, citations, reporting standard, language last). It needs no mentor files. Say "cold read", "proofread", "pre-submission check". It finds problems and does not rewrite; "can I submit?" stays with mentor-testing's Gate 5.
 
 ## Install
@@ -48,6 +52,8 @@ Download the files you need from [Releases](../../releases):
 | `mentor-writing-skill.zip` | Claude.ai, Claude Desktop (writing companion, uploaded the same way) |
 | `mentor-voice-skill.zip` | Claude.ai, Claude Desktop (voice companion, uploaded the same way) |
 | `mentor-coldread-skill.zip` | Claude.ai, Claude Desktop (optional companion, uploaded the same way) |
+| `paper-brew-skill.zip` | Claude.ai, Claude Desktop (the pack and its decoding, uploaded the same way) |
+| `mentor-apaquarto-skill.zip` | Claude Code (qmd project and Word output, on a computer with Quarto) |
 | `mentor-knowledge.zip` | ChatGPT (GPT or Project), Gemini (Gem), Claude Project |
 
 ### Claude (claude.ai or Desktop)
@@ -59,7 +65,7 @@ Settings → Capabilities → Skills → **Upload skill**, and choose `mentor-sk
 /plugin marketplace add jiewenTsai/mentor-skill
 /plugin install mentor@mentor-skill
 ```
-Or copy it: `cp -r skills/mentor skills/mentor-framing skills/mentor-testing skills/mentor-writing skills/mentor-voice skills/mentor-coldread ~/.claude/skills/`
+Or copy it: `cp -r skills/mentor skills/mentor-framing skills/mentor-testing skills/mentor-writing skills/mentor-voice skills/mentor-coldread skills/paper-brew skills/mentor-apaquarto ~/.claude/skills/`
 
 ### ChatGPT
 Create a GPT (Explore GPTs → Create → Configure) or a Project:
@@ -122,11 +128,19 @@ skills/mentor-coldread/
   references/checklist.md      nine passes: what to check, what to watch, what to look up
   references/qualifiers.md     ten qualifier types from 116 published papers
   references/evidence.md       where each rule came from and its first blind run
+skills/paper-brew/
+  SKILL.md                     the pack, the six decoding steps, what a revision changes
+  templates/pack.md            blank pack (the same file as mentor's)
+  scripts/                     check_pack.py (the same file as mentor's), md_to_apa_docx.py (fallback without Quarto)
+skills/mentor-apaquarto/
+  SKILL.md                     project layout, main.qmd, figure style, Word versions, edits written back
+  scripts/build.py             draft, numbered Word files, plain text, page images
+  templates/zh_apa.lua         punctuation of Chinese citations
 prompts/instructions.md        short instructions for ChatGPT and Gemini (< 8000 characters)
-scripts/build.sh               builds the seven zips in dist/
+scripts/build.sh               builds the nine zips in dist/
 ```
 
-Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all seven zips.
+Build it yourself: `./scripts/build.sh`. Pushing a `v*` tag makes GitHub Actions build a Release with all nine zips.
 
 ## Keep personal data out
 

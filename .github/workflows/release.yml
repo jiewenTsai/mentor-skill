@@ -19,4 +19,6 @@ jobs:
             dist/mentor-coldread-skill.zip
             dist/mentor-writing-skill.zip
             dist/mentor-voice-skill.zip
+            dist/paper-brew-skill.zip
+            dist/mentor-apaquarto-skill.zip
             dist/mentor-knowledge.zip

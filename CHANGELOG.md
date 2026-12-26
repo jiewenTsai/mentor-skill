@@ -15,7 +15,9 @@ journal article. The numbers come from 25 English articles.
 - Pack template: the target length is English words times 1.5; the And
   lists two to four findings, each with its literature; the reference list
   names every work to be cited.
-- paper-brew 2.2.0 (kept outside this repository) follows.
+- paper-brew 2.2.1 and mentor-apaquarto 2.1.1 join this repository.
+  `build.sh` checks that paper-brew's copies of `pack.md` and
+  `check_pack.py` equal mentor's.
 - mentor-writing 0.8.1 (2026-12-27): three rules after Gewin (2018, Nature
   555, 129-130) and Mensh and Kording (2017, PLOS Computational Biology).
   The discussion deals with another plausible explanation of the main
