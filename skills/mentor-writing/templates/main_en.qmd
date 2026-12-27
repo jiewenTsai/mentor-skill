@@ -1,0 +1,85 @@
+---
+# Start file. Copy it to paper/main.qmd and replace every TODO. Lines that start with # are help and never print.
+# Line 1 of every included part file is exactly <!-- pack v1 --> with the version of the pack it is written from.
+title: "TODO: Full Title"
+shorttitle: "TODO: Running Head"
+author:
+  - name: TODO Author Name
+    corresponding: true
+    # orcid: 0000-0000-0000-0000   (its icon in Word needs rsvg-convert)
+    email: name@example.edu
+    affiliations:
+      - id: aff1
+        name: TODO University
+        city: TODO City
+        country: TODO Country
+
+# For anonymous review set true and list the self-citations to hide under masked-citations.
+# Before submission look at the output once: no name, affiliation, email or ORCID may show.
+mask: false
+# masked-citations: [smith2020reading]
+
+# No author note: set true (corresponding: false alone leaves an empty heading) and delete author-note.
+suppress-author-note: false
+author-note:
+  disclosures:
+    data-sharing: "TODO: where the data and code are."
+    financial-support: "TODO: the funder, or delete this line."
+    conflict-of-interest: "The author has no conflict of interest to declare."
+
+# Written last. One line in single quotes: a multi-line block vanishes from Word, and double quotes break on a
+# LaTeX backslash. An apostrophe is typed twice (''). Its numbers are typed, because inline.csv cannot be read
+# here; build.py lists those that match nothing in it.
+abstract: 'TODO: one paragraph.'
+keywords: [TODO one, TODO two, TODO three]
+
+# refs.bib sits in paper/ too. A family name with a particle needs braces, {van Zyl}, J. M., or it prints as "Zyl".
+bibliography: refs.bib
+lang: en
+papersize: a4
+# The first part has its own heading (Introduction), so the title is not printed again above it.
+suppress-title-introduction: true
+# false: figures and tables at the end, for submission. true: they appear where _figtbl.qmd is included.
+floatsintext: false
+documentmode: man
+format:
+  apaquarto-docx:
+    # made by build.py a4
+    reference-doc: apaquarto_a4.docx
+    # Headings are numbered 1., 1.1, 1.1.1; never type a number in one. false if the journal wants none.
+    number-sections: true
+---
+
+```{r}
+#| include: false
+# Reads the report, computes nothing. Delete this chunk when the paper has no report.
+rpt <- read.csv("../report/inline.csv", colClasses = "character")
+rpt <- setNames(rpt$value, rpt$key)
+```
+
+<!-- Every included file must exist. Its first line gives the pack version, as shown at the top of this file.
+     Delete the line of a part the journal does not have (often theory or appendix). Keep a blank line between them.
+     _setup introduction, _theory theory, _method method, _report results, _sowhat discussion,
+     _figtbl every figure and table of the body, _appendix appendices. -->
+
+{{< include _setup.qmd >}}
+
+{{< include _theory.qmd >}}
+
+{{< include _method.qmd >}}
+
+{{< include _report.qmd >}}
+
+{{< include _sowhat.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+<!-- After the references a level-1 heading is read as an appendix, and every object after it is numbered A1.
+     So the appendix file stays last, and nothing else here gets a heading. -->
+
+{{< include _figtbl.qmd >}}
+
+{{< include _appendix.qmd >}}

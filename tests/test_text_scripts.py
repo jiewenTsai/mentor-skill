@@ -65,6 +65,27 @@ class Case(unittest.TestCase):
         return int(re.search(r"(\d+)  合計", out).group(1))
 
 
+class HeadingNumbers(Case):
+    """Quarto numbers the headings in Word; the qmd has none."""
+    STYLES = "".join(f'<w:style w:styleId="Heading{n}"><w:name w:val="heading {n}"/></w:style>' for n in (1, 2, 3))
+
+    def heads(self, *titles):
+        path = self.dir / "h.docx"
+        body = "".join(f'<w:p><w:pPr><w:pStyle w:val="Heading{n}"/></w:pPr><w:r><w:t>{x}</w:t></w:r></w:p>' for n, x in titles)
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("word/document.xml", f"<w:document {W}><w:body>{body}</w:body></w:document>")
+            z.writestr("word/styles.xml", f"<w:styles {W}>{self.STYLES}</w:styles>")
+        return [b.text for b in read(path)]
+
+    def test_numbers_are_dropped(self):
+        self.assertEqual(self.heads((1, "摘要"), (1, "1. 緒論"), (2, "1.1 三種做法"), (3, "1.1.1 第一種"), (1, "參考文獻")),
+                         ["摘要", "緒論", "三種做法", "第一種", "參考文獻"])
+
+    def test_a_number_that_belongs_to_the_title(self):
+        self.assertEqual(self.heads((1, "Results"), (2, "3 schools dropped out"), (2, "Year 2")),
+                         ["Results", "3 schools dropped out", "Year 2"])
+
+
 class Sentences(unittest.TestCase):
     def test_splits(self):
         for text, n in {
@@ -207,7 +228,7 @@ class CheckText(Case):
         out = self.check(f"# 緒論\n\n{filler}[@abel2001; @baker2002]。再說一次 @abel2001。\n\n# 討論\n\n{filler}[@abel2001]。\n")
         self.assertRegex(out, r"緒論：引用 3 次.*文獻 2 篇")
         self.assertRegex(out, r"討論：引用 1 次.*文獻 1 篇")
-        self.assertRegex(out, r"參考（和次數比.*20 次.*7 次")
+        self.assertNotIn("參考", out)  # no standard sizes
 
     def test_keys_with_dots_or_chinese_are_separate_works(self):
         filler = "這一段文字很長所以會超過二十五個字的下限，這裡再補上幾個字。"
@@ -223,7 +244,7 @@ class CheckText(Case):
         out = self.check("# Introduction\n\nThe first study was large (Abel & Baker, 2001; Coe et al., 2002). Later Abel and Baker (2001) agreed. "
                          "So did Coe et al. (2002, 2003) and the reports of others (e.g., Dunn, 2004a, 2004b) in many other schools.\n", "a.md")
         self.assertRegex(out, r"Introduction：引用 7 次.*文獻 5 篇")
-        self.assertRegex(out, r"詞 20 到 30 次，討論約 10 次")
+        self.assertNotIn("參考", out)
         out = self.check("# 緒論\n\n先前的研究都說這個量尺很短而且很穩定（甲乙丙、丁戊己，2001）。後來甲乙丙與丁戊己（2001）又說了一次，"
                          "庚辛壬等人（2002）也同意（庚辛壬等，2002）。\n", "b.md")
         self.assertRegex(out, r"緒論：引用 4 次.*文獻 2 篇")
@@ -238,6 +259,85 @@ class CheckText(Case):
     def test_word_footnotes_are_mentioned(self):
         out = self.run_script("check_text.py", self.docx("a.docx", par("正文。", ref(2)), {2: "進行"}))[1]
         self.assertRegex(out, r"△ Word 註腳 1 個")
+
+
+PACK = """核准：
+
+# 濃縮包：甲
+
+- 全文目標字數：{target}　摘要字數：20　圖表上限：2
+
+## 研究問題與答案
+
+| 研究問題 | 答案 | 在哪一節回答 |
+|---|---|---|
+| RQ1：分數一樣嗎？ | 不一樣 | 結果：低兩分 |
+
+## 章節與葉子
+
+| H2 | H3 | 這一節說什麼 | RQ | 葉子 |
+|---|---|---|---|---|
+| 緒論 | – | 甲 | RQ1 | – |
+| 結果 | 低兩分 | 乙 | RQ1 | 表 1，tbl-a：差 |
+| 結果 | 名單變長 | 丙 | RQ1 | – |
+
+## 摘要（草稿）
+
+{prose}
+
+## Setup
+
+### 緒論
+
+{prose}
+
+## 全文要守的界線
+
+這裡的字不算進去，寫再多也不會算進濃縮包的長度。
+"""
+
+
+class PackCheck(Case):
+    def pack(self, target="80", n=10):
+        return self.write("pack.md", PACK.format(target=target, prose="字" * n))
+
+    def test_quarter_leaves_out_tables_and_bounds(self):
+        out = self.run_script("check_text.py", self.pack())[1]
+        self.assertIn("散文 20 字", out)
+        self.assertIn("✓ 長度可以", out)
+        self.assertIn("問題或主張 1 個，標題 4 個", out)
+
+    def test_too_long(self):
+        self.assertIn("✗ 太長，要刪掉約 20 字", self.run_script("check_text.py", self.pack(n=20))[1])
+
+    def test_no_target_is_not_called_fine(self):
+        out = self.run_script("check_text.py", self.pack(target=""))[1]
+        self.assertIn("沒有填全文目標字數", out)
+        self.assertNotIn("✓", out)
+
+    def test_text_that_follows_the_tables(self):
+        text = self.write("a.md", "# 題目\n\n## 緒論\n\n問題是：\n\n- RQ1：**分數一樣嗎？**\n\n## 結果\n\n### 1. 低兩分\n\n字。\n\n### 名單變長\n\n字。\n")
+        out = self.run_script("check_text.py", text, "--pack", self.pack())[1]
+        self.assertIn("問題 1/1，標題 4/4", out)
+        self.assertNotIn("表裡沒有", out)
+
+    def test_tables_under_another_title(self):
+        pack = Path(self.pack())
+        pack.write_text(pack.read_text(encoding="utf-8").replace("## 章節與葉子", "## 骨架"), encoding="utf-8")
+        self.assertIn("標題 4 個", self.run_script("check_text.py", str(pack))[1])
+
+    def test_pack_without_the_heading_table(self):
+        pack = Path(self.pack())
+        pack.write_text(pack.read_text(encoding="utf-8").replace("| H2 | H3", "| 甲 | 乙"), encoding="utf-8")
+        out = self.run_script("check_text.py", self.write("a.md", "## 緒論\n\n字。\n"), "--pack", str(pack))[1]
+        self.assertIn("缺「章節與葉子」", out)
+        self.assertNotIn("表裡沒有的標題", out)
+
+    def test_text_that_does_not(self):
+        text = self.write("a.md", "## 緒論\n\n分數同樣嗎？\n\n## 結果\n\n### 名單變長\n\n字。\n\n### 低兩分\n\n字。\n\n### 新的一節\n\n字。\n")
+        out = self.run_script("check_text.py", text, "--pack", self.pack())[1]
+        for x in ("問題的字句不同", "表裡沒有的標題：新的一節", "標題的順序和表不同"):
+            self.assertIn(x, out)
 
 
 class CheckScope(Case):

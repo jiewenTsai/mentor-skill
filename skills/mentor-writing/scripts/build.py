@@ -58,14 +58,41 @@ def keep_minus(docx):
         return "".join(f'<w:r>{latin if t[0] == chr(0x2212) else m.group(1)}<w:t xml:space="preserve">{t}</w:t></w:r>'
                        for t in re.split(r"(\u2212[\d.,]*\d)", m.group(2)) if t)
 
-    out = docx.with_name("minus.docx")
+    return rewrite(docx, "minus.docx", lambda xml: run.sub(split, xml))
+
+
+def rewrite(docx, name, change):
+    """A copy of the docx beside it, with document.xml passed through change."""
+    out = docx.with_name(name)
     with zipfile.ZipFile(docx) as zin, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
             data = zin.read(item.filename)
             if item.filename == "word/document.xml":
-                data = run.sub(split, data.decode("utf-8")).encode("utf-8")
+                data = change(data.decode("utf-8")).encode("utf-8")
             zout.writestr(item, data)
     return out
+
+
+HEADING = re.compile(r'(<w:p>\s*<w:pPr>\s*<w:pStyle w:val="Heading\d"\s*/>(?:(?!</w:p>|<w:t[ >]).)*<w:t(?: [^>]*)?>)([^<]*)((?:(?!</w:p>).)*</w:p>)', re.S)
+LAST_BREAK = re.compile(r'<w:p>\s*<w:r>\s*<w:br w:type="page"\s*/>\s*</w:r>\s*</w:p>'
+                        r'((?:\s*<w:bookmarkEnd [^>]*/>)*\s*<w:sectPr\b(?:(?!<w:p[ >]).)*)$', re.S)
+
+
+def tidy(docx):
+    """No section number in the appendix, where Quarto goes on counting after the
+    references, and no page break after the last figure, which prints an empty page."""
+    numbered = after = False
+
+    def head(m):
+        nonlocal numbered, after
+        start, text, rest = m.groups()
+        numbered = numbered or bool(re.match(r"1\.?\s", text))
+        if numbered and after:
+            text = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", text)
+        after = after or bool(re.match(r"參考文獻|References", re.sub(r"<[^>]+>", "", text + rest)))
+        return start + text + rest
+
+    return rewrite(docx, "tidy.docx", lambda xml: LAST_BREAK.sub(r"\1", HEADING.sub(head, xml)))
 
 
 def render(root):
@@ -94,7 +121,7 @@ def render(root):
             continue
         if re.search(r"WARN|not found|unresolved", line, re.I):
             print("  " + line.strip())
-    out = keep_minus(out)
+    out = tidy(keep_minus(out))
     hook = paper / "postprocess.py"  # journal layout: python postprocess.py in.docx out.docx
     if hook.exists():
         run = ["uv", "run", "--no-project", "--with", "python-docx", "python"] if shutil.which("uv") else [sys.executable]
@@ -374,7 +401,7 @@ def release(root, name, note):
         lines = pack.read_text(encoding="utf-8-sig").lstrip()
         line1 = (lines.splitlines() or [""])[0]
         now = pack_version(root)
-        said = re.match(r"(?:核准|Approved)[：:].*?(?<![\w.])(v\d+(?:\.\d+)*)", line1)  # the first version named
+        said = re.match(r"(?:核准|Approved|Approval)[：:].*?(?<![\w.])(v\d+(?:\.\d+)*)", line1)  # the first version named
         words = re.sub(r"\d{4}-\d{2}-\d{2}|(?<![\w.])v\d+(?:\.\d+)*|[\s，,。.；;：:]", "", line1[line1.find(":" if ":" in line1[:9] else "："):])
         if not said or said.group(1) != now or "[" in line1 or not words or not re.search(r"\d{4}-\d{2}-\d{2}", line1):
             sys.exit(f"✗ 作者還沒有核准濃縮包 {now}（第一行：{line1[:60] or '空白'}）。只能出 draft")
@@ -397,7 +424,7 @@ def release(root, name, note):
         shutil.copy2(root / "pack.md", snap / "pack.md")
     pack = f"pack {pack_version(root)}"
     report = first_match(root / "report/VERSION", r"\A\s*(\S[^\n]*)")
-    line = f"{today} | NOTE | paper | Word v{n}: {note.replace('|', '/')} | {pack}, report {report} | mentor-apaquarto\n"
+    line = f"{today} | Word v{n} ({pack}, report {report}) | {note.replace('|', '/')}\n"
     log = root / "log.md"
     if log.exists():
         old = log.read_text(encoding="utf-8")

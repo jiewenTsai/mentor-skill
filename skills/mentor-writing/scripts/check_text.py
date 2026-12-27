@@ -1,10 +1,12 @@
 """List what a reader would trip on in a draft. It lists places; a person decides.
 
 usage: python check_text.py DRAFT [--base OLD] [--pack pack.md]
+       python check_text.py pack.md      the pack alone: is its prose a quarter of the full text
        DRAFT and OLD: .docx, .qmd (includes are followed) or .md
   --base  the author's version. Only sentences that are not in it are searched
           for words, because the author's own words are left alone.
-  --pack  takes the target length and the object limit from the pack's header.
+  --pack  takes the target length and the object limit from the pack's header, and
+          compares questions and headings with the pack's two tables.
 """
 import re
 import sys
@@ -69,6 +71,80 @@ def pack_limits(path):
     return number("全文目標字數|Target length"), number("圖表上限|Object limit"), apart, rule.group(1).strip() if rule else ""
 
 
+def bare(text):
+    """Wording only: no numbering, marks, spaces or capitals."""
+    text = re.sub(r"^\W*(?:RQ\s*\d+|[\d.]+(?=\s)|[一二三四五六七八九十]+、)\W*", "", re.sub(r"[*`_]", "", text))
+    return re.sub(r"[\W_]+", "", text).lower()
+
+
+def pack_tables(path):
+    """Questions, and headings in order, from the two tables before the abstract, known by their first columns."""
+    asked, heads = [], []
+    text = re.sub(r"(?s)<!--.*?-->", "", Path(path).read_text(encoding="utf-8-sig"))
+    text = re.split(r"(?m)^#+ *(?:摘要|Abstract|Setup)", text)[0]
+    for table in re.findall(r"(?:^\|.*(?:\n|$))+", text, re.M):
+        rows = [[c.strip() for c in re.split(r"(?<!\\)\|", x.strip().strip("|"))] for x in table.splitlines()]
+        if re.match(r"H2\b", rows[0][0]):
+            for r in rows[2:]:
+                heads += [c for c in r[:2] if bare(c) and bare(c) not in map(bare, heads)]
+        elif re.match(r"研究問題|主張|.*\b(?:[Qq]uestion|[Cc]laim)", rows[0][0]):
+            asked += [r[0] for r in rows[2:] if r[0]]
+    return asked, heads
+
+
+def pack_alone(path, blocks):
+    """The prose of the pack, abstract to Remark, against a quarter of the full text. The tables are not counted."""
+    target, limit = pack_limits(path)[:2]
+    asked, heads = pack_tables(path)
+    total, inside = 0, False
+    for b in blocks:
+        if b.kind == "heading" and b.level == 2:
+            inside = bool(re.match(r"摘要|Abstract|Setup|Studies|Remark", b.text))
+        elif b.kind == "text" and inside:
+            total += length(b.text)
+    every = " ".join(b.text for b in blocks if b.kind == "text")
+    zh = len(re.findall(r"[\u3400-\u9fff]", every)) > len(re.findall(r"[A-Za-z]{2,}", every))
+    unit, most = ("字", 4000) if zh else ("詞", 2000)
+    print(f"濃縮包的散文 {total} {unit}（摘要到 Remark，兩張表和公式不算）")
+    if not target:
+        print("  ✗ 沒有填全文目標字數，算不出四分之一")
+    aim = min(target / 4, most) if target else most
+    if target:
+        print(f"  全文目標 {target}，四分之一是 {round(target / 4)}，上限 {most}")
+    if total > aim * 1.1:
+        print(f"  ✗ 太長，要刪掉約 {round(total - aim)} {unit}")
+    elif target and total < aim * 0.8:
+        print("  △ 不到四分之一，看看有沒有漏掉理由、條件或限制")
+    elif target:
+        print("  ✓ 長度可以")
+    print(f"  研究問題或主張 {len(asked)} 個，標題 {len(heads)} 個" + ("" if asked and heads else "  ✗ 最上面缺一張表"))
+
+
+def pack_followed(path, blocks):
+    asked, heads = pack_tables(path)
+    if not asked or not heads:
+        print("\n  ✗ 濃縮包最上面缺「" + ("章節與葉子" if asked else "研究問題與答案") + "」那張表，或表頭不同，沒有核對")
+        return
+    print("\n和濃縮包的兩張表比")
+    text = bare(" ".join(b.text for b in blocks if b.kind == "text"))
+    for q in asked:
+        if bare(q) not in text:
+            print(f"  ✗ 問題的字句不同或沒有寫：{q[:60]}")
+    fixed = [bare(h) for h in heads]
+    here = [b.text for b in blocks if b.kind == "heading"]
+    mine = [bare(h) for h in here]
+    for h in heads:
+        if bare(h) not in mine and not re.match(r"摘要|Abstract|附錄|Appendi", h):
+            print(f"  ✗ 少了標題，或字不同：{h}")
+    for h in here[1:] if here and blocks and next(b for b in blocks if b.kind == "heading").level == 1 and bare(here[0]) not in fixed else here:
+        if bare(h) not in fixed and not re.match(r"摘要|Abstract|" + END, h):
+            print(f"  ✗ 表裡沒有的標題：{h}")
+    order = [h for h in dict.fromkeys(mine) if h in fixed]
+    if order != [h for h in fixed if h in order]:
+        print("  ✗ 標題的順序和表不同")
+    print(f"  問題 {sum(bare(q) in text for q in asked)}/{len(asked)}，標題 {len(order)}/{len(heads)}；葉子有沒有放對節，用眼睛看")
+
+
 def objects(path, blocks):
     """Returns (objects in the order they are numbered, order of first mention)."""
     raw = source(path)
@@ -126,21 +202,19 @@ def shape(path, blocks):
         return
     every = " ".join(t for _, t in body)
     zh = len(re.findall(r"[\u3400-\u9fff]", every)) > len(re.findall(r"[A-Za-z]{2,}", every))
-    k, unit = (1.5, "字") if zh else (1, "詞")
+    unit = "字" if zh else "詞"
     middle = lambda v: sorted(v)[len(v) // 2]
     s = [n for _, t in body for n in map(length, sentences(strip_cites(t))) if n > 3]
     p = [length(strip_cites(t)) for _, t in body]
-    span = lambda a, b: f"{a * k:.0f} 到 {b * k:.0f}"
-    print("\n大小" + ("（參考值是英文論文的詞數乘 1.5）" if zh else "（參考值取自英文論文）"))
-    print(f"  句長中位數 {middle(s)} {unit}，參考 {span(20, 25)}")
-    print(f"  超過 {50 if zh else 35} {unit}的句子 {100 * sum(n > (50 if zh else 35) for n in s) / len(s):.0f}%，參考 20% 以下")
-    print(f"  段長中位數 {middle(p)} {unit}，參考 {span(100, 150)}；每段 {len(s) / len(p):.1f} 句，參考 3 到 6")
+    print("\n大小（只是描述，沒有標準值）")
+    print(f"  句長中位數 {middle(s)} {unit}")
+    print(f"  超過 {50 if zh else 35} {unit}的句子 {100 * sum(n > (50 if zh else 35) for n in s) / len(s):.0f}%")
+    print(f"  段長中位數 {middle(p)} {unit}；每段 {len(s) / len(p):.1f} 句")
     for name in dict.fromkeys(q for q, _ in body):
         text = " ".join(t for q, t in body if q == name)
         found = cited(text, keys)
         works = len(set(found))
         print(f"  {name}：引用 {len(found)} 次（同一篇重複也算），每千{unit} {1000 * len(found) / length(text):.0f} 次；文獻 {works} 篇")
-    print("  參考（和次數比，不和篇數比）：緒論與文獻每千" + ("字 13 到 20 次，討論約 7 次" if zh else "詞 20 到 30 次，討論約 10 次"))
     if not keys:
         print("  △ 稿子沒有引用代碼，篇數是用作者和年份估的")
 
@@ -152,6 +226,8 @@ def main():
     blocks = read(path)
     old_blocks = read(base) if base else []
     warn_missing(Path(path).name, blocks)
+    if any(b.kind == "heading" and b.level == 1 and re.match(r"濃縮包|Pack\b", b.text) for b in blocks):
+        return pack_alone(path, blocks)
     warn_missing(Path(base).name if base else "", old_blocks)
     known = {s for b in old_blocks for s in sentences(b.text)}
     target, limit, apart, rule = pack_limits(option("--pack")) if option("--pack") else (None, None, set(), "")
@@ -166,7 +242,7 @@ def main():
         elif b.kind == "text":
             parts[part] = parts.get(part, 0) + length(b.text)
     total = sum(parts.values())
-    print("字數（不含圖表和它的標題與註、公式、文獻；數字與英文一個詞算一字）")
+    print("字數（不含圖表和它的標題與註、公式、文獻；數字與英文一個詞算一字；qmd 的引用沒有算作者姓名，Word 會多一點）")
     for name, n in parts.items():
         print(f"  {n:>6}  {name}")
     print(f"  {total:>6}  合計" + (f"，目標 {target}（{100 * total / target:.0f}%）" if target else ""))
@@ -185,6 +261,8 @@ def main():
         print("  △ 濃縮包沒有填全文目標字數")
 
     shape(path, blocks)
+    if option("--pack"):
+        pack_followed(option("--pack"), blocks)
 
     made, said = objects(path, blocks)
     made, said = ([x for x in xs if x not in apart] for xs in (made, said))

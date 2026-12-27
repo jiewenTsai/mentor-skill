@@ -136,6 +136,11 @@ def _docx(path):
                 walk(e)
 
     walk(body)
+    # Quarto's heading numbers are not part of the title: 1., 1.1, 1.1.1
+    number, heads = r"\d{1,2}(?:\.\d{1,2}){0,4}\.?\s+(?=\S)", [b for b in blocks if b.kind == "heading"]
+    if any(re.match(r"\d{1,2}\.\d", b.text) for b in heads) or sum(bool(re.match(number, b.text)) for b in heads) > 1:
+        for b in heads:
+            b.text = re.sub("^" + number, "", b.text)
     return blocks
 
 

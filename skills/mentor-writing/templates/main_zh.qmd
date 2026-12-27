@@ -1,0 +1,117 @@
+---
+# 起始檔。複製成 paper/main.qmd，把「待填」換掉。# 開頭的行是說明，留著不影響輸出。
+# 每個引入的檔案，第一行一字不差寫 <!-- pack v1 -->，版本換成它依據的濃縮包版本。
+title: "待填：論文題目"
+shorttitle: "待填：頁首短題"
+author:
+  - name: 待填姓名
+    corresponding: true
+    # orcid: 0000-0000-0000-0000   （Word 裡的圖示要先裝 rsvg-convert）
+    email: name@example.edu
+    affiliations:
+      - id: aff1
+        name: 待填單位
+        city: 待填城市
+        country: 待填國家
+
+# 匿名審查時改成 true，並在 masked-citations 列出要遮的自我引用。投稿前看一次輸出，不能有姓名、單位、信箱。
+mask: false
+# masked-citations: [wang2020score]
+
+# 不要作者註就改成 true（只寫 corresponding: false 會留下一個空標題），並刪掉下面的 author-note。
+suppress-author-note: false
+author-note:
+  disclosures:
+    data-sharing: "待填：資料和程式放在哪裡。"
+    financial-support: "待填：經費來源；沒有就刪掉這行。"
+    conflict-of-interest: "作者沒有利益衝突。"
+
+# 摘要最後寫。只能是一行，前後用單引號：寫成多行會從 Word 消失，用雙引號會被公式的反斜線弄壞。
+# 摘要裡的數字用打的（這裡讀不到 inline.csv），build.py 會列出對不上的。
+abstract: '待填：本文旨在說明，……'
+keywords: [待填一, 待填二, 待填三]
+
+# refs.bib 也放在 paper/。中文作者整個姓名加大括號：{王小明} and {李大華}；外文複姓同樣要加：{van Zyl}, J. M.，否則會印成 Zyl。
+bibliography: refs.bib
+lang: zh-TW
+papersize: a4
+# 第一部分有自己的標題（緒論），所以不再重印題目。
+suppress-title-introduction: true
+# false：圖表排在文末（投稿格式）。true 時圖表會出現在 _figtbl.qmd 引入的位置。
+floatsintext: false
+documentmode: man
+format:
+  apaquarto-docx:
+    # 這兩個檔由 build.py a4 產生。
+    reference-doc: apaquarto_a4.docx
+    # 標題自動編成 1.、1.1、1.1.1，標題裡不要自己打數字。期刊不要編號就改成 false。
+    number-sections: true
+    filters:
+      - at: post-render
+        path: zh_apa.lua
+language:
+  email: "電子郵件"
+  crossref-fig-title: "圖"
+  crossref-fig-prefix: "圖"
+  crossref-tbl-title: "表"
+  crossref-tbl-prefix: "表"
+  crossref-eq-prefix: "公式"
+  crossref-apx-title: "附錄"
+  crossref-apx-prefix: "附錄"
+  figure-table-note: "註"
+  section-title-abstract: "摘要"
+  section-title-appendixes: "附錄"
+  section-title-references: "參考文獻"
+  title-block-author-note: "作者註"
+  title-block-correspondence-note: "本文通訊作者為"
+  title-block-keywords: "關鍵詞"
+  citation-last-author-separator: "與"
+---
+
+```{r}
+#| include: false
+# 只讀報表，不計算。沒有報表的論文把整個區塊刪掉。
+rpt <- read.csv("../report/inline.csv", colClasses = "character")
+rpt <- setNames(rpt$value, rpt$key)
+```
+
+<!-- 每個引入的檔案都要存在，第一行寫濃縮包版本，寫法見本檔開頭。
+     期刊沒有的部分（多半是理論、附錄），連同那一行一起刪掉。行與行之間要空一行。
+     _setup 緒論、_theory 理論、_method 方法、_report 結果、_sowhat 討論、
+     _figtbl 正文的全部圖表、_appendix 附錄。 -->
+
+{{< include _setup.qmd >}}
+
+{{< include _theory.qmd >}}
+
+{{< include _method.qmd >}}
+
+{{< include _report.qmd >}}
+
+{{< include _sowhat.qmd >}}
+
+# 參考文獻 {.unnumbered}
+
+::: {#refs}
+:::
+
+<!-- 英文摘要。不要加標題：文獻之後的一級標題會被當成附錄，後面的圖表就編成 A1。
+     期刊不要英文摘要時，刪到 _figtbl 之前。 -->
+
+{{< pagebreak >}}
+
+::: {custom-style="Author"}
+**待填：English Title**
+
+**Abstract**
+:::
+
+待填：One paragraph with the same claims, numbers and conditions as the Chinese abstract.
+
+*Keywords:* word, word, word
+
+<!-- 附錄一定在最後。放在 _figtbl 之前，正文的表會編成表 A1。 -->
+
+{{< include _figtbl.qmd >}}
+
+{{< include _appendix.qmd >}}

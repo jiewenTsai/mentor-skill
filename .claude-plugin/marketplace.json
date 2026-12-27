@@ -2,6 +2,6 @@
   "name": "mentor-skill",
   "owner": { "name": "jwtsai" },
   "plugins": [
-    { "name": "mentor", "source": "./", "description": "Research-paper mentor (build the paper), mentor-framing (frame an idea), mentor-testing (the five gates), mentor-writing (prose), mentor-voice (the author's voice profile), mentor-coldread (cold-read proofreading), paper-brew (the pack and its decoding) and mentor-apaquarto (Quarto project and Word output)." }
+    { "name": "mentor", "source": "./", "description": "mentor (from an idea to the pack), mentor-writing (from the pack to the full text, Word, edits, translation, reviewers), mentor-coldread (checks a finished text) and mentor-voice (the author's voice profile)." }
   ]
 }

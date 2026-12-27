@@ -1,0 +1,14 @@
+<!-- pack v1 -->
+
+<!-- 正文的圖表，一個一段，照這兩段改。圖檔、csv 和標籤同名。 -->
+
+![Caption](../report/figures/fig-x.png){#fig-x fig-alt="…" apa-note="One line."}
+
+```{r}
+#| label: tbl-x
+#| tbl-cap: "Caption"
+#| apa-note: "One line."
+#| tbl-colwidths: [30, 40, 30]
+read.csv("../report/tables/tbl-x.csv", colClasses = "character", check.names = FALSE) |>
+  knitr::kable()
+```

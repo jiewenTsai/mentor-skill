@@ -1,5 +1,38 @@
 # Changelog
 
+## 26.0.0 (2026-12-27)
+The first part of the version number is now the year, and the four skills share
+one number. The next major version in 2027 will be 27.0.0. There is no version
+10 to 25.
+
+Eight skills become four, and the five gates give way to encoding and
+decoding. The skill texts shrink from about 280,000 characters to 80,000.
+- mentor takes a paper from an idea to the pack. It now holds the framings
+  (mentor-framing) and the part of paper-brew that writes the pack. The three
+  phases, the gates and tests.md (mentor-testing) are gone: the author's
+  approval of the pack is the only fixed stop.
+- mentor-writing takes the pack to the full text. It now holds the decoding
+  steps of paper-brew and the Quarto and Word part of mentor-apaquarto.
+- mentor-coldread keeps two readers: a source check and an outside read.
+- mentor-voice (0.1.2 before): the public example gains a rule on connectives,
+  and more of its examples are invented anew.
+- The pack is a quarter of the full text, never more, and opens with two
+  tables: research questions with their answers and sections, and headings
+  with their figures, tables and formulas. In eight test papers every
+  question, heading and object stood where the tables said.
+- Decoding ends with a smoothing pass by a reader who did not write the
+  draft and who follows the author's voice profile. Connectives are used
+  only for a real turn.
+- Headings are numbered 1., 1.1, 1.1.1 by Quarto, in Chinese and English.
+  The reference list and appendices carry no section number. Word files no
+  longer end with an empty page.
+- Removed: check_pack.py (check_text.py measures the pack), the fallback
+  converter md_to_apa_docx.py, status.yaml and the other templates that
+  belonged to the gates.
+- The chat-app pack has 9 knowledge files. prompts/instructions.md is
+  rewritten for the new flow and has not been tested in ChatGPT or Gemini.
+- What was tested, and what was not, is in README.md.
+
 ## 9.4.0 (2026-12-27)
 Four invented studies were packed and written out again, with 34 planted
 claims each, and 32 errors were planted in two of the papers. What the

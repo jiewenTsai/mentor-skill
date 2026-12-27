@@ -1,4 +1,4 @@
-"""zh_apa.lua and build.py of mentor-apaquarto. All names and works are invented."""
+"""zh_apa.lua and build.py of mentor-writing. All names and works are invented."""
 import contextlib
 import importlib.util
 import io
@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-SKILL = Path(__file__).resolve().parent.parent / "skills/mentor-apaquarto"
+SKILL = Path(__file__).resolve().parent.parent / "skills/mentor-writing"
 QUARTO = shutil.which("quarto")
 spec = importlib.util.spec_from_file_location("apaquarto_build", SKILL / "scripts/build.py")
 build = importlib.util.module_from_spec(spec)
@@ -120,6 +120,45 @@ class Filter(unittest.TestCase):
             ("Lorden, F., & Novak, M. (1968a). 題目. *虛構學報*, *2*, 1--9.",
              "Lorden, F., & Novak, M. (1968a). 題目. 虛構學報, 2, 1–9."),
         ])
+
+
+class Tidy(unittest.TestCase):
+    """Heading numbers stay as Quarto prints them, except in the appendix; no empty last page."""
+    HEAD = '<w:p><w:pPr><w:pStyle w:val="Heading{}" /></w:pPr><w:r><w:t xml:space="preserve">{} </w:t></w:r><w:r><w:t>{}</w:t></w:r></w:p>'
+    BREAK = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'
+    END = '<w:bookmarkEnd w:id="6" /><w:sectPr><w:pgSz w:h="1" w:w="1" /></w:sectPr></w:body></w:document>'
+
+    def tidy(self, body):
+        with tempfile.TemporaryDirectory() as d:
+            with zipfile.ZipFile(Path(d) / "a.docx", "w") as z:
+                z.writestr("word/document.xml", "<w:document><w:body>" + body + self.END)
+            with zipfile.ZipFile(build.tidy(Path(d) / "a.docx")) as z:
+                return z.read("word/document.xml").decode("utf-8")
+
+    def test_numbers_of_the_body_stay(self):
+        out = self.tidy(self.HEAD.format(1, "1.", "緒論") + self.HEAD.format(2, "1.1", "背景") + self.HEAD.format(1, "12.", "End")
+                        + "<w:p><w:r><w:t>3. </w:t></w:r></w:p>")
+        for text in (">1. </w:t>", ">1.1 </w:t>", ">12. </w:t>", ">3. </w:t>"):
+            self.assertIn(text, out)
+
+    def test_number_and_title_in_one_run(self):
+        out = self.tidy(self.HEAD.format(1, "1. Introduction", "") + self.HEAD.format(3, "1.1.1 Items", ""))
+        self.assertIn(">1. Introduction ", out)
+        self.assertIn(">1.1.1 Items ", out)
+
+    def test_appendix_has_no_section_number(self):
+        head = self.HEAD.format
+        out = self.tidy(head(1, "1.", "緒論") + head(1, "參考文獻", "") + head(1, "2.", "附錄") + head(2, "2.1", "題目"))
+        self.assertNotIn(">2", out)
+        self.assertIn("附錄", out)
+        out = self.tidy(head(1, "References", "") + head(2, "3", "schools"))  # a paper without numbers
+        self.assertIn(">3 </w:t>", out)
+
+    def test_only_the_last_page_break_goes(self):
+        out = self.tidy(self.BREAK + "<w:p><w:r><w:t>Note.</w:t></w:r></w:p>" + self.BREAK)
+        self.assertEqual(out.count('w:type="page"'), 1)
+        self.assertTrue(out.endswith(self.END))
+        self.assertLess(out.index('w:type="page"'), out.index("Note."))
 
 
 class Build(unittest.TestCase):

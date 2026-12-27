@@ -47,7 +47,7 @@ A rules-only copy may be published: see `examples/voice-profile-example.md`.
 [Habits that hurt the reader, kept here unless calibration keeps them.]
 
 ## Open decisions
-[Conflicts between the author's habits and writing.md, until the author decides.]
+[Conflicts between the author's habits and mentor-writing's rules, until the author decides.]
 
 ## Calibration log
 | Round | Date | Samples | Changes per 100 words | Rules added or changed |
