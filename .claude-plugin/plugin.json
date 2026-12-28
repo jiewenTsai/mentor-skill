@@ -1,6 +1,6 @@
 {
   "name": "mentor",
-  "version": "26.0.0",
+  "version": "26.0.1",
   "description": "Research papers in quantitative methods, psychometrics and education: from an idea to a short pack the author approves (encode), from the pack to the full text and Word (decode), and a check by readers who did not write it. Chinese and English.",
   "author": {
     "name": "jwtsai"

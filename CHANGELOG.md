@@ -1,5 +1,18 @@
 # Changelog
 
+## 26.0.1 (2026-12-28)
+- The pack is written as points, no longer as short paragraphs. Each point is
+  one whole claim in one or two sentences; reasons, conditions and contrary
+  cells stand one level below it. Only the draft abstract is a paragraph. The
+  two tables, the length (a quarter of the full text) and the decoding steps
+  stay the same.
+- Why: in a comparison on two invented studies (eight papers) points kept
+  slightly more of the planned claims (114 against 108 of 120) with fewer
+  unsupported statements (7 against 12). Model graders preferred the papers
+  from paragraphs in 15 of 24 comparisons, but a blind reading by a person,
+  which was set beforehand to decide, found one pair about equal, with
+  slightly better prose from points.
+
 ## 26.0.0 (2026-12-27)
 The first part of the version number is now the year, and the four skills share
 one number. The next major version in 2027 will be 27.0.0. There is no version

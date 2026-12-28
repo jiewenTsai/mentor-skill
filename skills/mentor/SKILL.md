@@ -3,7 +3,7 @@ name: mentor
 description: "Takes a quantitative, psychometric or educational research paper from an idea to a short pack (濃縮包) the author approves. Use for: 我有一個想法, 這算一篇論文嗎, framing, 母論文, 假設樹, 研究設計, 大綱, plan, 分析跑完了, 寫濃縮包, 改濃縮包, 進度, 現在做到哪, 這篇稿子幫我跑一次, 把這篇稿子濃縮, or a technical question on IRT, SEM, Bayesian or simulation design. Not for full text (泡開, 潤稿, 翻譯, 回覆審稿意見: mentor-writing) or checks of it (冷讀, 校稿: mentor-coldread)."
 license: CC-BY-4.0
 metadata:
-  version: "26.0.0"
+  version: "26.0.1"
 ---
 
 # Mentor
@@ -63,7 +63,7 @@ Fill `templates/plan.md`, using `first-test.md`.
 
 ## 4. Encode the pack
 
-The pack is the paper in short, told in the order of the paper, in whole sentences. The author rewrites the main claim after reading every result; log it. Freeze report/ and write along `templates/pack.md`, asking only what plan.md lacks.
+The pack is the paper in short, in the order of the paper, as points: each point one whole claim in one or two sentences, its reasons, conditions and contrary cells as sub-points one level down. Only the draft abstract is a paragraph. The author rewrites the main claim after reading every result; log it. Freeze report/ and write along `templates/pack.md`, asking only what plan.md lacks.
 
 1. Three parts: setup, studies, remark. Under them the headings of this paper, not of a form. What a reader must understand before the results (how the method works, why it can go wrong) gets its own section before them. The method is told once. Two tables before them fix the frame of the full text. The first: the research questions (or, in a paper without any, the claims), each with its answer and the section that answers it. The second: every H2 and H3 in order, in the words the text will use, with what the section says, the question it answers and its leaves (formulas, figures, tables, code), each leaf by label, with what it shows, in one section only. One question per decision the reader has to make, usually two to four; where a difference comes from, or whether it survives another analysis, belongs to its question. One section per question; minor checks go to the appendix, but one that decides the claim comes right after the main result.
 2. After each finding, read its whole table or figure. A cell that says the opposite is told in the same section with its numbers; for whom it holds, in the finding's own sentence.
@@ -73,7 +73,7 @@ The pack is the paper in short, told in the order of the paper, in whole sentenc
 6. Hand it over with the two tables first and your questions for the author, and stop.
 7. Their approval is the first line: `核准：YYYY-MM-DD，v1，[作者的原話]`, without brackets. Any later change: new version, new approval. Without it, no full text. If told to run ahead: `代理暫定：[日期]，v1，[代理決定了什麼]`, draft.docx only.
 
-From a manuscript: fill plan.md; the author chooses the parent. Put its figures and tables in report/ (rerun any code; else as printed, marked 「未重跑」) and hang each on a claim. Fill the pack from what the text says, one claim a paragraph; argue anew only if asked. List what you left out and which claims lack evidence. Then 2 to 7. While under review change nothing, only keep notes.
+From a manuscript: fill plan.md; the author chooses the parent. Put its figures and tables in report/ (rerun any code; else as printed, marked 「未重跑」) and hang each on a claim. Fill the pack from what the text says, one claim a point; argue anew only if asked. List what you left out and which claims lack evidence. Then 2 to 7. While under review change nothing, only keep notes.
 
 ## Files
 

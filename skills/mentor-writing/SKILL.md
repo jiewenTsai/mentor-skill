@@ -3,7 +3,7 @@ name: mentor-writing
 description: "Writes, edits and translates quantitative research papers in Chinese and English: decodes an approved pack (濃縮包) into full text, builds Word, writes Word edits back, answers reviewers, prepares submission. Use for: 泡開, 寫這一節, 幫我寫這一段, 潤稿, 改這段, 翻譯, 中翻英, 英翻中, 寫摘要, cover letter, 投稿信, 選期刊, 投稿文件, 審稿回來了, 審查意見, 回覆審稿意見, 被退稿, 建 qmd, 輸出 word, Word 改完寫回 qmd, 畫圖主題, draft, polish, edit, translate, response to reviewers. Also for one paragraph. Not for ideas, plans, analyses or the pack (mentor), or for finding problems in a text (mentor-coldread)."
 license: CC-BY-4.0
 metadata:
-  version: "26.0.0"
+  version: "26.0.1"
 ---
 
 # mentor-writing
@@ -24,7 +24,7 @@ Answer in the author's language. Run this skill's `scripts/…` from the project
 
 ## Decode a pack (泡開)
 
-The pack (`pack.md`, 濃縮包) is the approved argument: setup, studies, remark. It is the paper in short; each of its paragraphs is a cell: a claim, its condition, its support. Decoding tells the same story with room to explain, and adds no claim; each claim keeps its scope and strength. If a claim looks wrong, say why and go on.
+The pack (`pack.md`, 濃縮包) is the approved argument: setup, studies, remark. It is the paper in short; each of its points, with its sub-points, is a cell: a claim, its condition, its support. Decoding tells the same story with room to explain, and adds no claim; each claim keeps its scope and strength. If a claim looks wrong, say why and go on.
 
 1. The first line of pack.md must approve the version in its header; check by eye. If the author approves here, write it in, with their words: `核准：2027-01-05，v2，可以，泡開`. 「代理暫定」 (decided by the agent, not approved) allows draft.docx only. Else stop and ask. Without mentor, write the pack yourself for approval: header with `pack v1`, setup, 2 to 4 studies, remark; its prose a quarter of the full text's length, at most 4,000 characters or 2,000 words (`python scripts/check_text.py pack.md`).
 2. The pack's two tables are fixed. 「研究問題與答案」: the text asks the same number of questions, in that wording and order, in a list at the end of the introduction, and answers each in the section named there. 「章節與葉子」: the text has these H2 and H3 headings, in these words and order, and each leaf (formula, figure, table, code) stands in its section; add, drop, move or rename none. A change you need goes to `notes/pack-changes.md` and to the author. If the pack has no such tables, make them, show them and ask; if nobody can answer, note it. Then map the cells to the journal's sections in `notes/dots.md`: under each heading a row per paragraph with its cell, claim and evidence (report file and field, or reference). No evidence, no paragraph. Number objects (figures, tables, formulas, code) by first mention.

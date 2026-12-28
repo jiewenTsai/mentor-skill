@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
-AI skills that help you turn a research idea into a paper, for quantitative methods, psychometrics and educational research, in Chinese and English. They run in Claude; a shorter set of instructions for ChatGPT and Gemini is included but has not been tested there. Version 26.0.0.
+AI skills that help you turn a research idea into a paper, for quantitative methods, psychometrics and educational research, in Chinese and English. They run in Claude; a shorter set of instructions for ChatGPT and Gemini is included but has not been tested there. Version 26.0.1.
 
 ## How it works
 
@@ -15,7 +15,7 @@ idea → plan → runs → report  →  pack (濃縮包)  →  full text  →  c
                            (the only fixed stop)
 ```
 
-The **pack** is the whole paper in short: setup, two to four studies, remark, in about a quarter of the length of the full text (at most 4,000 Chinese characters or 2,000 English words). Two tables open it. One gives each research question, its answer and the section that answers it. The other lists every heading with its figures, tables and formulas. The author approves the pack in their own words. Decoding then keeps its questions, headings, claims, conditions and numbers, and spends the extra length on explaining.
+The **pack** is the whole paper in short: setup, two to four studies, remark, in about a quarter of the length of the full text (at most 4,000 Chinese characters or 2,000 English words). It is written as points: each one whole claim, with its reasons, conditions and contrary results one level below. Only the abstract is a paragraph. Two tables open it. One gives each research question, its answer and the section that answers it. The other lists every heading with its figures, tables and formulas. The author approves the pack in their own words. Decoding then keeps its questions, headings, claims, conditions and numbers, and spends the extra length on explaining.
 
 | Skill | Does | Say |
 |---|---|---|
@@ -82,6 +82,7 @@ Headings are numbered 1., 1.1, 1.1.1 by Quarto in both languages (`number-sectio
 - The pack and the decoding were tried on invented studies in Chinese and English, and graded by other AI models. In the last round against 9.4.0 (two studies, 18 papers), the draft of this version was preferred in 14 of 18 rankings and kept about the same share of the planned claims (91 to 94 per cent).
 - In the same round, a plain instruction to write a pack of a quarter of the length and expand it, with no skill, was preferred to the draft in 16 of 18 rankings.
 - The smoothing pass was added after that. In a smaller round (two studies, four packs) it made the prose better than before in 10 of 12 rankings, but the plain instruction still ranked first overall (mean rank 1.9 against 2.6 of 5).
+- Packs in points (from 26.0.1) were compared with packs in short paragraphs (26.0.0) on two studies, eight papers. Points kept slightly more of the planned claims (95 against 90 per cent) and led to fewer unsupported statements (7 against 12). The model graders preferred the papers from paragraphs in 15 of 24 comparisons; one person who read one pair blind found them about equal, with slightly better prose from points.
 - A nearly final version of the rules was run from pack to Word on one paper in each language. Small corrections made after that were not run again, except the Word output.
 - The graders were models, the studies few and invented. Read the prose yourself.
 - The recovery experiments on published papers described in `CHANGELOG.md` were run on earlier versions, not on this one.

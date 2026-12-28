@@ -3,7 +3,7 @@ name: mentor-coldread
 description: "Checks a (nearly) finished paper and lists the problems without rewriting. One reader traces numbers, results, advice and citations to their sources; the other reads the manuscript alone, like a reviewer. Use for: 冷讀, 校稿, 幫我看稿, 找問題, 查來源, 逐句核對, 投稿前檢查, 可以投了嗎, proofread, cold read, source check, mock review, can I submit. Not for writing, polishing, translating or answering reviewers (mentor-writing) or for ideas, plans and packs (mentor)."
 license: CC-BY-4.0
 metadata:
-  version: "26.0.0"
+  version: "26.0.1"
 ---
 
 # Check a finished text
